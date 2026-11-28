@@ -22,6 +22,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     [SerializeField] private GameManager gm;
 
     [SerializeField] [GetComponent] private PlayerAnimationDriver driver;
+    [SerializeField] private GameObject characterModel;
 
     // unserialized, passed to player by spawner instead
     private MapManager _mapManager;
@@ -208,10 +209,9 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         directionCompass.Show(_mapManager.Layout);
     }
 
-
     private IEnumerator OnTock(SAMType arg)
     {
-        if (arg == SAMType.Move)
+        if (arg == SAMType.Move && !IsDead)
         {
             PickUpGhost();
         }
@@ -265,6 +265,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         _nextFireTick = 0;
 
         Initialize(_mapManager, spawnCoord, spawnAim);
+        characterModel.SetActive(true);
         Debug.Log($"{name} respawned at {spawnCoord}");
         HealthChangedEvent?.Invoke(this);
     }
@@ -891,8 +892,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
         if (IsDead)
         {
-            Debug.Log($"{name} died. RIP");
-            DiedEvent?.Invoke(this, attacker);
+            HandleDeath(attacker);
         }
     }
 
@@ -951,7 +951,15 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         CurrentHealth = 0;
         Debug.Log($"{name} died. RIP");
         HealthChangedEvent?.Invoke(this);
-        DiedEvent?.Invoke(this, null);
+        HandleDeath(null);
+    }
+
+    private void HandleDeath([CanBeNull] Player killer)
+    {
+        Debug.Log($"{name} died. RIP");
+        characterModel.SetActive(false);
+        StopProjecting();
+        DiedEvent?.Invoke(this, killer);
     }
 
     #endregion

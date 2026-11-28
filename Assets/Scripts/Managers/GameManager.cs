@@ -140,6 +140,7 @@ public class GameManager : Singleton<GameManager>
 
         yield return new WaitForSeconds(turnStartDelay);
 
+        RespawnDeadPlayers();
         TurnManager.EndTurn();
     }
 
