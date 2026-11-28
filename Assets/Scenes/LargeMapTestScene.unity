@@ -1117,6 +1117,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9015688241319530989, guid: 82668270a1595324f9ecffff88a59fe8, type: 3}
+      propertyPath: spawnPoints.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9015688241319530989, guid: 82668270a1595324f9ecffff88a59fe8, type: 3}
       propertyPath: spawnPoints.Array.data[1].<Aim>k__BackingField
       value: 8
       objectReference: {fileID: 0}

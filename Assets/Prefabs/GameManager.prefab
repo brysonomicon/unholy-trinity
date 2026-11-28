@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   maxPlayers: 2
   moveManager: {fileID: 2963884451855807945}
-  turnManager: {fileID: 11400000, guid: e0a137fa641acb64fafc8baac28caf4f, type: 2}
+  playerSpawner: {fileID: 9015688241319530989}
   turnStartDelay: 1
   <PickupManager>k__BackingField: {fileID: 0}
 --- !u!114 &2963884451855807945
@@ -82,6 +82,10 @@ MonoBehaviour:
       <Q>k__BackingField: -20
       <R>k__BackingField: 17
     <Aim>k__BackingField: 2
+  - <Coord>k__BackingField:
+      <Q>k__BackingField: 2
+      <R>k__BackingField: -20
+    <Aim>k__BackingField: 10
   - <Coord>k__BackingField:
       <Q>k__BackingField: 2
       <R>k__BackingField: -20

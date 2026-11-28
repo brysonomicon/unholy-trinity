@@ -22,7 +22,10 @@ public class GameManager : Singleton<GameManager>
 
     [SerializeField] private int maxPlayers = 2;
 
+    public int MaxPlayers => maxPlayers;
+
     [SerializeField] [GetComponent] private MovementManager moveManager;
+    [SerializeField] [GetComponent] private PlayerSpawner playerSpawner;
 
     // second between ticks so resolution can be watched
     public float TickDuration => TurnManager.TickDuration;
@@ -138,6 +141,17 @@ public class GameManager : Singleton<GameManager>
         yield return new WaitForSeconds(turnStartDelay);
 
         TurnManager.EndTurn();
+    }
+
+    private void RespawnDeadPlayers()
+    {
+        foreach(Player player in _players)
+        {
+            if (player.IsDead)
+            {
+                playerSpawner.Respawn(player, _players);
+            }
+        }
     }
 
     // each player gets a shoot, aim, and move "lane" with one slot per tick

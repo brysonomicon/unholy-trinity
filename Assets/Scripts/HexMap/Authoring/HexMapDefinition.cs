@@ -40,6 +40,17 @@ namespace UnholyTrinity.Hex
         [SerializeField] List<TileEntry> tiles = new List<TileEntry>();
 
         public IReadOnlyList<TileEntry> Entries => tiles;
+        
+        [Serializable]
+        public struct SpawnPoint
+        {
+            public HexCoord Coord;
+            public HexDirection Facing;
+        }
+
+        [SerializeField] List<SpawnPoint> spawnPoints = new List<SpawnPoint>();
+
+        public IReadOnlyList<SpawnPoint> SpawnPoints => spawnPoints;
 
         public HexMap Build()
         {
@@ -95,7 +106,23 @@ namespace UnholyTrinity.Hex
                 if (!seen.Add(entry.Coord))
                     problems.Add($"Duplicate tile at {entry.Coord}; the last one wins.");
             }
-            problems.AddRange(Build().Validate());
+
+            var map = Build();
+            problems.AddRange(map.Validate());
+
+            if (spawnPoints.Count < 2)
+            {
+                problems.Add($"Has {spawnPoints.Count} spawn points; need at least 2");
+            }
+
+            foreach (var spawnPoint in spawnPoints)
+            {
+                if (!map.IsWalkable(spawnPoint.Coord))
+                {
+                    problems.Add($"Spawn point at {spawnPoint.Coord} isn't on a walkable tile.");
+                }
+            }
+            
             return problems;
         }
 

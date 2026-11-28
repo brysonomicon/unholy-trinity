@@ -254,6 +254,21 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         ClearPlan();
     }
 
+    public void Respawn(HexCoord spawnCoord, AimDirection spawnAim)
+    {
+        CurrentHealth = maxHealth;
+        CurrentArmour = 0;
+
+        weapons.Clear();
+        CurrentWeapon = new Weapon(startingWeapon);
+        weapons.Add(CurrentWeapon);
+        _nextFireTick = 0;
+
+        Initialize(_mapManager, spawnCoord, spawnAim);
+        Debug.Log($"{name} respawned at {spawnCoord}");
+        HealthChangedEvent?.Invoke(this);
+    }
+
     private void SnapToCoord() => SnapToCoord(Coord);
 
     private void SnapToCoord(HexCoord coord)
