@@ -54685,3 +54685,24 @@ MonoBehaviour:
       Amount: 0
       Trigger: 0
       Lethal: 0
+  spawnPoints:
+  - Coord:
+      <Q>k__BackingField: -20
+      <R>k__BackingField: 17
+    Facing: 1
+  - Coord:
+      <Q>k__BackingField: 2
+      <R>k__BackingField: -20
+    Facing: 5
+  - Coord:
+      <Q>k__BackingField: 18
+      <R>k__BackingField: 2
+    Facing: 4
+  - Coord:
+      <Q>k__BackingField: -20
+      <R>k__BackingField: -20
+    Facing: 5
+  - Coord:
+      <Q>k__BackingField: 18
+      <R>k__BackingField: 2
+    Facing: 4

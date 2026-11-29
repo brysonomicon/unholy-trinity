@@ -22,7 +22,10 @@ public class GameManager : Singleton<GameManager>
 
     [SerializeField] private int maxPlayers = 2;
 
+    public int MaxPlayers => maxPlayers;
+
     [SerializeField] [GetComponent] private MovementManager moveManager;
+    [SerializeField] [GetComponent] private PlayerSpawner playerSpawner;
 
     // second between ticks so resolution can be watched
     public float TickDuration => TurnManager.TickDuration;
@@ -73,12 +76,14 @@ public class GameManager : Singleton<GameManager>
         base.Awake();
         TurnManager.NewPhaseEvent += OnPhaseChanged;
         Player.PlayerSpawned += RegisterPlayer;
+        Player.DiedEvent += OnPlayerDied;
     }
 
     private void OnDestroy()
     {
         TurnManager.NewPhaseEvent -= OnPhaseChanged;
         Player.PlayerSpawned -= RegisterPlayer;
+        Player.DiedEvent -= OnPlayerDied;
     }
 
     #endregion
@@ -128,9 +133,21 @@ public class GameManager : Singleton<GameManager>
             yield return ResolveTick(i);
         }
 
-        yield return (turnStartDelay);
+        yield return new WaitForSeconds(turnStartDelay);
 
+        RespawnDeadPlayers();
         TurnManager.EndTurn();
+    }
+
+    private void RespawnDeadPlayers()
+    {
+        foreach(Player player in _players)
+        {
+            if (player.IsDead)
+            {
+                playerSpawner.Respawn(player, _players);
+            }
+        }
     }
 
     // each player gets a shoot, aim, and move "lane" with one slot per tick
@@ -237,12 +254,6 @@ public class GameManager : Singleton<GameManager>
             HexCoord endsOn = TileEffects.OnEnter(player.Map, LivePickups,
                 entered, player);
 
-            if (player.IsDead)
-            {
-                yield return (0, entered);
-                yield break;
-            }
-
             if (endsOn != entered)
             {
                 player.MoveThroughPortal(endsOn);
@@ -280,7 +291,7 @@ public class GameManager : Singleton<GameManager>
                 {
                     Debug.Log(
                         $"{shooter.name} hit {player.name} with {weaponData.DisplayName} for {damageAmount} damage");
-                    player.TakeDamage(damageAmount);
+                    player.TakeDamage(damageAmount, shooter);
                 }
                 else
                 {
@@ -330,6 +341,7 @@ public class GameManager : Singleton<GameManager>
     {
         return _players.Any(player =>
             player != shooter &&
+            !player.IsDead &&
             player.Coord == rocket.Coord
         );
     }
@@ -383,7 +395,7 @@ public class GameManager : Singleton<GameManager>
                 {
                     Debug.Log(
                         $"{shooter.name} hit {target.name} with {weaponData.DisplayName} for {damageAmount} damage");
-                    target.TakeDamage(damageAmount);
+                    target.TakeDamage(damageAmount, shooter);
                 }
                 else
                 {
@@ -411,6 +423,24 @@ public class GameManager : Singleton<GameManager>
         if (newPhase == TurnPhase.Resolution)
         {
             StartCoroutine(ResolutionRoutine());
+        }
+    }
+
+    private void OnPlayerDied(Player victim, [CanBeNull]Player killer)
+    {
+        bool killedByOpponent = killer != null && killer != victim;
+        string killerName = killer != null 
+            ? killer.name
+            : "the map";
+        Debug.Log($"{victim.name} was killed by {killerName}");
+
+        if (killedByOpponent)
+        {
+            killer.AddScore(1);
+        }
+        else // killed by self or map
+        {
+            victim.AddScore(-1);
         }
     }
 

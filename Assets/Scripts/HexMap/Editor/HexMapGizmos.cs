@@ -9,6 +9,9 @@ namespace UnholyTrinity.Hex.Editing
     {
         private static readonly Vector3[] Corners = new Vector3[7];
 
+        private static readonly Color SpawnColor = new Color(0.2f, 1f, 0.4f);
+        private static readonly Color InvalidSpawnColor = Color.red;
+
         private static HexTileStyle _defaultStyle;
 
         private static HexTileStyle DefaultStyle => _defaultStyle != null ? _defaultStyle : _defaultStyle = HexTileStyle.CreateDefault();
@@ -50,6 +53,8 @@ namespace UnholyTrinity.Hex.Editing
                     if (entry.Portal.RotationSteps % 6 != 0)
                         Handles.Label(layout.HexToWorld(entry.Coord), $"R{entry.Portal.RotationSteps}", EditorStyles.whiteBoldLabel);
                 }
+
+                DrawSpawnPoints(layout, manager.Definition);
             }
             finally
             {
@@ -84,6 +89,24 @@ namespace UnholyTrinity.Hex.Editing
                         label += " stop";
                     Handles.Label(center, label, EditorStyles.whiteBoldLabel);
                     break;
+            }
+        }
+
+        // outline and facing arrow per spawn point. P1 and P2 are the starts, S3 onwards are
+        // respawn-only, numbered in list order. red when the point isn't on a walkable tile
+        private static void DrawSpawnPoints(HexLayout layout, HexMapDefinition definition)
+        {
+            for (int i = 0; i < definition.SpawnPoints.Count; i++)
+            {
+                var spawnPoint = definition.SpawnPoints[i];
+                bool walkable = definition.TryGetTile(spawnPoint.Coord, out var tile) && tile.IsWalkable;
+                var color = walkable ? SpawnColor : InvalidSpawnColor;
+                var center = layout.HexToWorld(spawnPoint.Coord);
+                var label = i < 2 ? $"P{i + 1}" : $"S{i + 1}";
+
+                OutlineHex(layout, spawnPoint.Coord, color, 5f);
+                DrawArrow(layout, center, spawnPoint.Facing, color);
+                Handles.Label(center, label, EditorStyles.whiteBoldLabel);
             }
         }
 

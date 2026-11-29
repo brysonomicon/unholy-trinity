@@ -22,6 +22,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     [SerializeField] private GameManager gm;
 
     [SerializeField] [GetComponent] private PlayerAnimationDriver driver;
+    [SerializeField] private GameObject characterModel;
 
     // unserialized, passed to player by spawner instead
     private MapManager _mapManager;
@@ -96,6 +97,9 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     // raised whenever a player's health or armour changes, so UI can update
     public static event Action<Player> HealthChangedEvent;
+
+    // raised when a player dies, killer can be self, other player or null for map effects
+    public static event Action<Player, Player> DiedEvent;
 
     public IReadOnlyList<HexCoord> TickMovePath => _tickMovePath;
 
@@ -205,10 +209,13 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         directionCompass.Show(_mapManager.Layout);
     }
 
-
     private IEnumerator OnTock(SAMType arg)
     {
-        if (arg == SAMType.Move)
+        if (IsDead)
+        {
+            ClearPlan();
+        }
+        else if (arg == SAMType.Move)
         {
             PickUpGhost();
         }
@@ -249,6 +256,22 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         _mapManager = mm;
         SnapToCoord(Coord);
         ClearPlan();
+    }
+
+    public void Respawn(HexCoord spawnCoord, AimDirection spawnAim)
+    {
+        CurrentHealth = maxHealth;
+        CurrentArmour = 0;
+
+        weapons.Clear();
+        CurrentWeapon = new Weapon(startingWeapon);
+        weapons.Add(CurrentWeapon);
+        _nextFireTick = 0;
+
+        Initialize(_mapManager, spawnCoord, spawnAim);
+        characterModel.SetActive(true);
+        Debug.Log($"{name} respawned at {spawnCoord}");
+        HealthChangedEvent?.Invoke(this);
     }
 
     private void SnapToCoord() => SnapToCoord(Coord);
@@ -853,7 +876,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     // armour absorbs its share of the hit first, then the rest comes off health. every damage
     // source (weapons, beams, harm tiles) comes through here, so they all go through armour
-    public void TakeDamage(int damageAmount)
+    public void TakeDamage(int damageAmount, [CanBeNull]Player attacker)
     {
         if (IsDead || damageAmount <= 0)
         {
@@ -869,12 +892,12 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
             $"{name} took {damageAmount} damage (ouch), {absorbed} absorbed by armour, " +
             $"{CurrentHealth} health and {CurrentArmour} armour remaining");
 
+        HealthChangedEvent?.Invoke(this);
+
         if (IsDead)
         {
-            Debug.Log($"{name} died. RIP");
+            HandleDeath(attacker);
         }
-
-        HealthChangedEvent?.Invoke(this);
     }
 
     public bool TryHeal(int amount)
@@ -932,6 +955,15 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         CurrentHealth = 0;
         Debug.Log($"{name} died. RIP");
         HealthChangedEvent?.Invoke(this);
+        HandleDeath(null);
+    }
+
+    private void HandleDeath([CanBeNull] Player killer)
+    {
+        Debug.Log($"{name} died. RIP");
+        characterModel.SetActive(false);
+        StopProjecting();
+        DiedEvent?.Invoke(this, killer);
     }
 
     #endregion
