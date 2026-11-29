@@ -66,11 +66,6 @@ public class GameManager : Singleton<GameManager>
             TurnPhase.Resolution => null,
             _                    => throw new ArgumentOutOfRangeException()
         };
-    
-    // creates a new list on every read, so each loop is a snapshot of living players at the 
-    // start of the phase. this way loop order doesn't determine "who shot first" and turns
-    // stay simultaneous
-    private List<Player> LivingPlayers => _players.Where(player => !player.IsDead).ToList();
 
     #endregion
 
@@ -167,7 +162,7 @@ public class GameManager : Singleton<GameManager>
         #region shoot phase
 
         yield return TurnManager.CallTick(SAMType.Shoot);
-        foreach (Player player in LivingPlayers)
+        foreach (Player player in _players)
         {
             player.GetPlannedAction(tickIndex)?.Shoot?.Invoke();
         }
@@ -178,7 +173,7 @@ public class GameManager : Singleton<GameManager>
 
         #region aim phase
         yield return TurnManager.CallTick(SAMType.Aim);
-        foreach (Player player in LivingPlayers)
+        foreach (Player player in _players)
         {
             player.GetPlannedAction(tickIndex)?.Aim?.Invoke();
         }
@@ -200,7 +195,7 @@ public class GameManager : Singleton<GameManager>
         HashSet<MoveData> movingObjects = new();
 
         // [CB] TODO: Make a common interface for movement.
-        foreach (Player player in LivingPlayers)
+        foreach (Player player in _players)
         {
             player.BeginMovePhase();
             IEnumerator<(int, HexCoord)> playerMove =
@@ -224,7 +219,7 @@ public class GameManager : Singleton<GameManager>
         }
 
         // OnStop tile effects fire where each player ends up, including players who didn't move
-        foreach (Player player in LivingPlayers)
+        foreach (Player player in _players)
         {
             player.EndMovePhase();
             TileEffects.OnStop(player.Map, LivePickups, player.Coord,
@@ -258,12 +253,6 @@ public class GameManager : Singleton<GameManager>
 
             HexCoord endsOn = TileEffects.OnEnter(player.Map, LivePickups,
                 entered, player);
-
-            if (player.IsDead)
-            {
-                yield return (0, entered);
-                yield break;
-            }
 
             if (endsOn != entered)
             {

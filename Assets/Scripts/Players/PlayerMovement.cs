@@ -188,6 +188,11 @@ namespace UnholyTrinity.Players
             //Then iterate through the steps
             for (int i = 0; i < moveSteps.Count; i++)
             {
+                if (IsDead)
+                {
+                    yield break;
+                }
+                
                 var direction = moveSteps[i];
                 //If, for some reason, we can't move any more,
                 //break out and exit the coroutine.

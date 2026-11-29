@@ -211,7 +211,11 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     private IEnumerator OnTock(SAMType arg)
     {
-        if (arg == SAMType.Move && !IsDead)
+        if (IsDead)
+        {
+            ClearPlan();
+        }
+        else if (arg == SAMType.Move)
         {
             PickUpGhost();
         }
