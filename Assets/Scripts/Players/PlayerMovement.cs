@@ -19,9 +19,8 @@ public partial class Player
     [field: SerializeField]
     [Tooltip("Used to display where the player will be during the turn.")]
     public HexCoord Coord { get; private set; }
-
-    //? [CB] Should this be public so the wall get interact with it?
-    public HexCoord momentum = new(0, 0);
+    
+    public HexCoord Momentum {get; private set;} = new(0, 0);
 
     // momentum from the end of the previous planned tick from the planning model
     // lastMomentum only updated once per turn and didn't work for calculating momentum
@@ -138,7 +137,7 @@ public partial class Player
     {
         return tickCount > 0
             ? _plannedActions[tickCount - 1].PlannedMomentum
-            : momentum;
+            : Momentum;
     }
 
     // takes its start and momentum as inputs so each tick can be planned from the
@@ -179,7 +178,7 @@ public partial class Player
         HexCoord current = Coord;
         // the planned momentum from the planning model becomes the real momentum now
         // that resolution is happening
-        momentum = action.PlannedMomentum;
+        Momentum = action.PlannedMomentum;
         //First, tell the system how many steps we plan to take, and where we start
         // This lets the system know our intent.
         yield return (action.PlannedMove.Count, current);
@@ -192,25 +191,6 @@ public partial class Player
                 yield break;
             }
 
-            var direction = action.PlannedMove[i];
-            //If, for some reason, we can't move any more,
-            //break out and exit the coroutine.
-            if (!TryStep(direction, out current))
-            {
-                break;
-            }
-
-            Coord = current;
-            _tickMovePath.Add(Coord);
-            LerpToCoord(Coord);
-            //Otherwise, tell the system how many more steps there are,
-            //and where we currently expect to be.
-            yield return (action.PlannedMove.Count - i - 1, current);
-        }
-
-        //Then iterate through the steps
-        for (int i = 0; i < action.PlannedMove.Count; i++)
-        {
             var direction = action.PlannedMove[i];
             //If, for some reason, we can't move any more,
             //break out and exit the coroutine.

@@ -225,6 +225,10 @@ public class GameManager : Singleton<GameManager>
             while (movement.MoveNext())
             {
                 yield return movement.Current;
+                if (_players.Any(player => player.IsDead))
+                {
+                    continue;
+                }
                 //See if there are any shared tiles
                 var sharedTiles = _players
                     .GroupBy(player => player.Coord)
@@ -260,7 +264,7 @@ public class GameManager : Singleton<GameManager>
                 //Higher momentum deals damage
                 else
                 {
-                    lowMomentum.TakeDamage(HexCoord.Distance(HexCoord.Zero, highMomentum.momentum), highMomentum);
+                    lowMomentum.TakeDamage(HexCoord.Distance(HexCoord.Zero, highMomentum.Momentum), highMomentum);
                     foreach (var moveData in movingObjects.Where(moveData =>
                                  moveData.BaseObject == lowMomentum.gameObject))
                     {
@@ -293,8 +297,8 @@ public class GameManager : Singleton<GameManager>
     {
         //Figure out which has higher momentum
         //3 cases. P1 > P2, P2 > P1, P1 == P2
-        int p1Speed = HexCoord.Distance(HexCoord.Zero, player1.momentum);
-        int p2Speed = HexCoord.Distance(HexCoord.Zero, player2.momentum);
+        int p1Speed = HexCoord.Distance(HexCoord.Zero, player1.Momentum);
+        int p2Speed = HexCoord.Distance(HexCoord.Zero, player2.Momentum);
         higherSpeed = p1Speed > p2Speed ? p1Speed : p2Speed;
         lowMomentum = p1Speed < p2Speed ? player1 : player2;
         highMomentum = p1Speed > p2Speed ? player1 : player2;

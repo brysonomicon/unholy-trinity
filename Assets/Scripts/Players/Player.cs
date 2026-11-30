@@ -252,7 +252,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     {
         Coord = spawnCoord;
         CurrentAimDirection = spawnAim;
-        momentum = HexCoord.Zero;
+        Momentum = HexCoord.Zero;
         _mapManager = mm;
         SnapToCoord(Coord);
         ClearPlan();

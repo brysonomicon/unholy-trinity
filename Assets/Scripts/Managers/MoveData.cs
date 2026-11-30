@@ -59,6 +59,7 @@ public class MoveData : IEquatable<MoveData>
 
     public void Stop()
     {
+        BaseRatio = 0;
         _moveEnumerator.Dispose();
     }
 
