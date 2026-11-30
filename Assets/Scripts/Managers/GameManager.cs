@@ -293,14 +293,13 @@ public class GameManager : Singleton<GameManager>
     {
         //Figure out which has higher momentum
         //3 cases. P1 > P2, P2 > P1, P1 == P2
-        highMomentum = null;
-        lowMomentum = null;
         int p1Speed = HexCoord.Distance(HexCoord.Zero, player1.momentum);
         int p2Speed = HexCoord.Distance(HexCoord.Zero, player2.momentum);
         higherSpeed = p1Speed > p2Speed ? p1Speed : p2Speed;
         lowMomentum = p1Speed < p2Speed ? player1 : player2;
         highMomentum = p1Speed > p2Speed ? player1 : player2;
 
+        //Allows the caller to ignore the returned values if the speeds are the same.
         return p1Speed != p2Speed;
     }
 
