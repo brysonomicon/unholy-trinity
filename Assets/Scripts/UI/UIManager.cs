@@ -13,7 +13,8 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject cardSection;
     [SerializeField] private LaneCard laneCardPrefab;
-    [SerializeField] private SamGrid samGrid;
+    [SerializeField] private SamGrid playerOneSamGrid;
+    [SerializeField] private SamGrid playerTwoSamGrid;
 
     [SerializeField] private Vector2 deckOffset = new Vector2(25f, 25f);
 
@@ -41,14 +42,24 @@ public class UIManager : MonoBehaviour
     private void OnNewPhase(TurnPhase newPhase)
     {
         ClearCardSection();
+
+        playerOneSamGrid.Seal();
+        playerTwoSamGrid.Seal();
+
         if (newPhase == TurnPhase.Resolution)
         {
-            samGrid.Hide();
             deckControls.SetActive(false);
             return;
         }
 
         GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private SamGrid GetSamGrid(Player player)
+    {
+        return player.turnPhase == TurnPhase.PlayerOne
+            ? playerOneSamGrid
+            : playerTwoSamGrid;
     }
 
     private void OnBackClicked()
@@ -96,7 +107,7 @@ public class UIManager : MonoBehaviour
             ((RectTransform)card.transform).anchoredPosition = deckOffset * depthInDeck;
         }
 
-        samGrid.Show(current, (tickIndex, step) =>
+        GetSamGrid(current).Show(current, (tickIndex, step) =>
             PlanAndRefresh(() => current.RewindPlanningTo(tickIndex, step)));
 
         deckControls.SetActive(true);
