@@ -20,7 +20,7 @@ MonoBehaviour:
       Data2: 1302804383
       Data3: -2132842849
       Data4: -1604948087
-    Path: event:/Player/Hit
+    Path: event:/Player/Hurt
   <Step>k__BackingField:
     Guid:
       Data1: -1779388135
@@ -56,13 +56,13 @@ MonoBehaviour:
       Data3: -1796991580
       Data4: 677889207
     Path: event:/SFX/Gib
-  <RockerSfx>k__BackingField:
+  <RocketSfx>k__BackingField:
     Guid:
-      Data1: 1340607803
-      Data2: 1114807211
-      Data3: 1777961394
-      Data4: 613119728
-    Path: event:/SFX/Rocket
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   <Button>k__BackingField:
     Guid:
       Data1: 981959664
