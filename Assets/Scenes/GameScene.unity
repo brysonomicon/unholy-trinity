@@ -538,6 +538,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7730307120146724165, guid: 1e4065b725db00e4ba08936e27064abf, type: 3}
+      propertyPath: defaultMapAudio
+      value: 
+      objectReference: {fileID: 11400000, guid: 235007ad7bcdf7e4e83c4a27ed3dde6c, type: 2}
     - target: {fileID: 7894865683037652111, guid: 1e4065b725db00e4ba08936e27064abf, type: 3}
       propertyPath: m_Name
       value: MapManager
@@ -935,31 +939,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -25.090778
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.829551
+      value: 0.0071406383
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.264769
+      value: 8.512303e-10
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.41413605
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.18808486
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.8108624
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.36826298
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -975,7 +979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7593800750552407106, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: field of view
-      value: 60.000004
+      value: 70.000786
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

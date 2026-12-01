@@ -2,7 +2,7 @@ using FMODUnity;
 using NaughtyAttributes;
 using UnityEngine;
 
-namespace Pulsar.Audio
+namespace UnholyTrinity.Audio
 {
     [CreateAssetMenu(fileName = "AnnouncerPack",
         menuName = "Unholy Trinity/Audio/AnnouncerPack")]

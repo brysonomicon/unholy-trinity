@@ -12,12 +12,12 @@ namespace UnholyTrinity.Audio
 [Serializable]
 public class AudioManager : SoSingleton<AudioManager>
 {
-    [NonSerialized]
-    private List<EventInstance> _eventInstances = new();
+    [NonSerialized] private List<EventInstance> _eventInstances = new();
 
-    [NonSerialized]
-    private List<StudioEventEmitter> _eventEmitters
+    [NonSerialized] private List<StudioEventEmitter> _eventEmitters
         = new();
+
+    private EventInstance _musicEventInstance;
 
     protected override void OnEnable()
     {
@@ -30,6 +30,18 @@ public class AudioManager : SoSingleton<AudioManager>
     {
         CleanUp();
         base.OnDisable();
+    }
+
+    public void InitializeLevelAudio(LevelPack pack)
+    {
+        FmodEvents.Instance.LevelPack = pack;
+        if (_musicEventInstance.isValid())
+        {
+            _musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            _musicEventInstance.release();
+        }
+        _musicEventInstance = CreateInstance(pack.BGM);
+        _musicEventInstance.start();
     }
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
@@ -77,6 +89,8 @@ public class AudioManager : SoSingleton<AudioManager>
 
         _eventInstances.Clear();
         _eventEmitters.Clear();
+        _musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        _musicEventInstance.release();
     }
 }
 }

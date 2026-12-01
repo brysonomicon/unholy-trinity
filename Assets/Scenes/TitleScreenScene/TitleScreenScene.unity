@@ -247,6 +247,8 @@ GameObject:
   - component: {fileID: 100373934}
   - component: {fileID: 100373936}
   - component: {fileID: 100373937}
+  - component: {fileID: 100373938}
+  - component: {fileID: 100373939}
   m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -378,6 +380,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CRTCamera
   crtRendererIndex: 1
   normalRendererIndex: -1
+--- !u!114 &100373938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100373932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 100373932}
+--- !u!114 &100373939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100373932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9468c5f457ace64f8d4df6d642b107f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioBankLoader
+  LoadEvent: 1
+  UnloadEvent: 0
+  Banks:
+  - Level
+  CollisionTag: 
+  PreloadSamples: 0
 --- !u!1 &132109987
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,6 +506,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56173f6f9fe620c4fbe8aa4c17d0bf55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnholyTrinity.HexMap::MapManager
+  defaultMapAudio: {fileID: 11400000, guid: 61dd522152139b04898e22b365dc4a47, type: 2}
   definition: {fileID: 11400000, guid: 621680193155c2240ad2a4489793d783, type: 2}
   style: {fileID: 11400000, guid: 0d1b3c132ebe8664f90839ab09ca7743, type: 2}
   orientation: 1

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnityEngine;
@@ -16,11 +17,11 @@ public class MapManager : Singleton<MapManager>
 {
     const string VisualRootName = "Tiles";
 
+    [SerializeField] private LevelPack defaultMapAudio;
     [SerializeField] private HexMapDefinition definition;
     [SerializeField] private HexTileStyle style;
 
-    [SerializeField]
-    private HexOrientation orientation = HexOrientation.PointyTop;
+    [SerializeField] private HexOrientation orientation = HexOrientation.PointyTop;
 
     [SerializeField, Min(0.01f)] private float hexSize = 1f;
 
@@ -70,7 +71,10 @@ public class MapManager : Singleton<MapManager>
         if (SelectedMap.Definition != null)
         {
             definition = SelectedMap.Definition;
+            defaultMapAudio = SelectedMap.Definition.LevelAudio;
         }
+
+        AudioManager.Instance.InitializeLevelAudio(defaultMapAudio);
         Rebuild();
     }
 
@@ -218,7 +222,7 @@ public class MapManager : Singleton<MapManager>
         {
             return;
         }
-            
+
         orientation = value;
         if (Application.isPlaying)
         {
@@ -345,7 +349,7 @@ public class MapManager : Singleton<MapManager>
                      Shader.Find("Standard");
 
         _runtimeMaterial = new Material(shader)
-        { name = "HexTile (Runtime)" };
+            { name = "HexTile (Runtime)" };
 
         return _runtimeMaterial;
     }
