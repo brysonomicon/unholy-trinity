@@ -97,6 +97,9 @@ public class GameManager : Singleton<GameManager>
         _rockets.Clear();
         _beams.Clear();
         TurnManager.Reset();
+
+        UnholyRandomness.Init();
+        Debug.Log($"Match seed {UnholyRandomness.Seed}");
     }
 
     private void RegisterPlayer(Player player)
@@ -192,7 +195,9 @@ public class GameManager : Singleton<GameManager>
             PickupManager.AdvanceTicks(1);
         }
 
-        HashSet<MoveData> movingObjects = new();
+        // a list so movers always resolve players first in registration order, then
+        // rockets in fire order. needed for replays to be deterministic
+        List<MoveData> movingObjects = new();
 
         // [CB] TODO: Make a common interface for movement.
         foreach (Player player in _players)
@@ -215,7 +220,7 @@ public class GameManager : Singleton<GameManager>
 
         if (movingObjects.Count > 0)
         {
-            yield return moveManager.HandleTick(movingObjects.ToList());
+            yield return moveManager.HandleTick(movingObjects);
         }
 
         // OnStop tile effects fire where each player ends up, including players who didn't move
