@@ -260,8 +260,10 @@ public class GameManager : Singleton<GameManager>
                     var p2BounceDir = p1Mover.CurrentDirection;
                     p1Mover.BounceBack(p1BounceDir);
                     p2Mover.BounceBack(p2BounceDir);
-                    player1.LerpToCoord(p1Mover.CurrentPos);
-                    player2.LerpToCoord(p2Mover.CurrentPos);
+                    player1.Coord = p1Mover.CurrentPos;
+                    player2.Coord = p2Mover.CurrentPos;
+                    player1.SnapToCoord(p1Mover.CurrentPos);
+                    player2.SnapToCoord(p2Mover.CurrentPos);
                     p1Mover.Stop();
                     p2Mover.Stop();
                 }
@@ -279,7 +281,8 @@ public class GameManager : Singleton<GameManager>
                         //Slower player is bounced back based on faster player direction
                         MoveData fasterData = movingObjects.First(mover => mover.BaseObject == highMomentum.gameObject);
                         moveData.BounceBack(fasterData.CurrentDirection);
-                        lowMomentum.LerpToCoord(moveData.CurrentPos);
+                        lowMomentum.Coord = moveData.CurrentPos;
+                        lowMomentum.SnapToCoord(moveData.CurrentPos);
                         moveData.Stop();
                     }
                 }
