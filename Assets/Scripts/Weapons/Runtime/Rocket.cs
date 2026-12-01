@@ -1,57 +1,148 @@
+using System.Collections;
 using System.Collections.Generic;
+using FMOD.Studio;
+using FMODUnity;
+using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
+using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
+using UnholyTrinity.Turns;
 using UnityEngine;
 
 namespace UnholyTrinity.Weapons
 {
-    public class Rocket : MonoBehaviour
+[RequireComponent(typeof(StudioEventEmitter))]
+public class Rocket : MonoBehaviour
+{
+    [SerializeField] private float heightOffset = 0.5f;
+    [SerializeField] private AimPreview blastPreview;
+    [SerializeField] [GetComponent] private StudioEventEmitter emitter;
+
+    private MapManager mapManager;
+
+    // includes the tile fired from and the impact tile
+    private List<HexCoord> path;
+    private int pathIndex;
+
+    public RocketLauncherData Data { get; private set; }
+    public HexCoord Coord => path[pathIndex];
+    public bool HasArrived => pathIndex == path.Count - 1;
+
+    private void Awake()
     {
-        [SerializeField] private float heightOffset = 0.5f;
-        [SerializeField] private AimPreview blastPreview;
+        AudioManager.Instance.CreateEmitter(FmodEvents.Instance.RocketSfx, gameObject);
+    }
 
-        private MapManager mapManager;
-        // includes the tile fired from and the impact tile
-        private List<HexCoord> path;
-        private int pathIndex;
+    private void OnEnable()
+    {
+        TurnManager.Tick += StartMovingFX;
+        TurnManager.Tock += StopMovingFX;
+    }
 
-        public RocketLauncherData Data { get; private set; }
-        public HexCoord Coord => path[pathIndex];
-        public bool HasArrived => pathIndex == path.Count - 1;
-
-        public void Launch(
-            RocketLauncherData data, 
-            MapManager mapManager,
-            HexCoord origin, 
-            HexCoord target
-        ){
-            Data = data;
-            this.mapManager = mapManager;
-            path = origin.LineTo(target);
-            pathIndex = 0;
-            SnapToCoord();
-            blastPreview.Show(data.GetBlastTiles(mapManager.Map, target), mapManager.Layout);
-        }
-
-        public void StepForward()
+    private void OnDisable()
+    {
+        TurnManager.Tick -= StartMovingFX;
+        TurnManager.Tock -= StopMovingFX;
+        if (emitter.isActiveAndEnabled)
         {
-            if (HasArrived)
-            {
-                return;
-            }
-
-            pathIndex++;
-            SnapToCoord();
-        }
-
-        public List<AimTile> GetBlastTiles()
-        {
-            return Data.GetBlastTiles(mapManager.Map, Coord);
-        }
-
-        private void SnapToCoord()
-        {
-            transform.position = mapManager.Layout.HexToWorld(Coord) + Vector3.up * heightOffset;
+            emitter.Stop();
         }
     }
-}
 
+    public void Launch(
+        RocketLauncherData data,
+        MapManager mapManager,
+        HexCoord origin,
+        HexCoord target
+    )
+    {
+        Data = data;
+        this.mapManager = mapManager;
+        path = origin.LineTo(target);
+        pathIndex = 0;
+        SnapToCoord();
+        PlayLaunchAudio();
+        blastPreview.Show(data.GetBlastTiles(mapManager.Map, target), mapManager.Layout);
+    }
+
+    private void PlayLaunchAudio()
+    {
+        EventInstance eventInstance = AudioManager.Instance.CreateInstance(FmodEvents.Instance.RocketLauncher);
+        const WeaponArgs type = WeaponArgs.Fire;
+        eventInstance.setParameterByNameWithLabel(FmodEventParameterNames.WeaponArgName, type.ToString());
+        AudioManager.Instance.PlayOneShot(eventInstance, gameObject);
+        eventInstance.release();
+    }
+
+    private IEnumerator StartMovingFX(SAMType arg)
+    {
+        if (arg != SAMType.Move)
+        {
+            yield break;
+        }
+
+        if (!emitter.isActiveAndEnabled)
+        {
+            Debug.LogWarning("Emitter is either not active or enabled yet; some sort of desync has happened!");
+            yield break;
+        }
+
+        if (emitter.IsPlaying())
+        {
+            yield break;
+        }
+
+        const RocketSfxArgs sfxArg = RocketSfxArgs.Move;
+        emitter.EventInstance.setParameterByNameWithLabel(FmodEventParameterNames.RocketSfxArgName, sfxArg.ToString());
+        yield return null;
+        emitter.Play();
+    }
+
+    private IEnumerator StopMovingFX(SAMType arg)
+    {
+        if (arg != SAMType.Move)
+        {
+            yield break;
+        }
+
+        if (!emitter.isActiveAndEnabled)
+        {
+            Debug.LogWarning("Emitter is either not active or enabled yet; some sort of desync has happened!");
+            yield break;
+        }
+
+        if (!emitter.IsPlaying())
+        {
+            yield break;
+        }
+
+        emitter.Stop();
+
+        while (emitter.IsPlaying())
+        {
+            yield return null;
+        }
+    }
+
+    public void StepForward()
+    {
+        if (HasArrived)
+        {
+            return;
+        }
+
+        pathIndex++;
+        SnapToCoord();
+    }
+
+    public List<AimTile> GetBlastTiles()
+    {
+        return Data.GetBlastTiles(mapManager.Map, Coord);
+    }
+
+    private void SnapToCoord()
+    {
+        transform.position = mapManager.Layout.HexToWorld(Coord) + Vector3.up * heightOffset;
+    }
+}
+}

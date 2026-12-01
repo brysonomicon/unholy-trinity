@@ -58,11 +58,11 @@ MonoBehaviour:
     Path: event:/SFX/Gib
   <RocketSfx>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1340607803
+      Data2: 1114807211
+      Data3: 1777961394
+      Data4: 613119728
+    Path: event:/SFX/Rocket
   <Button>k__BackingField:
     Guid:
       Data1: 981959664
@@ -98,13 +98,13 @@ MonoBehaviour:
       Data3: -1175505522
       Data4: -451074300
     Path: event:/Weapons/Rail
-  <Rocket>k__BackingField:
+  <RocketLauncher>k__BackingField:
     Guid:
-      Data1: 504072228
-      Data2: 1187686665
-      Data3: -1673529685
-      Data4: 2144497263
-    Path: event:/Weapons/Rocket
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   <WeaponSwitch>k__BackingField:
     Guid:
       Data1: -1785300982

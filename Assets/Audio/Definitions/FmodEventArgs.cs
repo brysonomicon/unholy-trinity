@@ -52,4 +52,10 @@ public enum WeaponArgs
     Fire,
     Reload
 }
+
+public static class FmodEventParameterNames
+{
+    public static readonly string RocketSfxArgName = "Rocket";
+    public static readonly string WeaponArgName = "WeaponState";
+}
 }

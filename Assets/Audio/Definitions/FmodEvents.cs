@@ -62,7 +62,7 @@ public class FmodEvents : SoSingleton<FmodEvents>
 
     [field: BoxGroup("Weapons")]
     [field: SerializeField]
-    public EventReference Rocket { get; private set; }
+    public EventReference RocketLauncher { get; private set; }
 
     [field: BoxGroup("Weapons")]
     [field: SerializeField]

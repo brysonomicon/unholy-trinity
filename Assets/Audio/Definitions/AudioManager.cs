@@ -64,7 +64,7 @@ public class AudioManager : SoSingleton<AudioManager>
         _eventInstances.Add(eventInstance);
         return eventInstance;
     }
-
+    
     public StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
     {
         StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();
