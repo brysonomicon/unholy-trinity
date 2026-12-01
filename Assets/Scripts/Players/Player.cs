@@ -384,7 +384,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     private void LerpToCoord() => LerpToCoord(Coord);
 
-    private void LerpToCoord(HexCoord coord)
+    public void LerpToCoord(HexCoord coord)
     {
         StopAllCoroutines();
         var desiredPose = GetPose(coord, CurrentAimDirection);

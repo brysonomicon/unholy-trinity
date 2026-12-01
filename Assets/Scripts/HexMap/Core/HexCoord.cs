@@ -47,6 +47,10 @@ namespace UnholyTrinity.Hex
 
         public static HexDirection DirectionTo(HexCoord start, HexCoord dest)
         {
+            if (start == dest)
+            {
+                Debug.LogWarning("You're asking a direction of 0; are you sure you meant to do that?");
+            }
             HexCoord delta = dest - start;
             return delta.Q switch
             {
@@ -57,7 +61,7 @@ namespace UnholyTrinity.Hex
                 < 0 when delta.R > 0 => HexDirection.D4,
                 0 when delta.R > 0 => HexDirection.D5,
                 _ => throw new ArithmeticException(
-                    $"The hex math didn't work out :C {delta}")
+                    $"The hex math didn't work out :C {Environment.NewLine}Start:{start} Dest:{dest} Delta:{delta}")
             };
         }
 

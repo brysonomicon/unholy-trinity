@@ -31,7 +31,7 @@ public class MovementManager : Singleton<MovementManager>
         while (movingObjects.Any(mover => mover.CanMove))
         {
             //Check if each thing can move; if they can, move them
-            foreach (var mover in movingObjects)
+            foreach (var mover in movingObjects.Where(mover => mover.CanMove))
             {
                 mover.IncrementRatio();
                 if (!mover.ShouldMove)
