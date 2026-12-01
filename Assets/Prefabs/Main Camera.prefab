@@ -12,7 +12,9 @@ GameObject:
   - component: {fileID: 7593800750552407106}
   - component: {fileID: 5430603708596945705}
   - component: {fileID: 6957662111099023834}
+  - component: {fileID: 5377239402855366674}
   - component: {fileID: 6071543980328076394}
+  - component: {fileID: 271709244886342714}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -68,7 +70,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 70.000786
+  field of view: 70.00078
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -162,6 +164,39 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &5377239402855366674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431473537061390835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2056ed65a337a664eb0c53d9a39f1a2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
+  resolutionCamera: {fileID: 0}
+  brain: {fileID: 6957662111099023834}
+  toggleCloseViewAction:
+    m_Name: ToggleCloseView
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 8ab9cd36-798c-42df-b5ea-f83dddfdc9cd
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 780f17e8-389c-4eeb-87d9-044cb34d2c79
+      m_Path: <Keyboard>/tab
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: ToggleCloseView
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  freeCam: {fileID: 0}
 --- !u!114 &6071543980328076394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,3 +211,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
+--- !u!114 &271709244886342714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431473537061390835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a53e5e964449ba4e824f64434a16c68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CRTCamera
+  crtRendererIndex: 1
+  normalRendererIndex: -1

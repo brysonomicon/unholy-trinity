@@ -38,6 +38,9 @@ public class FmodEvents : SoSingleton<FmodEvents>
 
     [field: BoxGroup("SFX")]
     [field: SerializeField]
+    public EventReference Pickup { get; private set; }
+    [field: BoxGroup("SFX")]
+    [field: SerializeField]
     public EventReference PickupArmor { get; private set; }
 
     [field: BoxGroup("SFX")]

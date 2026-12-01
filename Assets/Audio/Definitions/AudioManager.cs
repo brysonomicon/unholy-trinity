@@ -49,6 +49,13 @@ public class AudioManager : SoSingleton<AudioManager>
         RuntimeManager.PlayOneShot(sound, worldPos);
     }
 
+    public void PlayOneShot(EventInstance instance, GameObject emitter)
+    {
+        instance.set3DAttributes(emitter.To3DAttributes());
+        instance.start();
+        instance.release();
+    }
+
     public EventInstance CreateInstance(EventReference eventReference)
     {
         EventInstance eventInstance

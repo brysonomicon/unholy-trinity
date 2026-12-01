@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8283930086807354043}
   - component: {fileID: 5741930934989620464}
   - component: {fileID: 2963884451855807945}
+  - component: {fileID: 231145281546671982}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -47,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   maxPlayers: 2
   moveManager: {fileID: 2963884451855807945}
-  playerSpawner: {fileID: 0}
+  playerSpawner: {fileID: 231145281546671982}
   turnStartDelay: 1
   <PickupManager>k__BackingField: {fileID: 0}
 --- !u!114 &2963884451855807945
@@ -63,3 +64,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.MovementManager
   moveDurationSec: 2
+--- !u!114 &231145281546671982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2544125384860395614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c61f0fa148b46e44b951aac693210cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnholyTrinity.Managers.PlayerSpawner
+  playerPrefab: {fileID: 9068410019634648079, guid: c560c3193c1df7f488f308a030123633, type: 3}

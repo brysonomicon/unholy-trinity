@@ -2,6 +2,7 @@ using UnholyTrinity.Helpers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using FMODUnity;
 using Nrjwolf.Tools.AttachAttributes;
 using Unity.Cinemachine;
 using UnholyTrinity.Players;
@@ -20,8 +21,10 @@ public enum CameraView
 }
 
 /// Switches Cinemachine camera priorities based on whose turn it is.
+[RequireComponent(typeof(StudioListener))]
 public class CameraManager : Singleton<CameraManager>
 {
+    [SerializeField] [GetComponent] private StudioListener studioListener;
     [SerializeField] [GetComponent] private CinemachineCamera resolutionCamera;
     [SerializeField] private CinemachineBrain brain;
     [SerializeField] private InputAction toggleCloseViewAction =
@@ -105,6 +108,7 @@ public class CameraManager : Singleton<CameraManager>
         yield return null;
         while (brain.ActiveBlend != null)
         {
+            studioListener.SetAttenuationObject(null);
             yield return null;
         }
     }
@@ -182,6 +186,7 @@ public class CameraManager : Singleton<CameraManager>
     {
         _closeView = false; // every turn starts from the top-down view
         _currentPlayerRig = player.CameraRig;
+        studioListener.SetAttenuationObject(player.gameObject);
         Refresh();
     }
 

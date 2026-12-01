@@ -4,6 +4,7 @@ using System.Linq;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
@@ -898,6 +899,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         {
             HandleDeath(attacker);
         }
+        //TODO: Else play hurt audio
     }
 
     public bool TryHeal(int amount)
@@ -912,6 +914,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         CurrentHealth = Mathf.Min(CurrentHealth + amount, maxHealth);
         Debug.Log($"{name} healed {amount} health, now at {CurrentHealth}/{maxHealth}");
         HealthChangedEvent?.Invoke(this);
+        PlayPickupAudio(PickupArgs.Health);
         return true;
     }
 
@@ -927,6 +930,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         CurrentArmour = Mathf.Min(CurrentArmour + amount, maxArmour);
         Debug.Log($"{name} gained {amount} armour, now at {CurrentArmour}/{maxArmour}");
         HealthChangedEvent?.Invoke(this);
+        PlayPickupAudio(PickupArgs.Armor);
         return true;
     }
 
@@ -964,6 +968,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         characterModel.SetActive(false);
         StopProjecting();
         DiedEvent?.Invoke(this, killer);
+        //TODO: Play death audio
     }
 
     #endregion
@@ -990,6 +995,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         // the idea is that a weapon can be "denied" for a time by triggering its respawn
         heldWeapon.AddAmmo(data.PickupAmmo);
         Debug.Log($"{name} picked up {data.DisplayName} ammo, now at {heldWeapon.Ammo}/{data.MaxAmmo}");
+        PlayPickupAudio(PickupArgs.Weapon);
         return true;
     }
 
@@ -1018,6 +1024,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
         heldWeapon.AddAmmo(amount);
         Debug.Log($"{name} picked up {amount} {data.DisplayName} ammo, now at {heldWeapon.Ammo}/{data.MaxAmmo}");
+        PlayPickupAudio(PickupArgs.Weapon);
         return AmmoGiven.Added;
     }
 

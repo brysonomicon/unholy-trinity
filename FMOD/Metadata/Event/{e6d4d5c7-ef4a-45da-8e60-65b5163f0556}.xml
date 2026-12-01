@@ -5,7 +5,7 @@
 			<value>Pickup</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{3afea98a-0e16-4278-ba28-a5ac33aee7b6}</destination>
@@ -149,6 +149,7 @@
 		<relationship name="effects">
 			<destination>{802f1141-d33f-4470-9602-5791b6b794a1}</destination>
 			<destination>{1efb6a9e-1f68-4673-be0e-e6acbc662586}</destination>
+			<destination>{5fe9c9e4-6340-429a-b340-af45dfd8d1b3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2b4e3636-ff54-45e5-9ff4-76724dcfe924}" />
@@ -171,5 +172,6 @@
 	<object class="MixerBusPanner" id="{90fbd95d-5d79-41b9-bf19-d47d42dd8507}" />
 	<object class="MixerBusFader" id="{802f1141-d33f-4470-9602-5791b6b794a1}" />
 	<object class="LoudnessMeter" id="{1efb6a9e-1f68-4673-be0e-e6acbc662586}" />
+	<object class="SpatialiserEffect" id="{5fe9c9e4-6340-429a-b340-af45dfd8d1b3}" />
 	<object class="MixerBusFader" id="{833c2064-f2e6-439a-8079-cddcdfeddb46}" />
 </objects>
