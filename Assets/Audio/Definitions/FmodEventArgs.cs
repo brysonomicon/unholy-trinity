@@ -1,9 +1,55 @@
 namespace UnholyTrinity.Audio
 {
+public enum MusicIntensityArgs
+{
+    Low,
+    Medium,
+    High
+}
+//As a note to anyone looking in here; the NewPhase args are the same as the SAMType
+//and the NewTurn args are the same as the TurnPhase
+public enum PlayerHurtArgs
+{
+    HealthHigh,
+    HealthLow,
+    Death
+}
+
+public enum PlayerStepArgs
+{
+    Dry,
+    Lava,
+    Gore
+}
 public enum PickupArgs
 {
     Armor,
     Health,
     Weapon
+}
+
+public enum RocketSfxArgs
+{
+    Move,
+    Explode
+}
+
+public enum ButtonArgs
+{
+    Hover,
+    Click
+}
+
+public enum GhostArgs
+{
+    Collect,
+    Project,
+    Recall
+}
+
+public enum WeaponArgs
+{
+    Fire,
+    Reload
 }
 }

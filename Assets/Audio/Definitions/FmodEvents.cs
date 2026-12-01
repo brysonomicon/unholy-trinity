@@ -36,9 +36,9 @@ public class FmodEvents : SoSingleton<FmodEvents>
     [field: SerializeField]
     public EventReference Gib { get; private set; }
 
-    [field: BoxGroup("Rocket")]
+    [field: BoxGroup("SFX")]
     [field: SerializeField]
-    public EventReference RockerSfx { get; private set; }
+    public EventReference RocketSfx { get; private set; }
 
     [field: BoxGroup("UI")]
     [field: SerializeField]

@@ -40,6 +40,7 @@ public class AudioManager : SoSingleton<AudioManager>
             _musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
             _musicEventInstance.release();
         }
+
         _musicEventInstance = CreateInstance(pack.BGM);
         _musicEventInstance.start();
     }
@@ -64,20 +65,21 @@ public class AudioManager : SoSingleton<AudioManager>
         return eventInstance;
     }
 
-    public StudioEventEmitter CreateEmitter(
-        EventReference eventReference,
-        GameObject emitterObject)
+    public StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
     {
-        StudioEventEmitter emitter
-            = emitterObject.GetComponent<StudioEventEmitter>();
-        if (emitter == null)
+        StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();
+        if (!emitter)
         {
-            throw new ArgumentException(
-                $"{emitterObject.name} does not have an emitter");
+            throw new ArgumentException($"{emitterObject.name} does not have an emitter");
         }
 
         emitter.EventReference = eventReference;
-        _eventEmitters.Add(emitter);
+
+        if (emitter.EventReference.IsNull)
+        {
+            _eventEmitters.Add(emitter);
+        }
+
         return emitter;
     }
 
