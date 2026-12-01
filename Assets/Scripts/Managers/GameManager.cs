@@ -2,9 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FMOD.Studio;
+using FMODUnity;
 using JetBrains.Annotations;
 using NaughtyAttributes;
 using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Players;
 using UnholyTrinity.Weapons;
 using UnholyTrinity.Hex;
@@ -150,6 +153,14 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
+    private void PlaySamAudio(SAMType type)
+    {
+        EventInstance samAudio = AudioManager.Instance.CreateInstance(FmodEvents.Instance.NewPhase);
+        RuntimeManager.StudioSystem.setParameterByNameWithLabel("Phase", type.ToString());
+        // pickupAudio.setParameterByNameWithLabel("Phase", type.ToString());
+        AudioManager.Instance.PlayOneShot(samAudio, gameObject);
+    }
+
     // each player gets a shoot, aim, and move "lane" with one slot per tick
     // a phase runs for every player before the next phase starts. both players
     // actions in the same phase happen at the same time. tickIndex is the slot
@@ -162,6 +173,7 @@ public class GameManager : Singleton<GameManager>
         #region shoot phase
 
         yield return TurnManager.CallTick(SAMType.Shoot);
+        PlaySamAudio(SAMType.Shoot);
         foreach (Player player in _players)
         {
             player.GetPlannedAction(tickIndex)?.Shoot?.Invoke();
@@ -175,6 +187,7 @@ public class GameManager : Singleton<GameManager>
         #region aim phase
 
         yield return TurnManager.CallTick(SAMType.Aim);
+        PlaySamAudio(SAMType.Aim);
         foreach (Player player in _players)
         {
             player.GetPlannedAction(tickIndex)?.Aim?.Invoke();
@@ -188,6 +201,7 @@ public class GameManager : Singleton<GameManager>
         #region move phase
 
         yield return TurnManager.CallTick(SAMType.Move);
+        PlaySamAudio(SAMType.Move);
         // respawns come before anyone moves, so a pickup that comes back this tick can be
         // collected this tick. RespawnTicks = 1 means a pickup collected on tick N is
         // available again on tick N + 1

@@ -8,7 +8,7 @@
 			<value>2</value>
 		</property>
 		<relationship name="folder">
-			<destination>{df495889-7135-4099-9c8d-cc93728cc6b7}</destination>
+			<destination>{568bd6c1-e707-42d6-b3f2-395e5f819963}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{1228118c-6d49-4580-8796-fcd039632a08}</destination>
