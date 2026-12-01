@@ -31,13 +31,5 @@ namespace Pulsar.Audio
         [field: BoxGroup("Achievement")]
         [field: SerializeField]
         public EventReference DoubleRail { get; private set; }
-
-        [field: BoxGroup("Phase")]
-        [field: SerializeField]
-        public EventReference NewPhase { get; private set; }
-
-        [field: BoxGroup("Phase")]
-        [field: SerializeField]
-        public EventReference NewTurn { get; private set; }
     }
 }

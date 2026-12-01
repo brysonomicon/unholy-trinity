@@ -28,6 +28,9 @@
 		<relationship name="timeline">
 			<destination>{a6e3db6d-3a47-414f-a545-a6cf25c04315}</destination>
 		</relationship>
+		<relationship name="parameters">
+			<destination>{de849447-6f7f-4fe6-b4e2-523b26c34bd4}</destination>
+		</relationship>
 		<relationship name="banks">
 			<destination>{b1457040-6f43-4453-bae4-8d69b9ef3460}</destination>
 		</relationship>
@@ -38,6 +41,9 @@
 		</relationship>
 	</object>
 	<object class="MasterTrack" id="{cf8426b2-e2d6-4d77-8279-abece0a58367}">
+		<relationship name="modules">
+			<destination>{7d873121-f872-480d-8300-34b92801c68c}</destination>
+		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{801a2d72-3489-451e-a088-b77b269fc2e6}</destination>
 		</relationship>
@@ -60,6 +66,11 @@
 			<value>false</value>
 		</property>
 	</object>
+	<object class="ActionSheet" id="{de849447-6f7f-4fe6-b4e2-523b26c34bd4}">
+		<relationship name="modules">
+			<destination>{7d873121-f872-480d-8300-34b92801c68c}</destination>
+		</relationship>
+	</object>
 	<object class="EventMixerMaster" id="{801a2d72-3489-451e-a088-b77b269fc2e6}">
 		<relationship name="effectChain">
 			<destination>{3a18f520-1f0b-425f-9b78-bb83b7def8a3}</destination>
@@ -71,6 +82,7 @@
 			<destination>{5604bf7c-cad1-4658-a8a5-7d4dcfc0d169}</destination>
 		</relationship>
 	</object>
+	<object class="MultiSound" id="{7d873121-f872-480d-8300-34b92801c68c}" />
 	<object class="MixerBusEffectChain" id="{12472a47-06f8-41e2-889c-e0a57da6f0ef}">
 		<relationship name="effects">
 			<destination>{1b0bcfdd-3f2d-45ff-b977-5bdea8cdf9d4}</destination>
