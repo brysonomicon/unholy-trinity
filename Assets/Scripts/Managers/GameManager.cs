@@ -157,7 +157,6 @@ public class GameManager : Singleton<GameManager>
     {
         EventInstance samAudio = AudioManager.Instance.CreateInstance(FmodEvents.Instance.NewPhase);
         RuntimeManager.StudioSystem.setParameterByNameWithLabel("Phase", type.ToString());
-        // pickupAudio.setParameterByNameWithLabel("Phase", type.ToString());
         AudioManager.Instance.PlayOneShot(samAudio, gameObject);
     }
 
