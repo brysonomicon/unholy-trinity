@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{3574ff54-6778-476c-9d96-f0147013cdf6}">
+		<property name="assetPath">
+			<value>QuakeLive/ambience/x_forbidden.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>5.51200008</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>6.7131712626995643</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

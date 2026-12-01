@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{7f009180-7792-4d48-a79d-28d94dec07ac}">
+		<property name="assetPath">
+			<value>JDSherbert - Footstep Foley SFX Pack (FREE)/JDSherbert - Footstep Foley SFX Pack - Footstep (Broken Glass - 2).ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.94791666666666663</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

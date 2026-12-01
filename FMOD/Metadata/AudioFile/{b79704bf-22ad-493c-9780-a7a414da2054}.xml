@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{b79704bf-22ad-493c-9780-a7a414da2054}">
+		<property name="assetPath">
+			<value>QuakeLive/ambience/loop_propane_01.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>22.0499992</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.4927891156462585</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{31c135c6-950d-40ae-94c3-89ea9c2b11e8}">
+		<property name="assetPath">
+			<value>JDSherbert - Footstep Foley SFX Pack (FREE)/JDSherbert - Footstep Foley SFX Pack - Footstep (Foliage - 2).ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.86458333333333337</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

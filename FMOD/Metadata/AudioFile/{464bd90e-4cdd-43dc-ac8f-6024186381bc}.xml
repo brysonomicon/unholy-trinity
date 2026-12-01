@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{464bd90e-4cdd-43dc-ac8f-6024186381bc}">
+		<property name="assetPath">
+			<value>QuakeLive/ambience/loop_bouncepad_03.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>5.51200008</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.9470246734397678</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -5,7 +5,7 @@
 			<value>Switch</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{568bd6c1-e707-42d6-b3f2-395e5f819963}</destination>
@@ -82,7 +82,11 @@
 			<destination>{b5c48671-6756-4e62-8bda-dbe5983e1fbe}</destination>
 		</relationship>
 	</object>
-	<object class="MultiSound" id="{e86201e7-1272-415f-b7a2-843bb6291e85}" />
+	<object class="MultiSound" id="{e86201e7-1272-415f-b7a2-843bb6291e85}">
+		<relationship name="sounds">
+			<destination>{690799d6-73e0-4350-99c4-90df049cf6e1}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{9388ac88-12c0-4dce-85f2-92e1763fa4bf}">
 		<relationship name="effects">
 			<destination>{e16d24a2-fd6a-4ce2-ba92-ce7373cff24e}</destination>
@@ -92,11 +96,30 @@
 	<object class="MixerBusEffectChain" id="{22ea88d6-1bd0-448c-8b6d-5aee724e1dc1}">
 		<relationship name="effects">
 			<destination>{814f3db9-7a6f-4b10-a4f8-759993a9df3c}</destination>
-			<destination>{9faaf2ed-ba35-48a4-a42a-0cbddf946718}</destination>
+			<destination>{c86efd7a-f95e-44e9-89e3-d76d5e068199}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0bf0d804-ed6f-4866-815a-4fe2eda573af}" />
+	<object class="MultiSound" id="{690799d6-73e0-4350-99c4-90df049cf6e1}">
+		<property name="volume">
+			<value>-4</value>
+		</property>
+		<relationship name="sounds">
+			<destination>{d6c97363-0fc0-4e0c-9a39-8f4dbe5f34fe}</destination>
+			<destination>{c5d74364-a302-4e3a-81bb-5bbaadfc2752}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{e16d24a2-fd6a-4ce2-ba92-ce7373cff24e}" />
 	<object class="MixerBusFader" id="{814f3db9-7a6f-4b10-a4f8-759993a9df3c}" />
-	<object class="SpatialiserEffect" id="{9faaf2ed-ba35-48a4-a42a-0cbddf946718}" />
+	<object class="LoudnessMeter" id="{c86efd7a-f95e-44e9-89e3-d76d5e068199}" />
+	<object class="SingleSound" id="{d6c97363-0fc0-4e0c-9a39-8f4dbe5f34fe}">
+		<relationship name="audioFile">
+			<destination>{d1570e3f-71bc-423f-b4bd-1490a6b3f71d}</destination>
+		</relationship>
+	</object>
+	<object class="SingleSound" id="{c5d74364-a302-4e3a-81bb-5bbaadfc2752}">
+		<relationship name="audioFile">
+			<destination>{a8c3ae6b-a64c-4800-ab60-05953addee7d}</destination>
+		</relationship>
+	</object>
 </objects>

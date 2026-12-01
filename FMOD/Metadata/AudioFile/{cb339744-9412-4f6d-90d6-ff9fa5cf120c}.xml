@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{cb339744-9412-4f6d-90d6-ff9fa5cf120c}">
+		<property name="assetPath">
+			<value>QuakeLive/ambience/1shot_underwater_03.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>5.51200008</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.2115384615384617</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

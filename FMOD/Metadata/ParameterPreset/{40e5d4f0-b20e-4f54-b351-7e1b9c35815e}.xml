@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{40e5d4f0-b20e-4f54-b351-7e1b9c35815e}">
+		<property name="name">
+			<value>WeaponState</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{209abdef-b154-400a-96a0-3d685e1e484b}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{209abdef-b154-400a-96a0-3d685e1e484b}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Fire</value>
+			<value>Reload</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

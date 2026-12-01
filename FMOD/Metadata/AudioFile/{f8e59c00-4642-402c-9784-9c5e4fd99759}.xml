@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{f8e59c00-4642-402c-9784-9c5e4fd99759}">
+		<property name="assetPath">
+			<value>QuakeLive/ambience/ambience03.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>5.51200008</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>6.3938679245283021</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

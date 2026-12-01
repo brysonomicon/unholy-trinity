@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{933ae409-8dcd-4333-ace3-0ab0f3ef2d22}">
+		<property name="name">
+			<value>PlayerHit</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{82846311-668e-48ee-ac78-28dcf7cac1fc}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{82846311-668e-48ee-ac78-28dcf7cac1fc}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>HealthHigh</value>
+			<value>HealthLow</value>
+			<value>Death</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
