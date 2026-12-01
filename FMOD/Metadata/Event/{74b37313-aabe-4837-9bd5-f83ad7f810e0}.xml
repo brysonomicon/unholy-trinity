@@ -5,7 +5,7 @@
 			<value>Ghost</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{90837b28-f83d-464a-b24d-424bb91d7aa0}</destination>
@@ -113,9 +113,6 @@
 		<property name="start">
 			<value>2</value>
 		</property>
-		<property name="volume">
-			<value>-5.5</value>
-		</property>
 		<relationship name="sounds">
 			<destination>{3321845e-1c0d-46e3-a6d9-7c4d6f31067e}</destination>
 			<destination>{dbe3e802-bf61-4095-a30b-fbd859feba62}</destination>
@@ -211,11 +208,9 @@
 	<object class="MixerBusEffectChain" id="{d8cb005b-6dd9-45dc-8650-0284d06b2aec}">
 		<relationship name="effects">
 			<destination>{ff28d9f8-7db6-4156-a529-c555feb9190f}</destination>
-			<destination>{e7682d5a-44f1-4d70-880a-351665a776f9}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{80310063-78a3-4c17-a28d-3cae15f1f5c5}" />
 	<object class="MixerBusFader" id="{ddaee931-3f3a-4d7a-a543-547ed0ac6946}" />
 	<object class="MixerBusFader" id="{ff28d9f8-7db6-4156-a529-c555feb9190f}" />
-	<object class="SpatialiserEffect" id="{e7682d5a-44f1-4d70-880a-351665a776f9}" />
 </objects>
