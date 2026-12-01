@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace UnholyTrinity.Players
 {
-    // converts this turns plan to and from a replay record
     public partial class Player
     {
         public PlayerPlanRecord ToPlanRecord()
@@ -41,9 +40,6 @@ namespace UnholyTrinity.Players
             return record;
         }
 
-        // rebuilds a plan through the same calls the planning UI makes, so every
-        // rule check runs again. expects a fresh plan from the start of the turn.
-        // returns false if any choice was rejected, which means the replay desynced
         public bool ApplyPlanRecord(PlayerPlanRecord record)
         {
             bool matches = true;
@@ -92,7 +88,6 @@ namespace UnholyTrinity.Players
             PlanShot(weapon);
         }
 
-        // rotates one step at a time the short way round, so aimStepsPerTick still applies
         private void ApplyRecordedAim(AimDirection target)
         {
             for (int i = 0; i < AimDirectionCount; i++)
@@ -140,8 +135,6 @@ namespace UnholyTrinity.Players
             return matches;
         }
 
-        // folds the state that matters for gameplay into one number. only has to be
-        // stable on the same build, it's for catching desyncs not for security
         public int GetStateHash()
         {
             unchecked
@@ -167,7 +160,6 @@ namespace UnholyTrinity.Players
             }
         }
 
-        // string.GetHashCode isn't guaranteed to match between runs
         private static int StableHash(string text)
         {
             unchecked

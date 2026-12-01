@@ -10,6 +10,7 @@ using UnholyTrinity.Weapons;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Tiles;
 using UnholyTrinity.Helpers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnityEngine;
 
@@ -98,7 +99,15 @@ public class GameManager : Singleton<GameManager>
         _beams.Clear();
         TurnManager.Reset();
 
-        UnholyRandomness.Init();
+        if (ReplayManager.IsReplaying)
+        {
+            UnholyRandomness.Init(ReplayManager.Instance.Record.Seed);
+        }
+        else
+        {
+            UnholyRandomness.Init();
+        }
+
         Debug.Log($"Match seed {UnholyRandomness.Seed}");
     }
 
@@ -136,7 +145,10 @@ public class GameManager : Singleton<GameManager>
             yield return ResolveTick(i);
         }
 
-        yield return new WaitForSeconds(turnStartDelay);
+        if (!ReplayManager.IsReplaying)
+        {
+            yield return new WaitForSeconds(turnStartDelay);
+        }
 
         RespawnDeadPlayers();
         TurnManager.EndTurn();
@@ -195,8 +207,6 @@ public class GameManager : Singleton<GameManager>
             PickupManager.AdvanceTicks(1);
         }
 
-        // a list so movers always resolve players first in registration order, then
-        // rockets in fire order. needed for replays to be deterministic
         List<MoveData> movingObjects = new();
 
         // [CB] TODO: Make a common interface for movement.

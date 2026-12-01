@@ -6,12 +6,10 @@ using UnityEngine;
 
 namespace UnholyTrinity.Replays
 {
-    // reads and writes match records under persistentDataPath/Replays
     public static class ReplayStorage
     {
         private const string Extension = ".json";
 
-        // oldest files past this are deleted when a new recording starts
         private const int MaxFiles = 30;
 
         public static string Folder => Path.Combine(Application.persistentDataPath, "Replays");
@@ -22,8 +20,6 @@ namespace UnholyTrinity.Replays
             return Path.Combine(Folder, $"{stamp}_{mapId}{Extension}");
         }
 
-        // writes to a temp file and swaps it in, so a crash mid write
-        // leaves the previous save intact
         public static void Save(MatchRecord record, string path)
         {
             Directory.CreateDirectory(Folder);
@@ -41,7 +37,6 @@ namespace UnholyTrinity.Replays
             }
         }
 
-        // null if the file is missing, unreadable or from another version
         public static MatchRecord Load(string path)
         {
             if (!File.Exists(path))
@@ -68,7 +63,6 @@ namespace UnholyTrinity.Replays
             }
         }
 
-        // newest first
         public static List<string> ListFiles()
         {
             if (!Directory.Exists(Folder))
@@ -79,6 +73,25 @@ namespace UnholyTrinity.Replays
             return Directory.GetFiles(Folder, "*" + Extension)
                 .OrderByDescending(File.GetLastWriteTimeUtc)
                 .ToList();
+        }
+
+        public static bool TryGetLatestIncomplete(out string path, out MatchRecord record)
+        {
+            foreach (string file in ListFiles())
+            {
+                MatchRecord loaded = Load(file);
+
+                if (loaded != null && !loaded.Complete && loaded.Turns.Count > 0)
+                {
+                    path = file;
+                    record = loaded;
+                    return true;
+                }
+            }
+
+            path = null;
+            record = null;
+            return false;
         }
 
         public static void PruneOldFiles()

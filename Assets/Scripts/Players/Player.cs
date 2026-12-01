@@ -7,6 +7,7 @@ using Nrjwolf.Tools.AttachAttributes;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -206,7 +207,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     private void OnTurnEnd()
     {
         ClearPlan();
-        directionCompass.Show(_mapManager.Layout);
+        ShowCompass();
     }
 
     private IEnumerator OnTock(SAMType arg)
@@ -1037,8 +1038,18 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (newPhase == turnPhase)
         {
             ProjectPlan();
-            directionCompass.Show(_mapManager.Layout);
+            ShowCompass();
         }
+    }
+
+    private void ShowCompass()
+    {
+        if (ReplayManager.IsReplaying)
+        {
+            return;
+        }
+
+        directionCompass.Show(_mapManager.Layout);
     }
 
     #endregion

@@ -1,22 +1,50 @@
 using System;
+using System.Collections;
+using TMPro;
 using UnholyTrinity.Helpers;
+using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
 using UnholyTrinity.Players;
 using UnholyTrinity.Turns;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace UnholyTrinity.Replays
 {
-    // owns the match record. records every turn's plans to disk as the match is played,
-    // so the file is both a replay and an autosave. playback will live here too
     public class ReplayManager : Singleton<ReplayManager>
     {
         [SerializeField] private bool recordMatches = true;
 
+        [Tooltip("Time scale while a replay plays.")]
+        [SerializeField, Min(0.1f)] private float replaySpeed = 2f;
+
+        [Tooltip("Optional. Shows replay progress.")]
+        [SerializeField] private TMP_Text replayLabel;
+
+        public static bool IsReplaying { get; private set; }
+
+        public static event Action<bool> ReplayModeChanged;
+
         private MatchRecord _record;
         private string _path;
 
+        private int _replayTurn;
+
         public MatchRecord Record => _record;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            if (ReplaySession.IsActive)
+            {
+                _record = ReplaySession.Pending;
+                _path = ReplaySession.FilePath;
+                _replayTurn = 0;
+                IsReplaying = true;
+                ReplaySession.Clear();
+            }
+        }
 
         private void OnEnable()
         {
@@ -30,15 +58,33 @@ namespace UnholyTrinity.Replays
             TurnManager.TurnEndEvent -= OnTurnEnd;
         }
 
-        // PlayerSpawner.Start has already run ResetGame, so the seed is set
-        private void Start()
+        private void OnDestroy()
         {
-            if (!recordMatches)
+            if (Instance != this || !IsReplaying)
             {
                 return;
             }
 
+            IsReplaying = false;
+            Time.timeScale = 1f;
+        }
+
+        private void Start()
+        {
             string mapId = MapManager.Instance.Definition.name;
+
+            if (IsReplaying)
+            {
+                StartReplay(mapId);
+                return;
+            }
+
+            SetLabel(null);
+
+            if (!recordMatches)
+            {
+                return;
+            }
 
             _record = new MatchRecord
             {
@@ -51,27 +97,151 @@ namespace UnholyTrinity.Replays
             Debug.Log($"Recording match to {_path}");
         }
 
-        // plans are locked once resolution starts, so both players plans are saved
-        // here. a crash during resolution still keeps the turn
-        private void OnNewPhase(TurnPhase phase)
+        #region Playback
+
+        private void StartReplay(string loadedMapId)
         {
-            if (_record == null || phase != TurnPhase.Resolution)
+            if (_record.MapId != loadedMapId)
+            {
+                Debug.LogError($"Replay is for map {_record.MapId} but {loadedMapId} is loaded, playing live instead");
+                _record = null;
+                FinishReplay();
+                return;
+            }
+
+            Debug.Log($"Replaying {_record.Turns.Count} turns from {_path}, seed {_record.Seed}");
+            Time.timeScale = replaySpeed;
+            ReplayModeChanged?.Invoke(true);
+            UpdateReplayLabel();
+
+            if (_record.Turns.Count == 0)
+            {
+                FinishReplay();
+            }
+        }
+
+        private IEnumerator PlayRecordedPlan(TurnPhase phase)
+        {
+            yield return null;
+
+            int playerIndex = phase == TurnPhase.PlayerOne ? 0 : 1;
+            TurnRecord turn = _record.Turns[_replayTurn];
+            Player player = GameManager.Instance.CurrentPlayer;
+
+            if (playerIndex < turn.Players.Count &&
+                !player.ApplyPlanRecord(turn.Players[playerIndex]))
+            {
+                Debug.LogWarning($"Replay desync: {player.name}'s plan on turn {_replayTurn + 1} was rejected");
+            }
+
+            TurnManager.EndTurn();
+        }
+
+        private void CheckStateHash(TurnRecord turn)
+        {
+            int hash = GetStateHash();
+
+            if (!turn.Resolved)
+            {
+                turn.Resolved = true;
+                turn.StateHash = hash;
+                Save();
+            }
+            else if (turn.StateHash != hash)
+            {
+                Debug.LogWarning($"Replay desync after turn {_replayTurn + 1}: state hash {hash}, recorded {turn.StateHash}");
+            }
+        }
+
+        private void FinishReplay()
+        {
+            Time.timeScale = 1f;
+
+            if (_record != null && _record.Complete)
+            {
+                Debug.Log("Replay finished");
+                SetLabel("Replay finished");
+                return;
+            }
+
+            Debug.Log("Replay caught up, continuing live");
+            IsReplaying = false;
+            SetLabel(null);
+            ReplayModeChanged?.Invoke(false);
+        }
+
+        private void UpdateReplayLabel()
+        {
+            SetLabel($"REPLAY  turn {Mathf.Min(_replayTurn + 1, _record.Turns.Count)}/{_record.Turns.Count}");
+        }
+
+        private void SetLabel(string text)
+        {
+            if (replayLabel == null)
             {
                 return;
             }
 
-            TurnRecord turn = new();
-
-            foreach (Player player in GameManager.Instance.Players)
-            {
-                turn.Players.Add(player.ToPlanRecord());
-            }
-
-            _record.Turns.Add(turn);
-            Save();
+            replayLabel.gameObject.SetActive(text != null);
+            replayLabel.text = text ?? "";
         }
 
-        // fires after resolution and respawns, before plans are cleared
+        [ContextMenu("Replay This Match")]
+        private void ReplayThisMatch()
+        {
+            if (!Application.isPlaying || _record == null || _record.Turns.Count == 0)
+            {
+                Debug.LogWarning("Nothing recorded yet");
+                return;
+            }
+
+            MatchRecord saved = ReplayStorage.Load(_path);
+
+            if (saved == null)
+            {
+                return;
+            }
+
+            SelectedMap.Set(MapManager.Instance.Definition);
+            ReplaySession.Set(saved, _path);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        #endregion
+
+        #region Turn events
+
+        private void OnNewPhase(TurnPhase phase)
+        {
+            if (_record == null)
+            {
+                return;
+            }
+
+            if (IsReplaying)
+            {
+                if (phase != TurnPhase.Resolution && _replayTurn < _record.Turns.Count)
+                {
+                    StartCoroutine(PlayRecordedPlan(phase));
+                }
+
+                return;
+            }
+
+            if (phase == TurnPhase.Resolution)
+            {
+                TurnRecord turn = new();
+
+                foreach (Player player in GameManager.Instance.Players)
+                {
+                    turn.Players.Add(player.ToPlanRecord());
+                }
+
+                _record.Turns.Add(turn);
+                Save();
+            }
+        }
+
         private void OnTurnEnd()
         {
             if (_record == null || _record.Turns.Count == 0)
@@ -79,9 +249,30 @@ namespace UnholyTrinity.Replays
                 return;
             }
 
-            _record.Turns[^1].StateHash = GetStateHash();
+            if (IsReplaying)
+            {
+                CheckStateHash(_record.Turns[_replayTurn]);
+                _replayTurn++;
+
+                if (_replayTurn >= _record.Turns.Count)
+                {
+                    FinishReplay();
+                }
+                else
+                {
+                    UpdateReplayLabel();
+                }
+
+                return;
+            }
+
+            TurnRecord turn = _record.Turns[^1];
+            turn.Resolved = true;
+            turn.StateHash = GetStateHash();
             Save();
         }
+
+        #endregion
 
         public static int GetStateHash()
         {
@@ -106,7 +297,6 @@ namespace UnholyTrinity.Replays
             }
             catch (Exception e)
             {
-                // a failed save shouldn't stop the match
                 Debug.LogWarning($"Couldn't save match record: {e.Message}");
             }
         }

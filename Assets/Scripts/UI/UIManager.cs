@@ -4,6 +4,7 @@ using UnholyTrinity.Helpers;
 using UnholyTrinity.Players;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -28,6 +29,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         TurnManager.NewPhaseEvent += OnNewPhase;
+        ReplayManager.ReplayModeChanged += OnReplayModeChanged;
 
         backButton.onClick.AddListener(OnBackClicked);
         confirmButton.onClick.AddListener(OnConfirmClicked);
@@ -37,19 +39,38 @@ public class UIManager : MonoBehaviour
     private void OnDestroy()
     {
         TurnManager.NewPhaseEvent -= OnNewPhase;
+        ReplayManager.ReplayModeChanged -= OnReplayModeChanged;
     }
 
     private void OnNewPhase(TurnPhase newPhase)
     {
         ClearCardSection();
-        if (newPhase == TurnPhase.Resolution)
+        if (newPhase == TurnPhase.Resolution || ReplayManager.IsReplaying)
         {
-            samGrid.Hide();
-            deckControls.SetActive(false);
+            HidePlanningControls();
             return;
         }
 
         GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private void OnReplayModeChanged(bool replaying)
+    {
+        ClearCardSection();
+        if (replaying || TurnManager.CurrentPhase == TurnPhase.Resolution)
+        {
+            HidePlanningControls();
+            return;
+        }
+
+        GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private void HidePlanningControls()
+    {
+        samGrid.Hide();
+        deckControls.SetActive(false);
+        endTurnButton.gameObject.SetActive(!ReplayManager.IsReplaying);
     }
 
     private void OnBackClicked()
@@ -102,6 +123,7 @@ public class UIManager : MonoBehaviour
             PlanAndRefresh(() => current.RewindPlanningTo(tickIndex, step)));
 
         deckControls.SetActive(true);
+        endTurnButton.gameObject.SetActive(true);
         backButton.interactable =
             current.PlanningTickOfTurn > 1 || current.PlanningStep != SAMType.Shoot;
         confirmLabel.text = current.CanAdvancePlanningStep

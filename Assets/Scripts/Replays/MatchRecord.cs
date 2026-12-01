@@ -5,8 +5,6 @@ using UnholyTrinity.Weapons;
 
 namespace UnholyTrinity.Replays
 {
-    // everything needed to rebuild a match: the map, the rng seed and every
-    // players plan for every turn. plain fields only so JsonUtility can write it
     [Serializable]
     public class MatchRecord
     {
@@ -16,7 +14,6 @@ namespace UnholyTrinity.Replays
         public string MapId;
         public int Seed;
 
-        // false until the match has a real ending, a partial record can be resumed
         public bool Complete;
 
         public List<TurnRecord> Turns = new();
@@ -25,22 +22,19 @@ namespace UnholyTrinity.Replays
     [Serializable]
     public class TurnRecord
     {
-        // same order as GameManager.Players, index 0 is player 1
         public List<PlayerPlanRecord> Players = new();
 
-        // checksum of the game state once this turn resolved, used to catch replay desyncs
+        public bool Resolved;
+
         public int StateHash;
     }
 
     [Serializable]
     public class PlayerPlanRecord
     {
-        // one per planned tick, can be fewer than TicksPerTurn
         public List<TickRecord> Ticks = new();
     }
 
-    // the choices a player made for one tick. derived values like the move path
-    // and momentum are rebuilt by the planning code when the record is applied
     [Serializable]
     public class TickRecord
     {
