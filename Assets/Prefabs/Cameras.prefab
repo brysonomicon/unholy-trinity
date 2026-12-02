@@ -1,0 +1,533 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1446448641209515591
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9056221154838242595}
+  - component: {fileID: 1088107642287618560}
+  m_Layer: 0
+  m_Name: Cameras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9056221154838242595
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446448641209515591}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.02767, y: 0, z: 9.34244}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7174361377488807201}
+  - {fileID: 9000673869294267313}
+  - {fileID: 898122102542867283}
+  - {fileID: 8885754436596995715}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1088107642287618560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446448641209515591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2056ed65a337a664eb0c53d9a39f1a2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
+  resolutionCamera: {fileID: 2548350776528156224}
+  brain: {fileID: 5710822473879459765}
+  toggleCloseViewAction:
+    m_Name: ToggleCloseView
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 8ab9cd36-798c-42df-b5ea-f83dddfdc9cd
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 780f17e8-389c-4eeb-87d9-044cb34d2c79
+      m_Path: <Keyboard>/tab
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: ToggleCloseView
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  freeCam: {fileID: 2540314825737507387}
+--- !u!1 &3789067091809208311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8885754436596995715}
+  - component: {fileID: 5620116664104606371}
+  m_Layer: 0
+  m_Name: CameraBounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8885754436596995715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3789067091809208311}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 13.54924, y: 27.6, z: -23.74244}
+  m_LocalScale: {x: 121.7, y: 55, z: 126.3}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9056221154838242595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5620116664104606371
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3789067091809208311}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &4259106445643621122
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7174361377488807201}
+  - component: {fileID: 3741993710929067064}
+  - component: {fileID: 2540314825737507387}
+  m_Layer: 0
+  m_Name: FreeCam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7174361377488807201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4259106445643621122}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.18808486, y: 0.8108624, z: -0.36826298, w: -0.41413605}
+  m_LocalPosition: {x: -12.063108, y: 1.829551, z: -23.607208}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9056221154838242595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3741993710929067064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4259106445643621122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 0
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60.000004
+    OrthographicSize: 5
+    NearClipPlane: 0.3
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!114 &2540314825737507387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4259106445643621122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a8ddc378ef10ac488fd4bbd5701894c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnholyTrinity.Camera.FreeCamController
+  moveSpeed: 10
+  fastMultiplier: 3
+  lookSensitivity: 0.1
+  bounds: {fileID: 5620116664104606371}
+  forwardAction:
+    m_Name: FreeCamForward
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: abfd24fc-ac71-4a03-87ec-02d0c0495c18
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 680d13ac-c499-474d-9e30-dcae2067e9f4
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamForward
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  backAction:
+    m_Name: FreeCamBack
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: fa2678a8-bec8-43c8-96df-08de33ff6ba9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: bd251f90-afdc-48de-b298-be50efb3e73d
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamBack
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  leftAction:
+    m_Name: FreeCamLeft
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 84a9f6ec-ae0e-46cc-980e-6a4edcd32e8a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 802eb70a-8842-405b-9679-17a23961a17b
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamLeft
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  rightAction:
+    m_Name: FreeCamRight
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: dc3127e7-da63-4aaa-977d-03206212e5b7
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: ce945e6c-f5cd-45f9-a8bd-f95134493586
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamRight
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  upAction:
+    m_Name: FreeCamUp
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 4dbbc7e1-31a9-45c2-9351-f50d44ebe02c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 5fa16a61-d437-4569-a44f-0501c0554c94
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamUp
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  downAction:
+    m_Name: FreeCamDown
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 3c7b2d5f-76f5-4594-9044-82c17a14a1b6
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: cc669f66-0204-46bd-8554-2b2190f4fc3d
+      m_Path: <Keyboard>/q
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamDown
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  fastAction:
+    m_Name: FreeCamFast
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 8479ecdc-cfd2-4398-9f1a-faad26b67ffa
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: b9b04de9-7cdb-462d-8904-7f14e80ce469
+      m_Path: <Keyboard>/leftShift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamFast
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  lookHoldAction:
+    m_Name: FreeCamLookHold
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b99335f8-8e4d-48b4-9f7c-ef1aa5befb26
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 23719713-9e08-42dc-a82c-e5943a6993e1
+      m_Path: <Mouse>/rightButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamLookHold
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  lookAction:
+    m_Name: FreeCamLook
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: f30a0a07-65eb-4050-8141-58758702f111
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: eb28a4c8-b871-488c-a605-02d38a2abb45
+      m_Path: <Mouse>/delta
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: FreeCamLook
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+--- !u!1001 &3444829422730307183
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9056221154838242595}
+    m_Modifications:
+    - target: {fileID: 431473537061390835, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_Name
+      value: Main Camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.02767
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0071406383
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.34244
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 12.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7593800750552407106, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+      propertyPath: field of view
+      value: 70.000786
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+--- !u!114 &5710822473879459765 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6957662111099023834, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+  m_PrefabInstance: {fileID: 3444829422730307183}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
+--- !u!4 &9000673869294267313 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
+  m_PrefabInstance: {fileID: 3444829422730307183}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9021792544415638978
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9056221154838242595}
+    m_Modifications:
+    - target: {fileID: 523592519105251754, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: freeCam
+      value: 
+      objectReference: {fileID: 2540314825737507387}
+    - target: {fileID: 908734610078136911, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_Name
+      value: ResolutionCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.02767
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.34244
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 523592519105251754, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+--- !u!4 &898122102542867283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+  m_PrefabInstance: {fileID: 9021792544415638978}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2548350776528156224 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6804471755405808514, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
+  m_PrefabInstance: {fileID: 9021792544415638978}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
