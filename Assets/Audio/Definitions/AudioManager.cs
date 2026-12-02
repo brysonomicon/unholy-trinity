@@ -45,6 +45,12 @@ public class AudioManager : SoSingleton<AudioManager>
         _musicEventInstance.start();
     }
 
+    public void SetMusicIntensity(MusicIntensityArgs intensity)
+    {
+        RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensity,
+            intensity.ToString());
+    }
+
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
     {
         RuntimeManager.PlayOneShot(sound, worldPos);

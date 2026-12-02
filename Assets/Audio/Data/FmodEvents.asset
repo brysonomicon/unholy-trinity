@@ -28,13 +28,13 @@ MonoBehaviour:
       Data3: -1083181381
       Data4: 904764653
     Path: event:/Player/Step
-  <NewPhase>k__BackingField:
+  <Resolution>k__BackingField:
     Guid:
       Data1: -1215129909
       Data2: 1110493070
       Data3: 716486036
       Data4: -183795239
-    Path: event:/LevelTemplate/NewPhase
+    Path: event:/LevelTemplate/Resolution
   <NewTurn>k__BackingField:
     Guid:
       Data1: -2043702771
@@ -100,11 +100,11 @@ MonoBehaviour:
     Path: event:/Weapons/Rail
   <RocketLauncher>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 504072228
+      Data2: 1187686665
+      Data3: -1673529685
+      Data4: 2144497263
+    Path: event:/Weapons/Rocket
   <WeaponSwitch>k__BackingField:
     Guid:
       Data1: -1785300982

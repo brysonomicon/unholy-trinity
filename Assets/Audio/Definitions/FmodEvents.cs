@@ -21,11 +21,11 @@ public class FmodEvents : SoSingleton<FmodEvents>
     public EventReference Step { get; private set; }
 
     [field: BoxGroup("Level")]
-    [field: SerializeField]
-    public EventReference NewPhase { get; private set; }
-
+    [field:SerializeField]
+    public EventReference Resolution { get; private set; }
+    
     [field: BoxGroup("Level")]
-    [field: SerializeField]
+    [field:SerializeField]
     public EventReference NewTurn { get; private set; }
 
     [field: BoxGroup("SFX")]

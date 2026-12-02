@@ -69,7 +69,7 @@ public class Rocket : MonoBehaviour
     {
         EventInstance eventInstance = AudioManager.Instance.CreateInstance(FmodEvents.Instance.RocketLauncher);
         const WeaponArgs type = WeaponArgs.Fire;
-        eventInstance.setParameterByNameWithLabel(FmodEventParameterNames.WeaponArgName, type.ToString());
+        eventInstance.setParameterByNameWithLabel(FmodEventParameterNames.k_WeaponArgName, type.ToString());
         AudioManager.Instance.PlayOneShot(eventInstance, gameObject);
         eventInstance.release();
     }
@@ -93,7 +93,7 @@ public class Rocket : MonoBehaviour
         }
 
         const RocketSfxArgs sfxArg = RocketSfxArgs.Move;
-        emitter.EventInstance.setParameterByNameWithLabel(FmodEventParameterNames.RocketSfxArgName, sfxArg.ToString());
+        emitter.EventInstance.setParameterByNameWithLabel(FmodEventParameterNames.k_RocketSfxArgName, sfxArg.ToString());
         yield return null;
         emitter.Play();
     }

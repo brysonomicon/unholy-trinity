@@ -8,7 +8,7 @@ public partial class Player
         AudioManager.Instance.PlayOneShot(
             FmodEvents.Instance.Pickup,
             gameObject,
-            FmodEventParameterNames.PickupArgName,
+            FmodEventParameterNames.k_PickupArgName,
             type.ToString()
         );
 
@@ -27,7 +27,7 @@ public partial class Player
         AudioManager.Instance.PlayOneShot(
             FmodEvents.Instance.PlayerHurt,
             gameObject,
-            FmodEventParameterNames.PlayerHurtName,
+            FmodEventParameterNames.k_PlayerHurtName,
             hurtState.ToString()
         );
     }

@@ -115,6 +115,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{1972ebba-054f-4cdd-b81a-7d801a8f3381}">
+		<relationship name="modulators">
+			<destination>{0072c427-daea-49cf-b421-ba7361484f60}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{1079ad28-a876-4e3a-8463-55b73541c0c7}</destination>
 		</relationship>
@@ -254,6 +257,20 @@
 		<relationship name="markerTrack">
 			<destination>{a9470c57-f326-43c1-84e4-d26f1a03a606}</destination>
 		</relationship>
+	</object>
+	<object class="ADSRModulator" id="{0072c427-daea-49cf-b421-ba7361484f60}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-80</value>
+		</property>
+		<property name="attackTime">
+			<value>0</value>
+		</property>
+		<property name="finalValue">
+			<value>-80</value>
+		</property>
 	</object>
 	<object class="MixerBusEffectChain" id="{1079ad28-a876-4e3a-8463-55b73541c0c7}">
 		<relationship name="effects">

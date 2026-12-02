@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using FMODUnity;
 using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
 using Unity.Cinemachine;
 using UnholyTrinity.Players;
 using UnholyTrinity.Turns;
@@ -27,6 +28,7 @@ public class CameraManager : Singleton<CameraManager>
     [SerializeField] [GetComponent] private StudioListener studioListener;
     [SerializeField] [GetComponent] private CinemachineCamera resolutionCamera;
     [SerializeField] private CinemachineBrain brain;
+
     [SerializeField] private InputAction toggleCloseViewAction =
         new("ToggleCloseView", InputActionType.Button, "<Keyboard>/tab");
 
@@ -79,7 +81,7 @@ public class CameraManager : Singleton<CameraManager>
         Player.PlayerSpawned += RegisterPlayerTracked;
     }
 
-    public void RegisterPlayerTracked(Player player)
+    private void RegisterPlayerTracked(Player player)
     {
         var targetGroup =
             resolutionCamera.GetComponent<CinemachineTargetGroup>();
@@ -102,6 +104,7 @@ public class CameraManager : Singleton<CameraManager>
         {
             yield break;
         }
+
         Activate(resolutionCamera);
         NotifyView();
         //wait 1 frame for camera to update
@@ -111,6 +114,8 @@ public class CameraManager : Singleton<CameraManager>
             studioListener.SetAttenuationObject(null);
             yield return null;
         }
+
+        PlayResolutionAudio();
     }
 
     private void OnPhaseChanged(TurnPhase phase)
@@ -124,6 +129,12 @@ public class CameraManager : Singleton<CameraManager>
         }
 
         ResetAndRefresh(playerPhaseMap[phase]);
+        AudioManager.Instance.PlayOneShot(FmodEvents.Instance.NewTurn, gameObject, FmodEventParameterNames.k_TurnChangedName, phase.ToString());
+    }
+
+    private void PlayResolutionAudio()
+    {
+        AudioManager.Instance.PlayOneShot(FmodEvents.Instance.Resolution, gameObject.transform.position);
     }
 
     private void OnToggleInput(InputAction.CallbackContext _) => CycleView();

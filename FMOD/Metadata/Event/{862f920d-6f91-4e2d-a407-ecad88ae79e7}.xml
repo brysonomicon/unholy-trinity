@@ -65,7 +65,6 @@
 		<relationship name="modules">
 			<destination>{2500bf59-d5bd-4a47-bed4-700f3d4dcec3}</destination>
 			<destination>{c841c4d1-36e4-4887-b97b-237e5bf0a5ac}</destination>
-			<destination>{6bb9ce75-afe8-4d88-81cf-eb62a807d353}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{511a85b0-ae3c-4f1f-a9b5-86931b5d2b67}</destination>
@@ -78,7 +77,6 @@
 	</object>
 	<object class="ParameterProxy" id="{45d96fb1-02fb-4a28-9f01-d0ebf4cd60fe}">
 		<relationship name="modules">
-			<destination>{6bb9ce75-afe8-4d88-81cf-eb62a807d353}</destination>
 			<destination>{2500bf59-d5bd-4a47-bed4-700f3d4dcec3}</destination>
 			<destination>{c841c4d1-36e4-4887-b97b-237e5bf0a5ac}</destination>
 		</relationship>
@@ -112,16 +110,11 @@
 		<property name="start">
 			<value>1</value>
 		</property>
-		<relationship name="audioFile">
-			<destination>{921931ee-20c2-4986-a90a-b50e2bf31a95}</destination>
-		</relationship>
-	</object>
-	<object class="SingleSound" id="{6bb9ce75-afe8-4d88-81cf-eb62a807d353}">
-		<property name="start">
-			<value>2</value>
+		<property name="startOffset">
+			<value>15</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{5eca372a-1c11-4e12-9d23-f59fa9b0e05a}</destination>
+			<destination>{921931ee-20c2-4986-a90a-b50e2bf31a95}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{511a85b0-ae3c-4f1f-a9b5-86931b5d2b67}">

@@ -55,9 +55,11 @@ public enum WeaponArgs
 
 public static class FmodEventParameterNames
 {
-    public static readonly string RocketSfxArgName = "Rocket";
-    public static readonly string WeaponArgName = "WeaponState";
-    public static readonly string PickupArgName = "Pickup";
-    public static readonly string PlayerHurtName = "PlayerHit";
+    public const string k_RocketSfxArgName = "Rocket";
+    public const string k_WeaponArgName = "WeaponState";
+    public const string k_PickupArgName = "Pickup";
+    public const string k_PlayerHurtName = "PlayerHit";
+    public const string k_TurnChangedName = "Turn";
+    public const string k_MusicIntensity = "Intensity";
 }
 }

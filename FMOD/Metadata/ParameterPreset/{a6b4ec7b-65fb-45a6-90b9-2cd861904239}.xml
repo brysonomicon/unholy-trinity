@@ -16,14 +16,13 @@
 			<value>2</value>
 		</property>
 		<property name="maximum">
-			<value>3</value>
+			<value>2</value>
 		</property>
 		<property name="enumerationLabels">
-			<value>Player1</value>
-			<value>Player2</value>
-			<value>Resolution</value>
+			<value>PlayerOne</value>
+			<value>PlayerTwo</value>
 		</property>
-		<property name="isGlobal">
+		<property name="isHeld">
 			<value>true</value>
 		</property>
 		<property name="initialValue">
