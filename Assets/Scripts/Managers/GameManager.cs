@@ -269,6 +269,18 @@ public class GameManager : Singleton<GameManager>
                     {
                         p2Mover.BounceTo(player2.Coord);        
                     }
+
+                    if(player1.Coord == player2.Coord)
+                    {
+                        if (p1Dir.HasValue && player1.TryBounce(p1Dir.Value.Opposite()))
+                        {
+                            p1Mover?.BounceTo(player1.Coord);
+                        }
+                        if (player1.Coord == player2.Coord && p2Dir.HasValue && player2.TryBounce(p2Dir.Value.Opposite()))
+                        {
+                            p2Mover?.BounceTo(player2.Coord);
+                        }
+                    }
                     
                     p1Mover?.Stop();
                     p2Mover?.Stop();
@@ -281,13 +293,18 @@ public class GameManager : Singleton<GameManager>
                     MoveData fasterData = movingObjects.First(mover => mover.BaseObject == highMomentum.gameObject);
                     MoveData slowerData = movingObjects.FirstOrDefault(mover => mover.BaseObject == lowMomentum.gameObject);
                     HexDirection pushDir = highMomentum.Momentum.ToDirection();
-                    if (lowMomentum.TryBounce(pushDir) && 
-                        slowerData != null)
-                    {
-                        slowerData.BounceTo(lowMomentum.Coord);
-                    }
 
+                    if (lowMomentum.TryBounce(pushDir))
+                    {
+                        slowerData?.BounceTo(lowMomentum.Coord);
+                    }
+                    // target pinned
+                    else if (highMomentum.TryBounce(pushDir.Opposite()))
+                    {
+                        fasterData?.BounceTo(highMomentum.Coord);
+                    }
                     slowerData?.Stop();
+                    fasterData?.Stop();
                     
                 }
             }
