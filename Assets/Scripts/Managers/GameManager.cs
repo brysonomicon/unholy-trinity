@@ -240,7 +240,7 @@ public class GameManager : Singleton<GameManager>
 
                 //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
                 // Only continue if both cases are false
-                if (!(OnSameTile() || !PlayersCrossedEdges(p1Mover, p2Mover)))
+                if (!(OnSameTile() || PlayersCrossedEdges(p1Mover, p2Mover)))
                 {
                     continue;
                 }
