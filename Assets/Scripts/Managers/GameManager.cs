@@ -254,34 +254,36 @@ public class GameManager : Singleton<GameManager>
                     player1.TakeDamage(p1Speed, player2);
                     player2.TakeDamage(p1Speed, player1);
                     var movers = movingObjects.Where(mover => mover.BaseObject.TryGetComponent(out Player _)).ToList();
-                    var p1Mover = movers.First(mover => mover.BaseObject == player1.gameObject);
-                    var p2Mover = movers.First(mover => mover.BaseObject == player2.gameObject);
+                    var p1Mover = movers.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
+                    var p2Mover = movers.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
                     var p1BounceDir = p2Mover.CurrentDirection;
                     var p2BounceDir = p1Mover.CurrentDirection;
-                    p1Mover.BounceBack(p1BounceDir);
-                    p2Mover.BounceBack(p2BounceDir);
-                    player1.LerpToCoord(p1Mover.CurrentPos);
-                    player2.LerpToCoord(p2Mover.CurrentPos);
-                    p1Mover.Stop();
-                    p2Mover.Stop();
+                    if (player1.TryBounce(p1BounceDir.Opposite()) && p1Mover != null)
+                    {
+                        p1Mover.BounceTo(player1.Coord);        
+                    }
+                    if (player2.TryBounce(p2BounceDir.Opposite()) && p2Mover != null)
+                    {
+                        p2Mover.BounceTo(player2.Coord);        
+                    }
+                    p1Mover?.Stop();
+                    p2Mover?.Stop();
                 }
                 //Higher momentum deals damage
                 else
                 {
                     lowMomentum.TakeDamage(HexCoord.Distance(HexCoord.Zero, highMomentum.Momentum), highMomentum);
-                    for (int i = 0; i < movingObjects.Count; i++)
+
+                    MoveData fasterData = movingObjects.First(mover => mover.BaseObject == highMomentum.gameObject);
+                    MoveData slowerData = movingObjects.FirstOrDefault(mover => mover.BaseObject == lowMomentum.gameObject);
+                    if (lowMomentum.TryBounce(fasterData.CurrentDirection.Opposite()) && 
+                        slowerData != null)
                     {
-                        MoveData moveData = movingObjects.ToList()[i];
-                        if (moveData.BaseObject != lowMomentum.gameObject)
-                        {
-                            continue;
-                        }
-                        //Slower player is bounced back based on faster player direction
-                        MoveData fasterData = movingObjects.First(mover => mover.BaseObject == highMomentum.gameObject);
-                        moveData.BounceBack(fasterData.CurrentDirection);
-                        lowMomentum.LerpToCoord(moveData.CurrentPos);
-                        moveData.Stop();
+                        slowerData.BounceTo(lowMomentum.Coord);
                     }
+
+                    slowerData?.Stop();
+                    
                 }
             }
         }

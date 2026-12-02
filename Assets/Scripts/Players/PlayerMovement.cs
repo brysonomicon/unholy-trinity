@@ -215,6 +215,21 @@ public partial class Player
         return next != Coord;
     }
 
+    // pushes the player one hex outside their planned move, used by melee bounces.
+    // returns false and stays put if that hex isn't walkable
+    public bool TryBounce(HexDirection direction)
+    {
+        if (!TryStep(direction, out HexCoord next))
+        {
+            return false;
+        }
+
+        Coord = next;
+        _tickMovePath.Add(Coord);
+        LerpToCoord(Coord);
+        return true;
+    }
+
     private HexCoord GetStepDestination(HexCoord from,
         HexDirection direction)
     {

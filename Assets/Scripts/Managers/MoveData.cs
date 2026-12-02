@@ -39,18 +39,21 @@ public class MoveData : IEquatable<MoveData>
         CurrentRatio = 0;
         BaseRatio = ratio;
         _moveEnumerator = startingData;
+        if (!startingData.MoveNext())
+        {
+            Debug.LogWarning($"{BaseObject.name} has no move data, so it will not move");
+            BaseRatio = 0;
+        }
+        // startingData.MoveNext();
         CurrentPos = startingData.Current.Item2;
         PreviousPos = startingData.Current.Item2;
-        startingData.MoveNext();
     }
 
-    public void BounceBack(HexDirection collisionDirection)
+    public void BounceTo(HexCoord destination)
     {
-        string msg = $"{BaseObject.name} bounced from {CurrentPos} ";
+        Debug.Log($"{BaseObject.name} bounced from {CurrentPos} to {destination}");
         PreviousPos = CurrentPos;
-        CurrentPos += collisionDirection.Opposite();
-        Assert.AreNotEqual(PreviousPos, CurrentPos);
-        Debug.Log(msg + $"to {CurrentPos}");
+        CurrentPos = destination;
     }
 
     public void Stop()
