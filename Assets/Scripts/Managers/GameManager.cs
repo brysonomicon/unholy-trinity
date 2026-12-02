@@ -198,11 +198,11 @@ public class GameManager : Singleton<GameManager>
         foreach (Player player in _players)
         {
             player.BeginMovePhase();
-            IEnumerator<(int, HexCoord)> playerMove =
-                player.GetPlannedAction(tickIndex)?.Move.Invoke();
+            UnholyAction action = player.GetPlannedAction(tickIndex);
+            IEnumerator<(int, HexCoord)> playerMove = action?.Move.Invoke();
             if (playerMove == null) continue;
             movingObjects.Add(new MoveData(
-                WithTileEffects(player, playerMove), player.gameObject));
+                WithTileEffects(player, action, playerMove), player.gameObject));
         }
 
         _rockets.ForEach(rocket =>
@@ -236,8 +236,9 @@ public class GameManager : Singleton<GameManager>
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so
     // pickups vanish as the player reaches them. the first yield is where the player starts. ends
     // with 0 moves left when the move finishes, is blocked, or the player dies, so the movement
-    // manager knows the player is done. a portal entrance moves the player on to its target
-    private IEnumerator<(int, HexCoord)> WithTileEffects(Player player,
+    // manager knows the player is done. a portal entrance moves the player on to its target, and
+    // a move that ends against a spiked wall takes its damage once the move is done
+    private IEnumerator<(int, HexCoord)> WithTileEffects(Player player, UnholyAction action,
         IEnumerator<(int, HexCoord)> move)
     {
         if (!move.MoveNext())
@@ -261,6 +262,12 @@ public class GameManager : Singleton<GameManager>
             }
 
             yield return (remainingMoves, entered);
+        }
+
+        if (action.PlannedWallHit.HasValue)
+        {
+            TileEffects.OnWallHit(player.Map, action.PlannedWallHit.Value,
+                action.PlannedImpactSpeed, player);
         }
 
         // a blocked move stops without saying it has no moves left

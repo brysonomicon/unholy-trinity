@@ -91,13 +91,16 @@ namespace UnholyTrinity.Players
             HexCoord start = GetPlannedCoord(_plannedActions.Count - 1);
             List<HexDirection> steps = GetStepListFromMomentum(start, plannedMomentum);
 
-            // a portal on the way turns the rest of the move and the momentum. it's baked into the
-            // plan here so the preview, the next tick's planning and resolution all agree
-            _mapManager.Map.RedirectThroughPortals(start, steps, out int portalRotation);
+            // portals, boosts and walls on the way change the rest of the move and the momentum.
+            // it's baked into the plan here so the preview, the next tick's planning and
+            // resolution all agree
+            _mapManager.Map.WalkPlannedMove(start, steps, ref plannedMomentum,
+                out HexCoord? wallHit, out int impactSpeed);
 
-            PlanningAction.PlannedMomentum =
-                plannedMomentum.RotateAround(HexCoord.Zero, portalRotation);
+            PlanningAction.PlannedMomentum = plannedMomentum;
             PlanningAction.PlannedMove = steps;
+            PlanningAction.PlannedWallHit = wallHit;
+            PlanningAction.PlannedImpactSpeed = impactSpeed;
         }
 
         private HexCoord UpdatePlannedMomentum(HexDirection direction)

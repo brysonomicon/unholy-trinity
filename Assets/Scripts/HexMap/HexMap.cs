@@ -109,6 +109,101 @@ namespace UnholyTrinity.Hex
             return current;
         }
 
+        /// <summary>
+        /// Walks <paramref name="steps"/> from <paramref name="start"/> and bakes every tile a mover passes into
+        /// the plan, rewriting <paramref name="steps"/> and <paramref name="momentum"/> in place:
+        /// portals jump and turn the rest of the move, boost tiles add or remove remaining steps (and fixed ones
+        /// turn them), bouncy walls reverse the rest of the move at no step cost, and any other wall ends the move
+        /// and zeroes momentum. Returns where the walk ends.
+        /// </summary>
+        /// <param name="wallHit">The spiked wall the move ran into, if any.</param>
+        /// <param name="impactSpeed">Speed when the move ran into a wall, 0 if it didn't.</param>
+        public HexCoord WalkPlannedMove(HexCoord start, List<HexDirection> steps, ref HexCoord momentum,
+            out HexCoord? wallHit, out int impactSpeed)
+        {
+            wallHit = null;
+            impactSpeed = 0;
+            var current = start;
+            bool bouncedSinceLastMove = false;
+
+            for (int i = 0; i < steps.Count; i++)
+            {
+                var next = current.Neighbor(steps[i]);
+
+                if (!IsWalkable(next))
+                {
+                    bool bouncy = TryGetWall(next, out var wall) && wall.Kind == WallKind.Bouncy;
+
+                    // a second bounce without moving means the mover is wedged between bouncy walls
+                    if (bouncy && !bouncedSinceLastMove)
+                    {
+                        for (int j = i; j < steps.Count; j++)
+                        {
+                            steps[j] = steps[j].Opposite();
+                        }
+                        momentum *= -1;
+                        bouncedSinceLastMove = true;
+                        i--;
+                        continue;
+                    }
+
+                    impactSpeed = HexCoord.Distance(HexCoord.Zero, momentum);
+                    if (wall.Kind == WallKind.Spiked)
+                    {
+                        wallHit = next;
+                    }
+                    momentum = HexCoord.Zero;
+                    steps.RemoveRange(i, steps.Count - i);
+                    break;
+                }
+
+                bouncedSinceLastMove = false;
+                current = next;
+
+                if (TryGetPortalExit(current, out var exit, out int rotation))
+                {
+                    current = exit;
+                    momentum = momentum.RotateAround(HexCoord.Zero, rotation);
+                    for (int j = i + 1; j < steps.Count; j++)
+                    {
+                        steps[j] = steps[j].Rotate(rotation);
+                    }
+                }
+                else if (tiles.TryGetValue(current, out var tile) && tile.Type == TileType.Boost)
+                {
+                    ApplyBoost(tile.Boost, steps, i, ref momentum);
+                }
+            }
+
+            return current;
+        }
+
+        // changes speed by the boost's strength and replaces the steps after index with that many steps
+        // along the new direction. moves are always along one axis, so momentum is direction * speed
+        static void ApplyBoost(BoostSettings boost, List<HexDirection> steps, int index, ref HexCoord momentum)
+        {
+            int speed = HexCoord.Distance(HexCoord.Zero, momentum);
+
+            if (speed == 0 && boost.Mode == BoostMode.AlongMovement)
+            {
+                return;
+            }
+
+            var direction = boost.Mode == BoostMode.Fixed
+                ? boost.Direction
+                : momentum.ToDirection();
+            int newSpeed = System.Math.Max(0, speed + boost.Strength);
+            int remaining = System.Math.Max(0, steps.Count - index - 1 + boost.Strength);
+
+            steps.RemoveRange(index + 1, steps.Count - index - 1);
+            for (int i = 0; i < remaining; i++)
+            {
+                steps.Add(direction);
+            }
+
+            momentum = direction.ToOffset() * newSpeed;
+        }
+
         /// <summary>Every portal entrance that sends units to <paramref name="target"/>.</summary>
         public IEnumerable<HexCoord> EntrancesTo(HexCoord target)
         {
