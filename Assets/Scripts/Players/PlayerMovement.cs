@@ -92,17 +92,17 @@ public partial class Player
         HexCoord start = GetPlannedCoord(_plannedActions.Count - 1);
         List<HexDirection> steps = GetStepListFromMomentum(start, plannedMomentum);
 
-            // portals, boosts and walls on the way change the rest of the move and the momentum.
-            // it's baked into the plan here so the preview, the next tick's planning and
-            // resolution all agree
-            _mapManager.Map.WalkPlannedMove(start, steps, ref plannedMomentum,
-                out HexCoord? wallHit, out int impactSpeed);
+        // portals, boosts and walls on the way change the rest of the move and the momentum.
+        // it's baked into the plan here so the preview, the next tick's planning and
+        // resolution all agree
+        _mapManager.Map.WalkPlannedMove(start, steps, ref plannedMomentum,
+            out HexCoord? wallHit, out int impactSpeed);
 
-            PlanningAction.PlannedMomentum = plannedMomentum;
-            PlanningAction.PlannedMove = steps;
-            PlanningAction.PlannedWallHit = wallHit;
-            PlanningAction.PlannedImpactSpeed = impactSpeed;
-        }
+        PlanningAction.PlannedMomentum = plannedMomentum;
+        PlanningAction.PlannedMove = steps;
+        PlanningAction.PlannedWallHit = wallHit;
+        PlanningAction.PlannedImpactSpeed = impactSpeed;
+    }
 
     private HexCoord UpdatePlannedMomentum(HexDirection direction)
     {
