@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 1a2bc2c77e0ce8d42a9b7c841657d992
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - <Icon>k__BackingField: {instanceID: 0}
+  - audioEvents: {fileID: 11400000, guid: f9dbdf1e115dd5c4087a04b8e3b63d99, type: 2}
+  - <RocketPrefab>k__BackingField: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

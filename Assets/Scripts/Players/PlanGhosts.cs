@@ -67,7 +67,7 @@ public class PlanGhosts : MonoBehaviour
         if (ghosts.Count > 0)
         {
             const GhostArgs arg = GhostArgs.Project;
-            AudioManager.Instance.PlayOneShot(
+            AudioManager.PlayOneShot(
                 FmodEvents.Instance.Ghost,
                 ghosts.Last().ghost,
                 FmodEventParameterNames.k_GhostArgName,
@@ -95,7 +95,7 @@ public class PlanGhosts : MonoBehaviour
 
         var nextGhost = ghosts[0];
         const GhostArgs arg = GhostArgs.Collect;
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.Ghost,
             nextGhost.ghost,
             FmodEventParameterNames.k_GhostArgName,
@@ -117,7 +117,7 @@ public class PlanGhosts : MonoBehaviour
         foreach (var ghost in ghosts)
         {
             DestroyGhost(ghost.ghost, ghost.cone);
-            AudioManager.Instance.PlayOneShot(
+            AudioManager.PlayOneShot(
                 FmodEvents.Instance.Ghost,
                 ghost.ghost,
                 FmodEventParameterNames.k_GhostArgName, arg.ToString()

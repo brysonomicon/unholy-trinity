@@ -798,6 +798,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         }
 
         weapon.Fire();
+        PlayWeaponAudio(weapon.Data, WeaponArgs.Fire);
         _nextFireTick = TurnManager.CurrentTick + 1 + weapon.Data.Cooldown;
         _lastFiredCooldown = weapon.Data.Cooldown;
 
@@ -831,6 +832,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         }
 
         weapon.Fire();
+        PlayWeaponAudio(weapon.Data, WeaponArgs.Fire);
         _nextFireTick = TurnManager.CurrentTick + 1 + weapon.Data.Cooldown;
         _lastFiredCooldown = weapon.Data.Cooldown;
 

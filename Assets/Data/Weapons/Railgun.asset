@@ -18,6 +18,7 @@ MonoBehaviour:
   <PickupAmmo>k__BackingField: 5
   <TickCost>k__BackingField: 1
   <Cooldown>k__BackingField: 2
+  audioEvents: {fileID: 11400000, guid: f9dbdf1e115dd5c4087a04b8e3b63d99, type: 2}
   tierMaxAngles:
   - 1
   - 3

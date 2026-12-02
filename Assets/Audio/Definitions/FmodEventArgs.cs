@@ -53,6 +53,13 @@ public enum WeaponArgs
     Reload
 }
 
+public enum WeaponType
+{
+    Rail,
+    RocketLauncher,
+    Lightning
+}
+
 public static class FmodEventParameterNames
 {
     public const string k_RocketSfxName = "Rocket";

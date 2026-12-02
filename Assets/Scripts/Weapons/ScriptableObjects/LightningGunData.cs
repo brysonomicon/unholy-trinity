@@ -1,3 +1,4 @@
+using UnholyTrinity.Audio;
 using UnholyTrinity.Hex;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ namespace UnholyTrinity.Weapons
         [SerializeField][Min(0)] private int damage = 21;
 
         public override bool IsContinuous => true;
-
+        protected override WeaponType Type => WeaponType.Lightning;
         protected override bool IsInRange(HexCoord origin, HexCoord target)
         {
             return origin.DistanceTo(target) <= range;

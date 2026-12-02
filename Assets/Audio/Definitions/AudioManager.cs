@@ -7,32 +7,16 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 namespace UnholyTrinity.Audio
 {
-[CreateAssetMenu(fileName = "AudioManager",
-    menuName = "Unholy Trinity/Audio/Audio Manager")]
-[Serializable]
-public class AudioManager : SoSingleton<AudioManager>
+
+public static class AudioManager
 {
-    [NonSerialized] private List<EventInstance> _eventInstances = new();
+    private static readonly List<EventInstance> EventInstances = new();
 
-    [NonSerialized] private List<StudioEventEmitter> _eventEmitters
-        = new();
+    private static readonly List<StudioEventEmitter> EventEmitters = new();
 
-    private EventInstance _musicEventInstance;
+    private static EventInstance _musicEventInstance;
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        _eventInstances.Clear();
-        _eventEmitters.Clear();
-    }
-
-    protected override void OnDisable()
-    {
-        CleanUp();
-        base.OnDisable();
-    }
-
-    public void InitializeLevelAudio(LevelPack pack)
+    public static void InitializeLevelAudio(LevelPack pack)
     {
         FmodEvents.Instance.LevelPack = pack;
         if (_musicEventInstance.isValid())
@@ -45,51 +29,51 @@ public class AudioManager : SoSingleton<AudioManager>
         _musicEventInstance.start();
     }
 
-    public void SetMusicIntensity(MusicIntensityArgs intensity)
+    public static void SetMusicIntensity(MusicIntensityArgs intensity)
     {
         RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensityName,
             intensity.ToString());
     }
 
-    public void PlayOneShot(EventReference sound, Vector3 worldPos)
+    public static void PlayOneShot(EventReference sound, Vector3 worldPos)
     {
         RuntimeManager.PlayOneShot(sound, worldPos);
     }
 
-    public void PlayOneShot(EventInstance instance, GameObject emitter)
+    public static void PlayOneShot(EventInstance instance, GameObject emitter)
     {
         instance.set3DAttributes(emitter.To3DAttributes());
         instance.start();
         instance.release();
     }
 
-    public void PlayOneShot(EventReference sound, GameObject emitter, string paramName, string label)
+    public static void PlayOneShot(EventReference sound, GameObject emitter, string paramName, string label)
     {
         EventInstance eventInstance = CreateInstance(sound);
         eventInstance.setParameterByNameWithLabel(paramName, label);
         PlayOneShot(eventInstance, emitter);
     }
 
-    public EventInstance CreateInstance(EventReference eventReference)
+    public static EventInstance CreateInstance(EventReference eventReference)
     {
         EventInstance eventInstance
             = RuntimeManager.CreateInstance(eventReference);
-        _eventInstances.Add(eventInstance);
+        EventInstances.Add(eventInstance);
         return eventInstance;
     }
 
-    public StudioEventEmitter CreateEmitter(EventReference eventReference, StudioEventEmitter emitter)
+    public static StudioEventEmitter CreateEmitter(EventReference eventReference, StudioEventEmitter emitter)
     {
         emitter.EventReference = eventReference;
 
         if (emitter.EventReference.IsNull)
         {
-            _eventEmitters.Add(emitter);
+            EventEmitters.Add(emitter);
         }
 
         return emitter;
     }
-    public StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
+    public static StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
     {
         StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();
         if (!emitter)
@@ -100,21 +84,21 @@ public class AudioManager : SoSingleton<AudioManager>
         return CreateEmitter(eventReference, emitter);
     }
 
-    private void CleanUp()
+    private static void CleanUp()
     {
-        foreach (EventInstance eventInstance in _eventInstances)
+        foreach (EventInstance eventInstance in EventInstances)
         {
             eventInstance.stop(STOP_MODE.IMMEDIATE);
             eventInstance.release();
         }
 
-        foreach (StudioEventEmitter emitter in _eventEmitters)
+        foreach (StudioEventEmitter emitter in EventEmitters)
         {
             emitter.Stop();
         }
 
-        _eventInstances.Clear();
-        _eventEmitters.Clear();
+        EventInstances.Clear();
+        EventEmitters.Clear();
         _musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
         _musicEventInstance.release();
     }

@@ -30,7 +30,7 @@ public class Rocket : MonoBehaviour
 
     private void Awake()
     {
-        AudioManager.Instance.CreateEmitter(FmodEvents.Instance.RocketSfx, gameObject);
+        AudioManager.CreateEmitter(FmodEvents.Instance.RocketSfx, gameObject);
     }
 
     private void OnEnable()
@@ -67,10 +67,10 @@ public class Rocket : MonoBehaviour
 
     private void PlayLaunchAudio()
     {
-        EventInstance eventInstance = AudioManager.Instance.CreateInstance(FmodEvents.Instance.RocketLauncher);
+        EventInstance eventInstance = AudioManager.CreateInstance(FmodEvents.Instance.RocketLauncher);
         const WeaponArgs type = WeaponArgs.Fire;
         eventInstance.setParameterByNameWithLabel(FmodEventParameterNames.k_WeaponArgName, type.ToString());
-        AudioManager.Instance.PlayOneShot(eventInstance, gameObject);
+        AudioManager.PlayOneShot(eventInstance, gameObject);
         eventInstance.release();
     }
 

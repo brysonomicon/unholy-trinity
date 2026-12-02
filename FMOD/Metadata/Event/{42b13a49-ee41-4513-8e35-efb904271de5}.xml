@@ -124,12 +124,12 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{ba41e4f2-dbbe-47d1-a492-3b1f6a99fa62}">
-		<property name="volume">
-			<value>-3.5</value>
-		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{cd8ea5b3-8e18-4890-a5d7-21a6941adf6b}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{488f9723-d4a3-4091-a50a-8e6bda509008}</destination>
 		</relationship>
@@ -203,6 +203,14 @@
 	</object>
 	<object class="MixerBusPanner" id="{513cf4b5-7546-45a0-afd0-03a5b41b5221}" />
 	<object class="MixerBusFader" id="{12ec4140-2eac-4dbb-904c-673f7c296a6e}" />
+	<object class="RandomizerModulator" id="{cd8ea5b3-8e18-4890-a5d7-21a6941adf6b}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>0.799999952</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{488f9723-d4a3-4091-a50a-8e6bda509008}">
 		<relationship name="effects">
 			<destination>{ad1c86a5-5e68-4a92-a4d7-9602ed023ea1}</destination>

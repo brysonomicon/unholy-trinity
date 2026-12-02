@@ -132,12 +132,12 @@ public class CameraManager : Singleton<CameraManager>
         }
 
         ResetAndRefresh(playerPhaseMap[phase]);
-        AudioManager.Instance.PlayOneShot(FmodEvents.Instance.NewTurn, gameObject, FmodEventParameterNames.k_TurnChangedName, phase.ToString());
+        AudioManager.PlayOneShot(FmodEvents.Instance.NewTurn, gameObject, FmodEventParameterNames.k_TurnChangedName, phase.ToString());
     }
 
     private void PlayResolutionAudio()
     {
-        AudioManager.Instance.PlayOneShot(FmodEvents.Instance.Resolution, gameObject.transform.position);
+        AudioManager.PlayOneShot(FmodEvents.Instance.Resolution, gameObject.transform.position);
     }
 
     private void OnToggleInput(InputAction.CallbackContext _) => CycleView();

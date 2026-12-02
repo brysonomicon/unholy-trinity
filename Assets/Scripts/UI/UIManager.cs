@@ -125,7 +125,7 @@ public class UIManager : MonoBehaviour
                     {
                         if (current.CurrentWeapon != heldWeapon)
                         {
-                            AudioManager.Instance.PlayOneShot(FmodEvents.Instance.WeaponSwitch, transform.position);
+                            AudioManager.PlayOneShot(FmodEvents.Instance.WeaponSwitch, transform.position);
                         }
 
                         current.SelectWeapon(heldWeapon);

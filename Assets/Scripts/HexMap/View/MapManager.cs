@@ -74,7 +74,7 @@ public class MapManager : Singleton<MapManager>
             defaultMapAudio = SelectedMap.Definition.LevelAudio;
         }
 
-        AudioManager.Instance.InitializeLevelAudio(defaultMapAudio);
+        AudioManager.InitializeLevelAudio(defaultMapAudio);
         Rebuild();
     }
 

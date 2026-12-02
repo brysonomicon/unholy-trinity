@@ -1,4 +1,7 @@
+using System;
 using System.Collections.Generic;
+using FMODUnity;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Hex;
 using UnityEngine;
 
@@ -15,7 +18,12 @@ namespace UnholyTrinity.Weapons
         [field: SerializeField] public int PickupAmmo { get; private set; } = 5;
         [field: SerializeField][Min(1)] public int TickCost { get; private set; } = 1;
         [field: SerializeField][Min(0)] public int Cooldown { get; private set; }
-        
+
+        protected abstract WeaponType Type { get; }
+        //[CB] Needs to be serialized so we can be sure it exists in memory for this to use.
+        [SerializeField] private FmodEvents audioEvents;
+        public EventReference WeaponAudioEvent { get; private set; }
+
         // rocket launcher needs to target a specific tile so it will override this
         public virtual bool RequiresTarget => false;
         // LG overrides this so its damage resolves after the move phase
@@ -24,6 +32,17 @@ namespace UnholyTrinity.Weapons
         [Header("Aim Cone")]
         [SerializeField] private float[] tierMaxAngles = { 1f, 20f, 30f };
         [SerializeField] private float[] tierFalloff = { 1f, 0.66f, 0.33f };
+
+        private void OnEnable()
+        {
+            WeaponAudioEvent = Type switch
+            {
+                WeaponType.Rail           => audioEvents.Rail,
+                WeaponType.RocketLauncher => audioEvents.RocketLauncher,
+                WeaponType.Lightning      => audioEvents.Lightning,
+                _                         => throw new ArgumentOutOfRangeException()
+            };
+        }
 
         public virtual List<AimTile> GetAimTiles(HexMap map, HexCoord origin, AimDirection direction)
         {
