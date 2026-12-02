@@ -57,6 +57,13 @@ public class AudioManager : SoSingleton<AudioManager>
         instance.release();
     }
 
+    public void PlayOneShot(EventReference sound, GameObject emitter, string paramName, string label)
+    {
+        EventInstance eventInstance = CreateInstance(sound);
+        eventInstance.setParameterByNameWithLabel(paramName, label);
+        PlayOneShot(eventInstance, emitter);
+    }
+
     public EventInstance CreateInstance(EventReference eventReference)
     {
         EventInstance eventInstance
@@ -64,7 +71,7 @@ public class AudioManager : SoSingleton<AudioManager>
         _eventInstances.Add(eventInstance);
         return eventInstance;
     }
-    
+
     public StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
     {
         StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();

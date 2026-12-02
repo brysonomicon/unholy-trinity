@@ -57,5 +57,7 @@ public static class FmodEventParameterNames
 {
     public static readonly string RocketSfxArgName = "Rocket";
     public static readonly string WeaponArgName = "WeaponState";
+    public static readonly string PickupArgName = "Pickup";
+    public static readonly string PlayerHurtName = "PlayerHit";
 }
 }

@@ -1,15 +1,35 @@
-using FMOD.Studio;
 using UnholyTrinity.Audio;
 
 namespace UnholyTrinity.Players
 {
 public partial class Player
 {
-    private void PlayPickupAudio(PickupArgs type)
+    private void PlayPickupAudio(PickupArgs type) =>
+        AudioManager.Instance.PlayOneShot(
+            FmodEvents.Instance.Pickup,
+            gameObject,
+            FmodEventParameterNames.PickupArgName,
+            type.ToString()
+        );
+
+    private void PlayHurtAudio()
     {
-        EventInstance pickupAudio = AudioManager.Instance.CreateInstance(FmodEvents.Instance.Pickup);
-        pickupAudio.setParameterByNameWithLabel("Pickup", type.ToString());
-        AudioManager.Instance.PlayOneShot(pickupAudio, gameObject);
+        PlayerHurtArgs hurtState = PlayerHurtArgs.HealthHigh;
+
+        if (IsDead)
+        {
+            hurtState = PlayerHurtArgs.Death;
+        }
+        else if (CurrentHealth < hurtBoundary)
+        {
+            hurtState = PlayerHurtArgs.HealthLow;
+        }
+        AudioManager.Instance.PlayOneShot(
+            FmodEvents.Instance.PlayerHurt,
+            gameObject,
+            FmodEventParameterNames.PlayerHurtName,
+            hurtState.ToString()
+        );
     }
 }
 }
