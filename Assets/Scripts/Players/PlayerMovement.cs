@@ -18,7 +18,7 @@ public partial class Player
 
     [field: SerializeField]
     [Tooltip("Used to display where the player will be during the turn.")]
-    public HexCoord Coord { get; private set; }
+    public HexCoord Coord { get; set; }
     
     public HexCoord Momentum {get; private set;} = new(0, 0);
 

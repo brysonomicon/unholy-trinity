@@ -229,21 +229,21 @@ public class GameManager : Singleton<GameManager>
                 {
                     continue;
                 }
-                //See if there are any shared tiles
-                var sharedTiles = _players
-                    .GroupBy(player => player.Coord)
-                    .Where(group => group.Count() > 1)
-                    .ToList();
-                // If there's anything, we know players have collided.
-                //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
-                if (sharedTiles.Count <= 0)
-                {
-                    continue;
-                }
 
                 //Get the players
                 Player player1 = _players[0];
                 Player player2 = _players[1];
+
+                var movers = movingObjects.Where(mover => mover.BaseObject.TryGetComponent(out Player _)).ToList();
+                var p1Mover = movers.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
+                var p2Mover = movers.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
+
+                //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
+                // Only continue if both cases are false
+                if (!(OnSameTile() || !PlayersCrossedEdges(p1Mover, p2Mover)))
+                {
+                    continue;
+                }
 
                 //See if there's a difference in speed.
                 if (!HasMomentumDifference(
@@ -253,9 +253,6 @@ public class GameManager : Singleton<GameManager>
                 {
                     player1.TakeDamage(p1Speed, player2);
                     player2.TakeDamage(p1Speed, player1);
-                    var movers = movingObjects.Where(mover => mover.BaseObject.TryGetComponent(out Player _)).ToList();
-                    var p1Mover = movers.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
-                    var p2Mover = movers.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
                     HexDirection? p1Dir = GetTravelDirection(player1);
                     HexDirection? p2Dir = GetTravelDirection(player2);
 
@@ -324,6 +321,13 @@ public class GameManager : Singleton<GameManager>
 
         #endregion
     }
+
+    private bool OnSameTile() => _players
+        .GroupBy(player => player.Coord)
+        .Any(group => group.Count() > 1);
+
+    private static bool PlayersCrossedEdges(MoveData p1Mover, MoveData p2Mover) =>
+        p1Mover.PreviousPos == p2Mover.CurrentPos && p2Mover.PreviousPos == p1Mover.CurrentPos;
 
     private static bool HasMomentumDifference(Player player1, Player player2, out Player highMomentum,
         out Player lowMomentum, out int higherSpeed)

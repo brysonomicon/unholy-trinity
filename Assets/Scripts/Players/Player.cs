@@ -276,7 +276,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     private void SnapToCoord() => SnapToCoord(Coord);
 
-    private void SnapToCoord(HexCoord coord)
+    public void SnapToCoord(HexCoord coord)
     {
         Pose pose = GetPose(coord, CurrentAimDirection);
         transform.SetPositionAndRotation(pose.position, pose.rotation);
