@@ -227,7 +227,7 @@ public class GameManager : Singleton<GameManager>
             {
                 yield return movement.Current;
 
-                if (collidedThisTick || _players.Any(player=>player.IsDead))
+                if (collidedThisTick || _players.Any(player => player.IsDead))
                 {
                     continue;
                 }
@@ -301,19 +301,19 @@ public class GameManager : Singleton<GameManager>
         HexDirection? p2Dir = p2.StepDirection;
         if (!HasMomentumDifference(p1, p2, out Player faster, out Player slower, out int speed))
         {
-        p1.TakeDamage(speed, p2);
-        p2.TakeDamage(speed, p1);
+            p1.TakeDamage(speed, p2);
+            p2.TakeDamage(speed, p1);
 
-        if (p2Dir.HasValue)
-        {
-            BouncePlayer(p1, p2Dir.Value, p1Mover);
-        }
-        if (p1Dir.HasValue)
-        {
-            BouncePlayer(p2, p1Dir.Value, p2Mover);
-        }
+            if (p2Dir.HasValue)
+            {
+                BouncePlayer(p1, p2Dir.Value, p1Mover);
+            }
+            if (p1Dir.HasValue)
+            {
+                BouncePlayer(p2, p1Dir.Value, p2Mover);
+            }
 
-        SeparatePlayers(p1, p1Mover, p2, p2Mover);
+            SeparatePlayers(p1, p1Mover, p2, p2Mover);
         }
         else
         {
@@ -341,7 +341,7 @@ public class GameManager : Singleton<GameManager>
         p2Mover?.Stop();
         p1.ClearMomentum();
         p2.ClearMomentum();
-}
+    }
 
     // if two players are still on one hex, steps the first back, then the second if needed
     private void SeparatePlayers(Player first, [CanBeNull] MoveData firstMover,
@@ -398,7 +398,7 @@ public class GameManager : Singleton<GameManager>
             return false;
         }
 
-        EnterBouncedHex(player, mover);        
+        EnterBouncedHex(player, mover);
         return true;
     }
 
@@ -414,7 +414,7 @@ public class GameManager : Singleton<GameManager>
         EnterBouncedHex(player, mover);
         return true;
     }
-    
+
     private void EnterBouncedHex(Player player, [CanBeNull] MoveData mover)
     {
         HexCoord endsOn = TileEffects.OnEnter(player.Map, LivePickups, player.Coord, player);
@@ -422,7 +422,7 @@ public class GameManager : Singleton<GameManager>
         {
             player.MoveThroughPortal(endsOn);
         }
-        mover?.BounceTo(player.Coord);           
+        mover?.BounceTo(player.Coord);
     }
 
     #endregion
