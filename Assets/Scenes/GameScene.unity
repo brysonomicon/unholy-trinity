@@ -1009,6 +1009,10 @@ PrefabInstance:
       value: GameManager
       objectReference: {fileID: 0}
     - target: {fileID: 5741930934989620464, guid: 82668270a1595324f9ecffff88a59fe8, type: 3}
+      propertyPath: fragLimit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5741930934989620464, guid: 82668270a1595324f9ecffff88a59fe8, type: 3}
       propertyPath: <PickupManager>k__BackingField
       value: 
       objectReference: {fileID: 1117763129}
@@ -1078,6 +1082,26 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 960354881530787760, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1406481125225416526, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1406481125225416526, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1406481125225416526, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1406481125225416526, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1406481125225416526, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
