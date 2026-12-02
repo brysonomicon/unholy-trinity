@@ -46,6 +46,12 @@ public class UIManager : MonoBehaviour
         playerOneSamGrid.Seal();
         playerTwoSamGrid.Seal();
 
+        if (newPhase == TurnPhase.PlayerOne)
+        {
+            playerOneSamGrid.Unseal();
+            playerTwoSamGrid.Unseal();
+        }
+
         if (newPhase == TurnPhase.Resolution)
         {
             deckControls.SetActive(false);
