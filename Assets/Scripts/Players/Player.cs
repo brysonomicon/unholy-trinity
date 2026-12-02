@@ -856,6 +856,9 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         driver.TargetSpeed = 1;
         MoveStartCoord = Coord;
         _tickMovePath.Clear();
+        StepDirection = null;
+        // a player with no plan this tick isn't moving. ResolveMove sets this again for anyone who is
+        Momentum = HexCoord.Zero;
     }
 
     public void EndMovePhase()
