@@ -26,6 +26,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -49,6 +50,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -62,16 +64,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -4
       <R>k__BackingField: 2
-    Type: 4
+    Type: 0
     Boost:
       Strength: 0
       Mode: 0
       Direction: 0
     Portal:
       Target:
-        <Q>k__BackingField: 4
+        <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -95,6 +98,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -118,6 +122,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -141,6 +146,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -164,6 +170,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -187,6 +194,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -210,6 +218,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -233,6 +242,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -256,6 +266,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -279,6 +290,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -292,16 +304,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -2
       <R>k__BackingField: -1
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 6
-      Mode: 1
-      Direction: 5
+      Strength: 0
+      Mode: 0
+      Direction: 0
     Portal:
       Target:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -325,6 +338,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -338,7 +352,7 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -2
       <R>k__BackingField: 1
-    Type: 2
+    Type: 0
     Boost:
       Strength: 0
       Mode: 0
@@ -348,8 +362,9 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
-      Pickup: {fileID: 11400000, guid: c88bcc8523bcc8d43b4a75fbd06036d1, type: 2}
+      Pickup: {fileID: 0}
     Wall:
       Kind: 0
       Damage: 0
@@ -361,7 +376,7 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -2
       <R>k__BackingField: 2
-    Type: 2
+    Type: 0
     Boost:
       Strength: 0
       Mode: 0
@@ -371,8 +386,9 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
-      Pickup: {fileID: 11400000, guid: c88bcc8523bcc8d43b4a75fbd06036d1, type: 2}
+      Pickup: {fileID: 0}
     Wall:
       Kind: 0
       Damage: 0
@@ -394,6 +410,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -417,6 +434,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -440,6 +458,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -453,16 +472,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -1
       <R>k__BackingField: -2
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 6
-      Mode: 1
+      Strength: 0
+      Mode: 0
       Direction: 0
     Portal:
       Target:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -476,16 +496,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -1
       <R>k__BackingField: -1
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 6
-      Mode: 1
-      Direction: 4
+      Strength: 0
+      Mode: 0
+      Direction: 0
     Portal:
       Target:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -509,6 +530,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -532,6 +554,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -555,6 +578,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -578,6 +602,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -601,6 +626,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -624,6 +650,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -647,6 +674,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -670,6 +698,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -683,16 +712,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: 0
       <R>k__BackingField: -1
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 6
-      Mode: 1
-      Direction: 3
+      Strength: 0
+      Mode: 0
+      Direction: 0
     Portal:
       Target:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -716,6 +746,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -739,6 +770,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -762,6 +794,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -785,6 +818,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -808,6 +842,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -831,6 +866,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -844,7 +880,7 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: 1
       <R>k__BackingField: -3
-    Type: 1
+    Type: 0
     Boost:
       Strength: 0
       Mode: 0
@@ -854,10 +890,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 1
+      Kind: 0
       Damage: 0
       DamageMode: 0
     Health:
@@ -877,6 +914,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -890,16 +928,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: 1
       <R>k__BackingField: -1
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 6
-      Mode: 1
-      Direction: 2
+      Strength: 0
+      Mode: 0
+      Direction: 0
     Portal:
       Target:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -923,6 +962,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -946,6 +986,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -969,6 +1010,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -992,6 +1034,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1015,6 +1058,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1028,7 +1072,7 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: 2
       <R>k__BackingField: -3
-    Type: 1
+    Type: 0
     Boost:
       Strength: 0
       Mode: 0
@@ -1038,10 +1082,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 1
+      Kind: 0
       Damage: 0
       DamageMode: 0
     Health:
@@ -1061,6 +1106,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1074,16 +1120,17 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: 2
       <R>k__BackingField: -1
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 6
-      Mode: 1
-      Direction: 1
+      Strength: 0
+      Mode: 0
+      Direction: 0
     Portal:
       Target:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1107,6 +1154,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1120,6 +1168,318 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: 2
       <R>k__BackingField: 1
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 2
+      <R>k__BackingField: 2
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: -4
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: -3
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: -2
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: -1
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: 0
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: 1
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 4
+      <R>k__BackingField: -4
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 4
+      <R>k__BackingField: -3
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 4
+      <R>k__BackingField: -2
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 4
+      <R>k__BackingField: -1
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 4
+      <R>k__BackingField: 0
+    Type: 0
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: -5
+      <R>k__BackingField: 5
     Type: 1
     Boost:
       Strength: 0
@@ -1130,6 +1490,463 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: -4
+      <R>k__BackingField: 5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: -3
+      <R>k__BackingField: 5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: -2
+      <R>k__BackingField: 5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: -1
+      <R>k__BackingField: 5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 0
+      <R>k__BackingField: 5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 1
+      <R>k__BackingField: 4
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 2
+      <R>k__BackingField: 3
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: 2
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 4
+      <R>k__BackingField: 1
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 5
+      <R>k__BackingField: 0
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 5
+      <R>k__BackingField: -1
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 5
+      <R>k__BackingField: -2
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 5
+      <R>k__BackingField: -3
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 5
+      <R>k__BackingField: -4
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 5
+      <R>k__BackingField: -5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 3
+      <R>k__BackingField: -5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 2
+      <R>k__BackingField: -5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: 0
+      <R>k__BackingField: -5
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
+    Pickup:
+      Pickup: {fileID: 0}
+    Wall:
+      Kind: 0
+      Damage: 0
+      DamageMode: 0
+    Health:
+      Amount: 0
+      Trigger: 0
+      Lethal: 0
+  - Coord:
+      <Q>k__BackingField: -1
+      <R>k__BackingField: -4
+    Type: 1
+    Boost:
+      Strength: 0
+      Mode: 0
+      Direction: 0
+    Portal:
+      Target:
+        <Q>k__BackingField: 0
+        <R>k__BackingField: 0
+      RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1141,55 +1958,9 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: 2
-      <R>k__BackingField: 2
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 3
-      <R>k__BackingField: -4
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 3
+      <Q>k__BackingField: -2
       <R>k__BackingField: -3
-    Type: 0
+    Type: 1
     Boost:
       Strength: 0
       Mode: 0
@@ -1199,10 +1970,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 0
+      Kind: 2
       Damage: 0
       DamageMode: 0
     Health:
@@ -1210,9 +1982,9 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: 3
+      <Q>k__BackingField: -3
       <R>k__BackingField: -2
-    Type: 0
+    Type: 1
     Boost:
       Strength: 0
       Mode: 0
@@ -1222,10 +1994,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 0
+      Kind: 2
       Damage: 0
       DamageMode: 0
     Health:
@@ -1233,32 +2006,9 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: 3
+      <Q>k__BackingField: -4
       <R>k__BackingField: -1
-    Type: 3
-    Boost:
-      Strength: 6
-      Mode: 1
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 3
-      <R>k__BackingField: 0
-    Type: 0
+    Type: 1
     Boost:
       Strength: 0
       Mode: 0
@@ -1268,144 +2018,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 3
-      <R>k__BackingField: 1
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 4
-      <R>k__BackingField: -4
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 4
-      <R>k__BackingField: -3
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 4
-      <R>k__BackingField: -2
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 4
-      <R>k__BackingField: -1
-    Type: 0
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 4
-      <R>k__BackingField: 0
-    Type: 4
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: -4
-        <R>k__BackingField: 2
-      RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1418,7 +2031,7 @@ MonoBehaviour:
       Lethal: 0
   - Coord:
       <Q>k__BackingField: -5
-      <R>k__BackingField: 5
+      <R>k__BackingField: 0
     Type: 1
     Boost:
       Strength: 0
@@ -1429,6 +2042,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1440,8 +2054,8 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: -4
-      <R>k__BackingField: 5
+      <Q>k__BackingField: -5
+      <R>k__BackingField: 1
     Type: 1
     Boost:
       Strength: 0
@@ -1452,6 +2066,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1463,8 +2078,8 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: -3
-      <R>k__BackingField: 5
+      <Q>k__BackingField: -5
+      <R>k__BackingField: 2
     Type: 1
     Boost:
       Strength: 0
@@ -1475,10 +2090,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 0
+      Kind: 1
       Damage: 0
       DamageMode: 0
     Health:
@@ -1486,8 +2102,8 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: -2
-      <R>k__BackingField: 5
+      <Q>k__BackingField: -5
+      <R>k__BackingField: 3
     Type: 1
     Boost:
       Strength: 0
@@ -1498,10 +2114,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 0
+      Kind: 1
       Damage: 0
       DamageMode: 0
     Health:
@@ -1509,8 +2126,8 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: -1
-      <R>k__BackingField: 5
+      <Q>k__BackingField: -5
+      <R>k__BackingField: 4
     Type: 1
     Boost:
       Strength: 0
@@ -1521,10 +2138,11 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 0
+      Kind: 1
       Damage: 0
       DamageMode: 0
     Health:
@@ -1532,8 +2150,8 @@ MonoBehaviour:
       Trigger: 0
       Lethal: 0
   - Coord:
-      <Q>k__BackingField: 0
-      <R>k__BackingField: 5
+      <Q>k__BackingField: 4
+      <R>k__BackingField: -5
     Type: 1
     Boost:
       Strength: 0
@@ -1544,6 +2162,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1556,7 +2175,7 @@ MonoBehaviour:
       Lethal: 0
   - Coord:
       <Q>k__BackingField: 1
-      <R>k__BackingField: 4
+      <R>k__BackingField: -5
     Type: 1
     Boost:
       Strength: 0
@@ -1567,6 +2186,7 @@ MonoBehaviour:
         <Q>k__BackingField: 0
         <R>k__BackingField: 0
       RotationSteps: 0
+      ExitOnly: 0
     Pickup:
       Pickup: {fileID: 0}
     Wall:
@@ -1577,486 +2197,12 @@ MonoBehaviour:
       Amount: 0
       Trigger: 0
       Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 2
-      <R>k__BackingField: 3
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 3
-      <R>k__BackingField: 2
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
+  spawnPoints:
   - Coord:
       <Q>k__BackingField: 4
-      <R>k__BackingField: 1
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 5
       <R>k__BackingField: 0
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 5
-      <R>k__BackingField: -1
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 5
-      <R>k__BackingField: -2
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 5
-      <R>k__BackingField: -3
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 5
-      <R>k__BackingField: -4
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 5
-      <R>k__BackingField: -5
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 3
-      <R>k__BackingField: -5
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 1
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 2
-      <R>k__BackingField: -5
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 1
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: 0
-      <R>k__BackingField: -5
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 1
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -1
-      <R>k__BackingField: -4
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -2
-      <R>k__BackingField: -3
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
+    Facing: 3
   - Coord:
       <Q>k__BackingField: -3
-      <R>k__BackingField: -2
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -4
-      <R>k__BackingField: -1
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -5
       <R>k__BackingField: 0
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -5
-      <R>k__BackingField: 1
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -5
-      <R>k__BackingField: 2
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -5
-      <R>k__BackingField: 3
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
-  - Coord:
-      <Q>k__BackingField: -5
-      <R>k__BackingField: 4
-    Type: 1
-    Boost:
-      Strength: 0
-      Mode: 0
-      Direction: 0
-    Portal:
-      Target:
-        <Q>k__BackingField: 0
-        <R>k__BackingField: 0
-      RotationSteps: 0
-    Pickup:
-      Pickup: {fileID: 0}
-    Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
-    Health:
-      Amount: 0
-      Trigger: 0
-      Lethal: 0
+    Facing: 0
