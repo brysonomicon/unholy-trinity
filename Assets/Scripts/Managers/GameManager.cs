@@ -256,16 +256,20 @@ public class GameManager : Singleton<GameManager>
                     var movers = movingObjects.Where(mover => mover.BaseObject.TryGetComponent(out Player _)).ToList();
                     var p1Mover = movers.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
                     var p2Mover = movers.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
-                    var p1BounceDir = p2Mover.CurrentDirection;
-                    var p2BounceDir = p1Mover.CurrentDirection;
-                    if (player1.TryBounce(p1BounceDir.Opposite()) && p1Mover != null)
+                    HexDirection? p1Dir = GetTravelDirection(player1);
+                    HexDirection? p2Dir = GetTravelDirection(player2);
+
+                    // Use p2Dir to mimic an impulse from player 2 to player 1.
+                    if (p2Dir.HasValue && player1.TryBounce(p2Dir.Value) && p1Mover != null)
                     {
                         p1Mover.BounceTo(player1.Coord);        
                     }
-                    if (player2.TryBounce(p2BounceDir.Opposite()) && p2Mover != null)
+                    // The opposite
+                    if (p1Dir.HasValue && player2.TryBounce(p1Dir.Value) && p2Mover != null)
                     {
                         p2Mover.BounceTo(player2.Coord);        
                     }
+                    
                     p1Mover?.Stop();
                     p2Mover?.Stop();
                 }
@@ -276,7 +280,8 @@ public class GameManager : Singleton<GameManager>
 
                     MoveData fasterData = movingObjects.First(mover => mover.BaseObject == highMomentum.gameObject);
                     MoveData slowerData = movingObjects.FirstOrDefault(mover => mover.BaseObject == lowMomentum.gameObject);
-                    if (lowMomentum.TryBounce(fasterData.CurrentDirection.Opposite()) && 
+                    HexDirection pushDir = highMomentum.Momentum.ToDirection();
+                    if (lowMomentum.TryBounce(pushDir) && 
                         slowerData != null)
                     {
                         slowerData.BounceTo(lowMomentum.Coord);
@@ -316,6 +321,16 @@ public class GameManager : Singleton<GameManager>
 
         //Allows the caller to ignore the returned values if the speeds are the same.
         return p1Speed != p2Speed;
+    }
+
+    private static HexDirection? GetTravelDirection(Player player)
+    {
+        if (player.Momentum == HexCoord.Zero)
+        {
+            return null;
+        }
+
+        return player.Momentum.ToDirection();
     }
 
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so
