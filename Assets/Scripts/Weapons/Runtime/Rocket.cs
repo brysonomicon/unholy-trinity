@@ -93,7 +93,7 @@ public class Rocket : MonoBehaviour
         }
 
         const RocketSfxArgs sfxArg = RocketSfxArgs.Move;
-        emitter.EventInstance.setParameterByNameWithLabel(FmodEventParameterNames.k_RocketSfxArgName, sfxArg.ToString());
+        emitter.EventInstance.setParameterByNameWithLabel(FmodEventParameterNames.k_RocketSfxName, sfxArg.ToString());
         yield return null;
         emitter.Play();
     }

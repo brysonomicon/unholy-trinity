@@ -70,7 +70,11 @@
 			<destination>{e95b28dd-f833-44be-97f1-be42b39aaed2}</destination>
 		</relationship>
 	</object>
-	<object class="Timeline" id="{91865daa-9976-42ff-8344-9bef87a730f7}" />
+	<object class="Timeline" id="{91865daa-9976-42ff-8344-9bef87a730f7}">
+		<property name="isProxyEnabled">
+			<value>false</value>
+		</property>
+	</object>
 	<object class="ParameterProxy" id="{d3a0b1c9-6e1e-4709-8345-c269bf4ce9ae}">
 		<relationship name="modules">
 			<destination>{2e30f866-8ea4-4858-a971-0e37e9de6de0}</destination>

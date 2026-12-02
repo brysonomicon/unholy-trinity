@@ -37,27 +37,13 @@ public class MovementManager : Singleton<MovementManager>
                 mover.IncrementRatio();
                 if (!mover.ShouldMove)
                 {
-                    Debug.Log(
-                        $"{mover.Name} is waiting to move: {mover._currentRatio}");
                     continue;
                 }
 
-                Debug.Log($"{mover.Name} is moving.");
                 mover.MoveNext();
             }
 
             movingObjects.RemoveAll(mover => !mover.CanMove);
-            var sharedTiles = movingObjects
-                .GroupBy(mover => mover.CurrentPos)
-                .Where(group => group.Count() > 1)
-                .Select(group => new
-                    { Element = group.Key, Counter = group.Count() })
-                .ToList();
-
-            sharedTiles.ForEach(group =>
-                Debug.Log(
-                    $"{group.Counter} items at coordinate {group.Element}")
-            );
 
             yield return delay;
         }
@@ -69,7 +55,6 @@ public class MovementManager : Singleton<MovementManager>
             foreach (var mover in
                      movingObjects.Where(mover => mover.CanMove))
             {
-                Debug.Log($"{mover.Name} had leftover moves!");
                 mover.MoveNext();
             }
             movingObjects.RemoveAll(mover => !mover.CanMove);

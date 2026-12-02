@@ -82,6 +82,8 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     [field: SerializeField] public int CurrentHealth { get; private set; }
 
+    [SerializeField] [Min(0)] private int gibLimit = -10;
+
     public bool IsDead => CurrentHealth <= 0;
 
     [Header("Armour")] [SerializeField, Min(0)]
@@ -712,6 +714,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     // clears the entire plan, used for turn start
     private void ClearPlan()
     {
+        planGhosts.RecallExcess();
         _plannedActions.Clear();
         _plannedActions.Add(CreateNewDefaultAction(CurrentAimDirection));
         PlanningStep = SAMType.Shoot;

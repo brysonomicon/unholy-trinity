@@ -47,7 +47,7 @@ public class AudioManager : SoSingleton<AudioManager>
 
     public void SetMusicIntensity(MusicIntensityArgs intensity)
     {
-        RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensity,
+        RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensityName,
             intensity.ToString());
     }
 
@@ -78,14 +78,8 @@ public class AudioManager : SoSingleton<AudioManager>
         return eventInstance;
     }
 
-    public StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
+    public StudioEventEmitter CreateEmitter(EventReference eventReference, StudioEventEmitter emitter)
     {
-        StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();
-        if (!emitter)
-        {
-            throw new ArgumentException($"{emitterObject.name} does not have an emitter");
-        }
-
         emitter.EventReference = eventReference;
 
         if (emitter.EventReference.IsNull)
@@ -94,6 +88,16 @@ public class AudioManager : SoSingleton<AudioManager>
         }
 
         return emitter;
+    }
+    public StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
+    {
+        StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();
+        if (!emitter)
+        {
+            throw new ArgumentException($"{emitterObject.name} does not have an emitter");
+        }
+
+        return CreateEmitter(eventReference, emitter);
     }
 
     private void CleanUp()

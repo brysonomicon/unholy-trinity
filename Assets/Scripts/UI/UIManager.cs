@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Players;
 using UnholyTrinity.Hex;
@@ -120,7 +121,15 @@ public class UIManager : MonoBehaviour
             foreach (Weapon heldWeapon in current.Weapons)
             {
                 shootCard.AddOption("",
-                    () => PlanAndRefresh(() => current.SelectWeapon(heldWeapon)),
+                    () => PlanAndRefresh(() =>
+                    {
+                        if (current.CurrentWeapon != heldWeapon)
+                        {
+                            AudioManager.Instance.PlayOneShot(FmodEvents.Instance.WeaponSwitch, transform.position);
+                        }
+
+                        current.SelectWeapon(heldWeapon);
+                    }),
                     icon: heldWeapon.Data.Icon,
                     selected: heldWeapon == current.CurrentWeapon);
             }

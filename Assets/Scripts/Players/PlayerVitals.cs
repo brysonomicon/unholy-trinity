@@ -21,7 +21,7 @@ public partial class Player
         CurrentArmour -= absorbed;
         damageAmount -= absorbed;
 
-        CurrentHealth = Mathf.Max(CurrentHealth - damageAmount, 0);
+        CurrentHealth -= damageAmount;
         Debug.Log(
             $"{name} took {damageAmount} damage (ouch), {absorbed} absorbed by armour, " +
             $"{CurrentHealth} health and {CurrentArmour} armour remaining");
@@ -101,7 +101,6 @@ public partial class Player
         characterModel.SetActive(false);
         StopProjecting();
         DiedEvent?.Invoke(this, killer);
-        //TODO: Play death audio
     }
 
     #endregion

@@ -72,11 +72,11 @@ MonoBehaviour:
     Path: event:/UI/Button
   <Ghost>k__BackingField:
     Guid:
-      Data1: 981959664
-      Data2: 1209600716
-      Data3: 1385853096
-      Data4: 1068846646
-    Path: event:/UI/Button
+      Data1: 1957917459
+      Data2: 1211607742
+      Data3: 989386139
+      Data4: -535758633
+    Path: event:/UI/Ghost
   <Gauntlet>k__BackingField:
     Guid:
       Data1: -666001606

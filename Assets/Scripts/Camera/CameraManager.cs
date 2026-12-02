@@ -115,7 +115,10 @@ public class CameraManager : Singleton<CameraManager>
             yield return null;
         }
 
-        PlayResolutionAudio();
+        if (TurnManager.CurrentTick % TurnManager.TicksPerTurn == 1)
+        {
+            PlayResolutionAudio();
+        }
     }
 
     private void OnPhaseChanged(TurnPhase phase)

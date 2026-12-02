@@ -5,7 +5,7 @@
 			<value>Ghost</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{90837b28-f83d-464a-b24d-424bb91d7aa0}</destination>
@@ -151,6 +151,7 @@
 	<object class="MixerBusEffectChain" id="{2deef136-c217-4070-9225-bb5c9755871e}">
 		<relationship name="effects">
 			<destination>{ddaee931-3f3a-4d7a-a543-547ed0ac6946}</destination>
+			<destination>{762492d1-eb3a-41a3-852a-abc40193fc15}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{7419b9af-d6eb-4612-aed7-f2b1d8fdfd4d}" />
@@ -212,5 +213,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{80310063-78a3-4c17-a28d-3cae15f1f5c5}" />
 	<object class="MixerBusFader" id="{ddaee931-3f3a-4d7a-a543-547ed0ac6946}" />
+	<object class="SpatialiserEffect" id="{762492d1-eb3a-41a3-852a-abc40193fc15}" />
 	<object class="MixerBusFader" id="{ff28d9f8-7db6-4156-a529-c555feb9190f}" />
 </objects>
