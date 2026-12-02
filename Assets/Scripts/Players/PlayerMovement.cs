@@ -22,6 +22,8 @@ public partial class Player
     
     public HexCoord Momentum {get; private set;} = new(0, 0);
 
+    public HexDirection? StepDirection { get; private set; }
+
     // momentum from the end of the previous planned tick from the planning model
     // lastMomentum only updated once per turn and didn't work for calculating momentum
     // between ticks
@@ -200,6 +202,7 @@ public partial class Player
             }
 
             Coord = current;
+            StepDirection = direction;
             _tickMovePath.Add(Coord);
             LerpToCoord(Coord);
             //Otherwise, tell the system how many more steps there are,
@@ -219,6 +222,10 @@ public partial class Player
     // returns false and stays put if that hex isn't walkable
     public bool TryBounce(HexDirection direction)
     {
+        if (IsDead)
+        {
+            return false;
+        }
         if (!TryStep(direction, out HexCoord next))
         {
             return false;
@@ -228,6 +235,31 @@ public partial class Player
         _tickMovePath.Add(Coord);
         LerpToCoord(Coord);
         return true;
+    }
+
+    private void TryStepBack()
+    {
+        if (IsDead)
+        {
+            return;
+        }
+        HexDirection? direction = StepDirection;
+
+        if (!direction.HasValue)
+        {
+            return;
+        }
+
+        HexDirection opposite = direction.Value.Opposite();
+
+        if (!TryStep(opposite, out HexCoord next))
+        {
+            return;
+        }
+
+        Coord = next;
+        _tickMovePath.Add(Coord);
+        LerpToCoord(Coord);
     }
 
     private HexCoord GetStepDestination(HexCoord from,
