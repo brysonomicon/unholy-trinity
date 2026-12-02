@@ -98,8 +98,17 @@ public class UIManager : MonoBehaviour
             ((RectTransform)card.transform).anchoredPosition = deckOffset * depthInDeck;
         }
 
-        samGrid.Show(current, (tickIndex, step) =>
-            PlanAndRefresh(() => current.RewindPlanningTo(tickIndex, step)));
+        samGrid.Show(current, (tickIndex, step) => PlanAndRefresh(() =>
+        {
+            if (current.IsStepConfirmed(tickIndex, step))
+            {
+                current.RewindPlanningTo(tickIndex, step);
+            }
+            else
+            {
+                current.AdvancePlanningTo(tickIndex, step);
+            }
+        }));
 
         deckControls.SetActive(true);
         backButton.interactable =

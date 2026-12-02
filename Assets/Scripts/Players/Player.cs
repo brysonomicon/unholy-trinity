@@ -695,6 +695,16 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         }
     }
 
+    public void AdvancePlanningTo(int tickIndex, SAMType step)
+    {
+        while (CanAdvancePlanningStep &&
+                (tickIndex > _plannedActions.Count - 1 ||
+                (tickIndex == _plannedActions.Count - 1 && step > PlanningStep)))
+        {
+            AdvancePlanningStep();
+        }
+    }
+
     // whether a step of a tick has been confirmed so SAM grid knows which cells are filled
     public bool IsStepConfirmed(int tickIndex, SAMType step)
     {
