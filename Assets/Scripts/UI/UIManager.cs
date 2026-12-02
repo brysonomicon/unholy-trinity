@@ -107,7 +107,7 @@ public class UIManager : MonoBehaviour
             ((RectTransform)card.transform).anchoredPosition = deckOffset * depthInDeck;
         }
 
-        samGrid.Show(current, (tickIndex, step) => PlanAndRefresh(() =>
+        GetSamGrid(current).Show(current, (tickIndex, step) => PlanAndRefresh(() =>
         {
             if (current.IsStepConfirmed(tickIndex, step))
             {
