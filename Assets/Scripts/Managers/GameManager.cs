@@ -326,8 +326,14 @@ public class GameManager : Singleton<GameManager>
         .GroupBy(player => player.Coord)
         .Any(group => group.Count() > 1);
 
-    private static bool PlayersCrossedEdges(MoveData p1Mover, MoveData p2Mover) =>
-        p1Mover.PreviousPos == p2Mover.CurrentPos && p2Mover.PreviousPos == p1Mover.CurrentPos;
+    private static bool PlayersCrossedEdges([CanBeNull] MoveData p1Mover, [CanBeNull] MoveData p2Mover)
+    {
+        if (p1Mover == null || p2Mover == null)
+        {
+            return false;
+        }
+        return p1Mover.PreviousPos == p2Mover.CurrentPos && p2Mover.PreviousPos == p1Mover.CurrentPos;
+    }
 
     private static bool HasMomentumDifference(Player player1, Player player2, out Player highMomentum,
         out Player lowMomentum, out int higherSpeed)
