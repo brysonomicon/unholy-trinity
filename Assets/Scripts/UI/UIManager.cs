@@ -13,14 +13,14 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject cardSection;
     [SerializeField] private LaneCard laneCardPrefab;
-    [SerializeField] private SamGrid samGrid;
+    [SerializeField] private SamGrid playerOneSamGrid;
+    [SerializeField] private SamGrid playerTwoSamGrid;
 
     [SerializeField] private Vector2 deckOffset = new Vector2(25f, 25f);
 
     [SerializeField] private GameObject deckControls;
     [SerializeField] private Button backButton;
     [SerializeField] private Button confirmButton;
-    [SerializeField] TextMeshProUGUI confirmLabel;
     [SerializeField] private Button endTurnButton;
 
     private static readonly SAMType[] SamSteps = (SAMType[])Enum.GetValues(typeof(SAMType));
@@ -42,14 +42,24 @@ public class UIManager : MonoBehaviour
     private void OnNewPhase(TurnPhase newPhase)
     {
         ClearCardSection();
+
+        playerOneSamGrid.Seal();
+        playerTwoSamGrid.Seal();
+
         if (newPhase == TurnPhase.Resolution)
         {
-            samGrid.Hide();
             deckControls.SetActive(false);
             return;
         }
 
         GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private SamGrid GetSamGrid(Player player)
+    {
+        return player.turnPhase == TurnPhase.PlayerOne
+            ? playerOneSamGrid
+            : playerTwoSamGrid;
     }
 
     private void OnBackClicked()
@@ -69,12 +79,11 @@ public class UIManager : MonoBehaviour
         var current = GameManager.Instance.CurrentPlayer;
         if (current == null)
         {
-            throw new ArgumentException("Back button was clicked when it wasn't a players turn!");
+            throw new ArgumentException("Next button was clicked when it wasn't a players turn!");
         }
 
         if (!current.CanAdvancePlanningStep)
         {
-            TurnManager.EndTurn();
             return;
         }
 
@@ -113,9 +122,7 @@ public class UIManager : MonoBehaviour
         deckControls.SetActive(true);
         backButton.interactable =
             current.PlanningTickOfTurn > 1 || current.PlanningStep != SAMType.Shoot;
-        confirmLabel.text = current.CanAdvancePlanningStep
-            ? "Next"
-            : "End Turn";
+        confirmButton.interactable = current.CanAdvancePlanningStep;
 
         return;
 
