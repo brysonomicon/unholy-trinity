@@ -34,6 +34,17 @@ public class GameManager : Singleton<GameManager>
     private float aimDuration;
 
     [SerializeField] [Min(0.1f)] private float turnStartDelay = 0.1f;
+    [SerializeField] [Min(1)] private int fragLimit = 5;
+    [SerializeField] [Min(0f)] private float matchEndDelay = 1f;
+
+    public int FragLimit => fragLimit;
+
+    [CanBeNull] public Player Winner { get; private set; }
+
+    public bool IsSuddenDeath { get; private set; }
+
+    public static event Action<Player> MatchEndedEvent;
+    public static event Action SuddenDeathEvent;
 
     private readonly List<Player> _players = new();
 
@@ -128,6 +139,14 @@ public class GameManager : Singleton<GameManager>
         {
             TurnManager.SetCurrentTick(TurnManager.CurrentTick + 1);
             yield return ResolveTick(i);
+
+            Player winner = FindMatchWinner();
+            if (winner !=null)
+            {
+                yield return new WaitForSeconds(matchEndDelay);
+                EndMatch(winner);
+                yield break;
+            }
         }
 
         yield return new WaitForSeconds(turnStartDelay);
@@ -145,6 +164,41 @@ public class GameManager : Singleton<GameManager>
                 playerSpawner.Respawn(player, _players);
             }
         }
+    }
+
+    [CanBeNull]
+    private Player FindMatchWinner()
+    {
+        int topScore = _players.Max(player => player.Score);
+
+        if (topScore < fragLimit)
+        {
+            return null;
+        }
+
+        List<Player> leaders = _players.Where(player => player.Score == topScore).ToList();
+
+        // more than one player in leaders would mean both players reached topScore on the same tick
+        if (leaders.Count == 1)
+        {
+            return leaders[0];
+        }
+
+        if (!IsSuddenDeath)
+        {
+            IsSuddenDeath = true;
+            Debug.Log($"Sudden death");
+            SuddenDeathEvent?.Invoke();
+        }
+
+        return null;
+    }
+
+    private void EndMatch(Player winner)
+    {
+        Winner = winner;
+        Debug.Log($"Player {winner.turnPhase + 1} wins with {winner.Score} frags");
+        MatchEndedEvent?.Invoke(winner);
     }
 
     // each player gets a shoot, aim, and move "lane" with one slot per tick
