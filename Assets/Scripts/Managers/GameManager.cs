@@ -5,6 +5,7 @@ using System.Linq;
 using JetBrains.Annotations;
 using NaughtyAttributes;
 using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Players;
 using UnholyTrinity.Weapons;
 using UnholyTrinity.Hex;
@@ -406,6 +407,10 @@ public class GameManager : Singleton<GameManager>
                     Debug.Log($"{shooter.name} missed");
                 }
             }
+            if (weaponData.Type == WeaponType.Lightning)
+            {
+                shooter.StopWeaponAudio();
+            }
         }
 
         _beams.Clear();
@@ -427,10 +432,6 @@ public class GameManager : Singleton<GameManager>
         if (newPhase == TurnPhase.Resolution)
         {
             StartCoroutine(ResolutionRoutine());
-        }
-        else
-        {
-            
         }
     }
 

@@ -171,7 +171,7 @@
 			<value>0</value>
 		</property>
 		<property name="length">
-			<value>0.55676084762865796</value>
+			<value>0.5</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{c54fec8e-8e0b-4497-a749-3d8ecf061f8b}</destination>
@@ -188,7 +188,7 @@
 	</object>
 	<object class="NamedMarker" id="{5afab272-310e-440a-b580-f18b7086b44e}">
 		<property name="position">
-			<value>1</value>
+			<value>0.51000000000000001</value>
 		</property>
 		<property name="name">
 			<value>Reload</value>

@@ -57,5 +57,10 @@ public partial class Player
         weaponEmitter.EventInstance.setParameterByNameWithLabel(FmodEventParameterNames.k_WeaponArgName,  audioType.ToString());
         weaponEmitter.Play();
     }
+
+    public void StopWeaponAudio()
+    {
+        weaponEmitter.Stop();
+    }
 }
 }

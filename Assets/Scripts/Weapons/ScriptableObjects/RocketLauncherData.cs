@@ -17,7 +17,7 @@ namespace UnholyTrinity.Weapons
         [SerializeField] private float[] blastFalloff = { 1f, 0.66f, 0.33f };
 
         public override bool RequiresTarget => true;
-        protected override WeaponType Type => WeaponType.RocketLauncher;
+        public override WeaponType Type => WeaponType.RocketLauncher;
 
         public override int GetDamage(AimTile aimTile)
         {

@@ -503,10 +503,17 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     // and the planned cooldown has expired by that tick
     public bool CanPlanShot(Weapon weapon)
     {
-        return PlanningStep == SAMType.Shoot &&
+        bool isOnCooldown = PlanningTick >= GetPlannedNextFireTick();
+        bool canPlan = PlanningStep == SAMType.Shoot &&
                GetUnplannedAmmo(weapon) > 0 &&
-               PlanningTick >= GetPlannedNextFireTick() &&
+               isOnCooldown &&
                (!weapon.Data.RequiresTarget || HasTargetInShotCone);
+        if (canPlan)
+        {
+            weaponEmitter.Stop();
+        }
+
+        return canPlan;
     }
 
     public void PlanShot(Weapon weapon)
@@ -858,6 +865,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         CurrentAimDirection = aim;
         SnapToCoord();
         ShowLiveAim();
+        AudioManager.PlayOneShot(FmodEvents.Instance.WeaponSwitch, transform.position);
         Debug.Log($"{name} is now aiming {CurrentAimDirection}");
     }
 

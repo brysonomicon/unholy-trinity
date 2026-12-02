@@ -19,7 +19,7 @@ namespace UnholyTrinity.Weapons
         [field: SerializeField][Min(1)] public int TickCost { get; private set; } = 1;
         [field: SerializeField][Min(0)] public int Cooldown { get; private set; }
 
-        protected abstract WeaponType Type { get; }
+        public abstract WeaponType Type { get; }
         //[CB] Needs to be serialized so we can be sure it exists in memory for this to use.
         [SerializeField] private FmodEvents audioEvents;
         public EventReference WeaponAudioEvent { get; private set; }
