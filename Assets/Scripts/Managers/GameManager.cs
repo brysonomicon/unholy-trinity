@@ -194,6 +194,7 @@ public class GameManager : Singleton<GameManager>
         }
 
         HashSet<MoveData> movingObjects = new();
+        bool collidedThisTick = false;
 
         // [CB] TODO: Make a common interface for movement.
         foreach (Player player in _players)
@@ -225,7 +226,8 @@ public class GameManager : Singleton<GameManager>
             while (movement.MoveNext())
             {
                 yield return movement.Current;
-                if (_players.Any(player => player.IsDead))
+
+                if (collidedThisTick || _players.Any(player=>player.IsDead))
                 {
                     continue;
                 }
@@ -234,76 +236,18 @@ public class GameManager : Singleton<GameManager>
                 Player player1 = _players[0];
                 Player player2 = _players[1];
 
-                var movers = movingObjects.Where(mover => mover.BaseObject.TryGetComponent(out Player _)).ToList();
-                var p1Mover = movers.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
-                var p2Mover = movers.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
+                var p1Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
+                var p2Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
 
                 //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
-                // Only continue if both cases are false
+                // Skip unless players share a hex or crossed edges this sub-tick
                 if (!(OnSameTile() || PlayersCrossedEdges(p1Mover, p2Mover)))
                 {
                     continue;
                 }
 
-                //See if there's a difference in speed.
-                if (!HasMomentumDifference(
-                        player1, player2,
-                        out var highMomentum, out var lowMomentum,
-                        out var p1Speed))
-                {
-                    player1.TakeDamage(p1Speed, player2);
-                    player2.TakeDamage(p1Speed, player1);
-                    HexDirection? p1Dir = player1.StepDirection;
-                    HexDirection? p2Dir = player2.StepDirection;
-
-                    // Use p2Dir to mimic an impulse from player 2 to player 1.
-                    if (p2Dir.HasValue && player1.TryBounce(p2Dir.Value) && p1Mover != null)
-                    {
-                        p1Mover.BounceTo(player1.Coord);        
-                    }
-                    // The opposite
-                    if (p1Dir.HasValue && player2.TryBounce(p1Dir.Value) && p2Mover != null)
-                    {
-                        p2Mover.BounceTo(player2.Coord);        
-                    }
-
-                    if(player1.Coord == player2.Coord)
-                    {
-                        if (p1Dir.HasValue && player1.TryBounce(p1Dir.Value.Opposite()))
-                        {
-                            p1Mover?.BounceTo(player1.Coord);
-                        }
-                        if (player1.Coord == player2.Coord && p2Dir.HasValue && player2.TryBounce(p2Dir.Value.Opposite()))
-                        {
-                            p2Mover?.BounceTo(player2.Coord);
-                        }
-                    }
-                    
-                    p1Mover?.Stop();
-                    p2Mover?.Stop();
-                }
-                //Higher momentum deals damage
-                else
-                {
-                    lowMomentum.TakeDamage(HexCoord.Distance(HexCoord.Zero, highMomentum.Momentum), highMomentum);
-
-                    MoveData fasterData = movingObjects.First(mover => mover.BaseObject == highMomentum.gameObject);
-                    MoveData slowerData = movingObjects.FirstOrDefault(mover => mover.BaseObject == lowMomentum.gameObject);
-                    HexDirection pushDir = highMomentum.Momentum.ToDirection();
-
-                    if (lowMomentum.TryBounce(pushDir))
-                    {
-                        slowerData?.BounceTo(lowMomentum.Coord);
-                    }
-                    // target pinned
-                    else if (highMomentum.TryBounce(pushDir.Opposite()))
-                    {
-                        fasterData?.BounceTo(highMomentum.Coord);
-                    }
-                    slowerData?.Stop();
-                    fasterData?.Stop();
-                    
-                }
+                collidedThisTick = true;
+                ResolveCollision(player1, player2, p1Mover, p2Mover);
             }
         }
 
@@ -350,15 +294,68 @@ public class GameManager : Singleton<GameManager>
         return p1Speed != p2Speed;
     }
 
-    // private static HexDirection? GetTravelDirection(Player player)
-    // {
-    //     if (player.Momentum == HexCoord.Zero)
-    //     {
-    //         return null;
-    //     }
+    private void ResolveCollision(Player p1, Player p2,
+        [CanBeNull] MoveData p1Mover, [CanBeNull] MoveData p2Mover)
+    {
+        HexDirection? p1Dir = p1.StepDirection;
+        HexDirection? p2Dir = p2.StepDirection;
+        if (!HasMomentumDifference(p1, p2, out Player faster, out Player slower, out int speed))
+        {
+        p1.TakeDamage(speed, p2);
+        p2.TakeDamage(speed, p1);
 
-    //     return player.Momentum.ToDirection();
-    // }
+        if (p2Dir.HasValue)
+        {
+            BouncePlayer(p1, p2Dir.Value, p1Mover);
+        }
+        if (p1Dir.HasValue)
+        {
+            BouncePlayer(p2, p1Dir.Value, p2Mover);
+        }
+
+        SeparatePlayers(p1, p1Mover, p2, p2Mover);
+        }
+        else
+        {
+            MoveData fasterMover = faster == p1 ? p1Mover : p2Mover;
+            MoveData slowerMover = slower == p1 ? p1Mover : p2Mover;
+            HexDirection? fasterDir = faster == p1 ? p1Dir : p2Dir;
+
+            slower.TakeDamage(speed, faster);
+
+            if (fasterDir.HasValue)
+            {
+                BouncePlayer(slower, fasterDir.Value, slowerMover);
+            }
+
+            // the attacker backs off first; the target only if the attacker couldn't
+            SeparatePlayers(faster, fasterMover, slower, slowerMover);
+        }
+
+        if (p1.Coord == p2.Coord)
+        {
+            Debug.LogWarning($"{p1.name} and {p2.name} are still both on {p1.Coord} after colliding");
+        }
+
+        p1Mover?.Stop();
+        p2Mover?.Stop();
+        p1.ClearMomentum();
+        p2.ClearMomentum();
+}
+
+    // if two players are still on one hex, steps the first back, then the second if needed
+    private void SeparatePlayers(Player first, [CanBeNull] MoveData firstMover,
+        Player second, [CanBeNull] MoveData secondMover)
+    {
+        if (first.Coord == second.Coord)
+        {
+            StepBackPlayer(first, firstMover);
+        }
+        if (first.Coord == second.Coord)
+        {
+            StepBackPlayer(second, secondMover);
+        }
+    }
 
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so
     // pickups vanish as the player reaches them. the first yield is where the player starts. ends

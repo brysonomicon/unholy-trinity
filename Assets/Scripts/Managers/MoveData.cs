@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnholyTrinity.Hex;
 using UnityEngine;
-using UnityEngine.Assertions;
 
 namespace UnholyTrinity.Managers
 {
 /// <summary>
-/// A struct to help keep the common function we want for moving things encapsulated.
+/// A class to help keep the common function we want for moving things encapsulated.
 /// </summary>
 public class MoveData : IEquatable<MoveData>
 {
@@ -23,7 +22,6 @@ public class MoveData : IEquatable<MoveData>
     public bool ShouldMove => CurrentRatio >= 1;
     public HexCoord CurrentPos { get; private set; }
     public HexCoord PreviousPos { get; private set; }
-    // public HexDirection CurrentDirection => PreviousPos.DirectionTo(CurrentPos);
 
     public GameObject BaseObject { get; }
 
@@ -44,7 +42,6 @@ public class MoveData : IEquatable<MoveData>
             Debug.LogWarning($"{BaseObject.name} has no move data, so it will not move");
             BaseRatio = 0;
         }
-        // startingData.MoveNext();
         CurrentPos = startingData.Current.Item2;
         PreviousPos = startingData.Current.Item2;
     }
