@@ -23,7 +23,7 @@ public class MoveData : IEquatable<MoveData>
     public bool ShouldMove => CurrentRatio >= 1;
     public HexCoord CurrentPos { get; private set; }
     public HexCoord PreviousPos { get; private set; }
-    public HexDirection CurrentDirection => PreviousPos.DirectionTo(CurrentPos);
+    // public HexDirection CurrentDirection => PreviousPos.DirectionTo(CurrentPos);
 
     public GameObject BaseObject { get; }
 

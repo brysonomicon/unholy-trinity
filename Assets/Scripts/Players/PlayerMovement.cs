@@ -18,7 +18,7 @@ public partial class Player
 
     [field: SerializeField]
     [Tooltip("Used to display where the player will be during the turn.")]
-    public HexCoord Coord { get; set; }
+    public HexCoord Coord { get; private set; }
     
     public HexCoord Momentum {get; private set;} = new(0, 0);
 
@@ -167,6 +167,11 @@ public partial class Player
         return directions;
     }
 
+    public void ClearMomentum()
+    {
+        Momentum = HexCoord.Zero;
+    }
+
     #endregion
 
     #region Resolution
@@ -237,29 +242,30 @@ public partial class Player
         return true;
     }
 
-    private void TryStepBack()
+    // reverses one hex on a tick
+    public bool TryStepBack()
     {
-        if (IsDead)
+        if (IsDead || _tickMovePath.Count == 0)
         {
-            return;
+            return false;
         }
-        HexDirection? direction = StepDirection;
-
-        if (!direction.HasValue)
+        
+        // -2 and -1 for the previous hex in the path
+        for (int i = _tickMovePath.Count - 2; i >= -1; i--)
         {
-            return;
+            HexCoord previous = i >= 0 ? _tickMovePath[i] : MoveStartCoord;
+            bool isPortalEntrance = _mapManager.Map.ThroughPortal(previous) != previous;
+            if (previous == Coord || isPortalEntrance)
+            {
+                continue;
+            }
+            Coord = previous;
+            _tickMovePath.RemoveRange(i + 1, _tickMovePath.Count - (i + 1));
+            LerpToCoord(Coord);
+            return true;
         }
-
-        HexDirection opposite = direction.Value.Opposite();
-
-        if (!TryStep(opposite, out HexCoord next))
-        {
-            return;
-        }
-
-        Coord = next;
-        _tickMovePath.Add(Coord);
-        LerpToCoord(Coord);
+    
+        return false;
     }
 
     private HexCoord GetStepDestination(HexCoord from,

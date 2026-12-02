@@ -253,8 +253,8 @@ public class GameManager : Singleton<GameManager>
                 {
                     player1.TakeDamage(p1Speed, player2);
                     player2.TakeDamage(p1Speed, player1);
-                    HexDirection? p1Dir = GetTravelDirection(player1);
-                    HexDirection? p2Dir = GetTravelDirection(player2);
+                    HexDirection? p1Dir = player1.StepDirection;
+                    HexDirection? p2Dir = player2.StepDirection;
 
                     // Use p2Dir to mimic an impulse from player 2 to player 1.
                     if (p2Dir.HasValue && player1.TryBounce(p2Dir.Value) && p1Mover != null)
@@ -350,15 +350,15 @@ public class GameManager : Singleton<GameManager>
         return p1Speed != p2Speed;
     }
 
-    private static HexDirection? GetTravelDirection(Player player)
-    {
-        if (player.Momentum == HexCoord.Zero)
-        {
-            return null;
-        }
+    // private static HexDirection? GetTravelDirection(Player player)
+    // {
+    //     if (player.Momentum == HexCoord.Zero)
+    //     {
+    //         return null;
+    //     }
 
-        return player.Momentum.ToDirection();
-    }
+    //     return player.Momentum.ToDirection();
+    // }
 
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so
     // pickups vanish as the player reaches them. the first yield is where the player starts. ends
@@ -392,6 +392,40 @@ public class GameManager : Singleton<GameManager>
 
         // a blocked move stops without saying it has no moves left
         yield return (0, player.Coord);
+    }
+
+    private bool BouncePlayer(Player player, HexDirection direction, [CanBeNull] MoveData mover)
+    {
+        if (!player.TryBounce(direction))
+        {
+            return false;
+        }
+
+        EnterBouncedHex(player, mover);        
+        return true;
+    }
+
+    // moves a player back the way they came. that hex was already entered this tick,
+    // so its enter effects don't fire again
+    private bool StepBackPlayer(Player player, [CanBeNull] MoveData mover)
+    {
+        if (!player.TryStepBack())
+        {
+            return false;
+        }
+
+        EnterBouncedHex(player, mover);
+        return true;
+    }
+    
+    private void EnterBouncedHex(Player player, [CanBeNull] MoveData mover)
+    {
+        HexCoord endsOn = TileEffects.OnEnter(player.Map, LivePickups, player.Coord, player);
+        if (endsOn != player.Coord)
+        {
+            player.MoveThroughPortal(endsOn);
+        }
+        mover?.BounceTo(player.Coord);           
     }
 
     #endregion
