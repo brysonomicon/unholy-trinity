@@ -60,7 +60,7 @@ public class UIManager : MonoBehaviour
 
     private void OnReplayModeChanged(bool replaying)
     {
-        OnNewPhase(TurnManager.CurrentPhase);       
+        OnNewPhase(TurnManager.CurrentPhase);
     }
 
     private SamGrid GetSamGrid(Player player)
