@@ -365,6 +365,7 @@ public class GameManager : Singleton<GameManager>
     {
         Debug.Log($"{shooter.name}'s rocket exploded at {rocket.Coord}");
         ResolveShot(shooter, rocket.Data, rocket.GetBlastTiles());
+        rocket.PlayExplosionSfx();
         _rockets.Remove((shooter, rocket));
         Destroy(rocket.gameObject);
     }

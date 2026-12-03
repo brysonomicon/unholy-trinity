@@ -117,11 +117,17 @@ public class Rocket : MonoBehaviour
         }
 
         emitter.Stop();
+    }
 
-        while (emitter.IsPlaying())
-        {
-            yield return null;
-        }
+    public void PlayExplosionSfx()
+    {
+        const RocketSfxArgs sfxArg = RocketSfxArgs.Explode;
+        AudioManager.PlayOneShot(
+            FmodEvents.Instance.RocketSfx,
+            transform.position,
+            FmodEventParameterNames.k_RocketSfxName,
+            sfxArg.ToString()
+        );
     }
 
     public void StepForward()

@@ -84,6 +84,15 @@ public static class AudioManager
         PlayOneShot(eventInstance, emitter);
     }
 
+    public static void PlayOneShot(EventReference sound, Vector3 worldPos, string paramName, string label)
+    {
+        EventInstance instance = CreateInstance(sound);
+        instance.set3DAttributes(worldPos.To3DAttributes());
+        instance.setParameterByNameWithLabel(paramName, label);
+        instance.start();
+        instance.release();
+    }
+
     public static EventInstance CreateInstance(EventReference eventReference)
     {
         EventInstance eventInstance
