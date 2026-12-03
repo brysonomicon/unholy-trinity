@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95aebdb6e75999a469dbea0f403c9843, type: 3}
   m_Name: TestMap
   m_EditorClassIdentifier: UnholyTrinity.HexMap::UnholyTrinity.Hex.HexMapDefinition
+  <LevelAudio>k__BackingField: {fileID: 11400000, guid: 235007ad7bcdf7e4e83c4a27ed3dde6c, type: 2}
   tiles:
   - Coord:
       <Q>k__BackingField: -4
