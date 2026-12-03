@@ -60,10 +60,18 @@ namespace UnholyTrinity.Players
 
                 bool isLastTick = i == record.Ticks.Count - 1;
 
-                if (!isLastTick)
+                if (isLastTick)
                 {
-                    AdvancePlanningStep();
+                    continue;
                 }
+
+                if (!CanAdvancePlanningStep)
+                {
+                    Debug.LogWarning($"{name} can't advance planning step after tick {i} when applying plan record");
+                    return false;
+                }
+                
+                AdvancePlanningStep();                
             }
 
             return matches;
