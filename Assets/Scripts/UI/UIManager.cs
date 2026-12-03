@@ -46,6 +46,12 @@ public class UIManager : MonoBehaviour
         playerOneSamGrid.Seal();
         playerTwoSamGrid.Seal();
 
+        if (newPhase == TurnPhase.PlayerOne)
+        {
+            playerOneSamGrid.Unseal();
+            playerTwoSamGrid.Unseal();
+        }
+
         if (newPhase == TurnPhase.Resolution)
         {
             deckControls.SetActive(false);
@@ -107,8 +113,17 @@ public class UIManager : MonoBehaviour
             ((RectTransform)card.transform).anchoredPosition = deckOffset * depthInDeck;
         }
 
-        GetSamGrid(current).Show(current, (tickIndex, step) =>
-            PlanAndRefresh(() => current.RewindPlanningTo(tickIndex, step)));
+        GetSamGrid(current).Show(current, (tickIndex, step) => PlanAndRefresh(() =>
+        {
+            if (current.IsStepConfirmed(tickIndex, step))
+            {
+                current.RewindPlanningTo(tickIndex, step);
+            }
+            else
+            {
+                current.AdvancePlanningTo(tickIndex, step);
+            }
+        }));
 
         deckControls.SetActive(true);
         backButton.interactable =

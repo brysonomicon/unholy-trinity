@@ -570,10 +570,21 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     public bool CanPlanRotation(bool clockwise)
     {
+        if (PlanningStep != SAMType.Aim)
+        {
+            return false;
+        }
+
+        // half a circle of steps reaches every aim, so rotation is unlimited
+        // and the player can keep turning either way
+        if (aimStepsPerTick * 2 >= AimDirectionCount)
+        {
+            return true;
+        }
+
         int stepsAfterRotation = PlannedAimSteps + (clockwise ? -1 : 1);
 
-        return PlanningStep == SAMType.Aim &&
-               Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
+        return Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
     }
 
     public void PlanRotation(bool clockwise)
@@ -692,6 +703,16 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (_plannedActions.Count > 1)
         {
             RewindPlanningTo(_plannedActions.Count - 2, SAMType.Move);
+        }
+    }
+
+    public void AdvancePlanningTo(int tickIndex, SAMType step)
+    {
+        while (CanAdvancePlanningStep &&
+                (tickIndex > _plannedActions.Count - 1 ||
+                (tickIndex == _plannedActions.Count - 1 && step > PlanningStep)))
+        {
+            AdvancePlanningStep();
         }
     }
 
