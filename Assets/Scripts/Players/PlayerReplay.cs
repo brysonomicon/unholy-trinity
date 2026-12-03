@@ -142,8 +142,8 @@ namespace UnholyTrinity.Players
                 int hash = 17;
                 hash = hash * 31 + Coord.Q;
                 hash = hash * 31 + Coord.R;
-                hash = hash * 31 + momentum.Q;
-                hash = hash * 31 + momentum.R;
+                hash = hash * 31 + Momentum.Q;
+                hash = hash * 31 + Momentum.R;
                 hash = hash * 31 + (int)CurrentAimDirection;
                 hash = hash * 31 + CurrentHealth;
                 hash = hash * 31 + CurrentArmour;
