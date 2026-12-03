@@ -19,3 +19,6 @@ MonoBehaviour:
   - displayName: TestMap
     thumbnail: {fileID: -5148076047408803544, guid: 67155d112dfd2d64296d9d6983f6c5b5, type: 3}
     definition: {fileID: 11400000, guid: e9b131cbb32a563469dab284b5518d4f, type: 2}
+  - displayName: TileTestMap
+    thumbnail: {fileID: 21300000, guid: 2f9af71f29fb3844ba37464244b234f6, type: 3}
+    definition: {fileID: 11400000, guid: fe63102af8e3e54418c882b943bcc378, type: 2}
