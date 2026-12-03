@@ -42,6 +42,8 @@ public class PlayerStatsHUD : MonoBehaviour
 
     private void OnScoreChanged(Player play)
     {
+        _killstreak ??= new Tuple<Player, int>(play, 1);
+
         if (_killstreak.Item1 == play)
         {
             int newStreak = _killstreak.Item2 + 1;
@@ -125,6 +127,7 @@ public class PlayerStatsHUD : MonoBehaviour
                 break;
             }
         }
+
         AudioManager.PlayOneShot(
             FmodEvents.Instance.Announcer.Achievement,
             gameObject,
@@ -132,7 +135,8 @@ public class PlayerStatsHUD : MonoBehaviour
             type.ToString());
     }
 
-    private static bool IsFirstFrag(int p1Score, int p2Score) => (p1Score == 0 && p2Score == 1) || (p1Score == 1 && p2Score == 0);
+    private static bool IsFirstFrag(int p1Score, int p2Score) =>
+        (p1Score == 0 && p2Score == 1) || (p1Score == 1 && p2Score == 0);
 
     private void OnNewPhase(TurnPhase _) => Refresh();
 
