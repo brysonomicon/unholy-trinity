@@ -13,6 +13,9 @@ public class PanelSelection : MonoBehaviour
 
     GameObject lastSelected;
 
+    /// Lets code-built hosts (e.g. PauseMenu) react to the panel closing.
+    public UnityEvent OnClosed => onClosed;
+
     public void Open()
     {
         gameObject.SetActive(true);
