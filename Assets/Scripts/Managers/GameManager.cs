@@ -288,7 +288,7 @@ public class GameManager : Singleton<GameManager>
             {
                 yield return movement.Current;
 
-                if (!collidedThisTick || !_players.Any(player => player.IsDead))
+                if (!collidedThisTick && !_players.Any(player => player.IsDead))
                 {
                     //Get the players
                     Player player1 = _players[0];
@@ -304,9 +304,10 @@ public class GameManager : Singleton<GameManager>
                         ResolveCollision(player1, player2, p1Mover, p2Mover);
                         _arrivals.Clear();
                     }
-            }
+                }
 
-            ResolveArrivals();
+                ResolveArrivals();
+            }
         }
 
         // OnStop tile effects fire where each player ends up, including players who didn't move
@@ -320,7 +321,6 @@ public class GameManager : Singleton<GameManager>
         // LG needs both players end position, so it resolves after everyone moves
         ResolveBeams();
         yield return TurnManager.CallTock(SAMType.Move);
-        }
     }
 
     #endregion
