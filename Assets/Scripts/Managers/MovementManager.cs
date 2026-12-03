@@ -16,8 +16,6 @@ public class MovementManager : Singleton<MovementManager>
     [SerializeField] [Min(0.1f)] [MaxValue(nameof(TickDuration))]
     private float moveDurationSec;
 
-    public float ActionDuration => moveDurationSec;
-
     public IEnumerator HandleTick(List<MoveData> movingObjects)
     {
         float maxSpeed = movingObjects.Max(mover => mover.RemainingMoves);
@@ -29,10 +27,11 @@ public class MovementManager : Singleton<MovementManager>
             movingObjects[i] = mover;
         }
 
-        var delay = new WaitForSeconds(ActionDuration / maxSpeed);
-        for (int i = 0; i < maxSpeed; i++)
+        var delay = new WaitForSeconds(moveDurationSec / maxSpeed);
+        while (movingObjects.Any(mover => mover.CanMove))
         {
-            foreach (var mover in movingObjects)
+            //Check if each thing can move; if they can, move them
+            foreach (var mover in movingObjects.Where(mover => mover.CanMove))
             {
                 mover.IncrementRatio();
                 if (!mover.ShouldMove)
@@ -43,21 +42,6 @@ public class MovementManager : Singleton<MovementManager>
                 mover.MoveNext();
             }
 
-            movingObjects.RemoveAll(mover => !mover.CanMove);
-
-            yield return delay;
-        }
-
-        //Due to the ratio math, sometimes we have stragglers. Catch them here.
-        // [CB] I find it amusing that the slow ones get caught here :)
-        while (movingObjects.Any(mover => mover.CanMove))
-        {
-            foreach (var mover in
-                     movingObjects.Where(mover => mover.CanMove))
-            {
-                mover.MoveNext();
-            }
-            movingObjects.RemoveAll(mover => !mover.CanMove);
             yield return delay;
         }
     }

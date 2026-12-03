@@ -9,6 +9,7 @@ using UnholyTrinity.Audio;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -23,7 +24,6 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     [SerializeField] private GameManager gm;
 
-    [SerializeField] [GetComponent] private PlayerAnimationDriver driver;
     [SerializeField] private GameObject characterModel;
 
     // unserialized, passed to player by spawner instead
@@ -213,7 +213,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     private void OnTurnEnd()
     {
         ClearPlan();
-        directionCompass.Show(_mapManager.Layout);
+        ShowCompass();
     }
 
     private IEnumerator OnTock(SAMType arg)
@@ -259,7 +259,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     {
         Coord = spawnCoord;
         CurrentAimDirection = spawnAim;
-        momentum = HexCoord.Zero;
+        Momentum = HexCoord.Zero;
         _mapManager = mm;
         SnapToCoord(Coord);
         ClearPlan();
@@ -391,7 +391,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     private void LerpToCoord() => LerpToCoord(Coord);
 
-    private void LerpToCoord(HexCoord coord)
+    public void LerpToCoord(HexCoord coord)
     {
         StopAllCoroutines();
         var desiredPose = GetPose(coord, CurrentAimDirection);
@@ -584,10 +584,21 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     public bool CanPlanRotation(bool clockwise)
     {
+        if (PlanningStep != SAMType.Aim)
+        {
+            return false;
+        }
+
+        // half a circle of steps reaches every aim, so rotation is unlimited
+        // and the player can keep turning either way
+        if (aimStepsPerTick * 2 >= AimDirectionCount)
+        {
+            return true;
+        }
+
         int stepsAfterRotation = PlannedAimSteps + (clockwise ? -1 : 1);
 
-        return PlanningStep == SAMType.Aim &&
-               Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
+        return Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
     }
 
     public void PlanRotation(bool clockwise)
@@ -706,6 +717,16 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (_plannedActions.Count > 1)
         {
             RewindPlanningTo(_plannedActions.Count - 2, SAMType.Move);
+        }
+    }
+
+    public void AdvancePlanningTo(int tickIndex, SAMType step)
+    {
+        while (CanAdvancePlanningStep &&
+                (tickIndex > _plannedActions.Count - 1 ||
+                (tickIndex == _plannedActions.Count - 1 && step > PlanningStep)))
+        {
+            AdvancePlanningStep();
         }
     }
 
@@ -871,14 +892,11 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     public void BeginMovePhase()
     {
-        driver.TargetSpeed = 1;
         MoveStartCoord = Coord;
         _tickMovePath.Clear();
-    }
-
-    public void EndMovePhase()
-    {
-        driver.TargetSpeed = 0;
+        StepDirection = null;
+        // a player with no plan this tick isn't moving. ResolveMove sets this again for anyone who is
+        Momentum = HexCoord.Zero;
     }
 
     // the fired aim's cone from where the player stands now, so a beam follows its shooter
@@ -962,8 +980,18 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (newPhase == turnPhase)
         {
             ProjectPlan();
-            directionCompass.Show(_mapManager.Layout);
+            ShowCompass();
         }
+    }
+
+    private void ShowCompass()
+    {
+        if (ReplayManager.IsReplaying)
+        {
+            return;
+        }
+
+        directionCompass.Show(_mapManager.Layout);
     }
 
     #endregion

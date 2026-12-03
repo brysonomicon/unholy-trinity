@@ -33,6 +33,25 @@ namespace UnholyTrinity.Tiles
             pickups?.TryCollect(coord, PickupTrigger.OnStop, unit);
         }
 
+        // runs when a unit's move ends against wall. only spiked walls do anything, and the map is
+        // the attacker so a death counts against the unit
+        public static void OnWallHit(HexMap map, HexCoord wall, int impactSpeed, IVitals unit)
+        {
+            if (unit.IsDead ||
+                !map.TryGetWall(wall, out WallSettings settings) ||
+                settings.Kind != WallKind.Spiked)
+            {
+                return;
+            }
+
+            int damage = settings.DamageFor(impactSpeed);
+
+            if (damage > 0)
+            {
+                unit.TakeDamage(damage, null);
+            }
+        }
+
         // heals, harms or kills if coord is a health tile with a matching trigger
         private static void ApplyHealthTile(HexMap map, HexCoord coord, HealthTrigger reached, IVitals unit)
         {

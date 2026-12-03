@@ -21,7 +21,7 @@ public class SamGridCell : MonoBehaviour
     public void Setup(UnityAction onClick, bool confirmed, bool current)
     {
         button.onClick.AddListener(onClick);
-        button.interactable = confirmed;
+        button.interactable = !current;
 
         button.image.color = confirmed
             ? confirmedColor

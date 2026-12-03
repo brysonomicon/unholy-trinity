@@ -62,6 +62,7 @@ public class Rocket : MonoBehaviour
         pathIndex = 0;
         SnapToCoord();
         PlayLaunchAudio();
+        FaceTravelDirection(origin, target);
         blastPreview.Show(data.GetBlastTiles(mapManager.Map, target), mapManager.Layout);
     }
 
@@ -149,6 +150,17 @@ public class Rocket : MonoBehaviour
     private void SnapToCoord()
     {
         transform.position = mapManager.Layout.HexToWorld(Coord) + Vector3.up * heightOffset;
+    }
+
+    private void FaceTravelDirection(HexCoord origin, HexCoord target)
+    {
+        Vector3 travelDirection = mapManager.Layout.HexToWorld(target) - mapManager.Layout.HexToWorld(origin);
+        travelDirection.y = 0f;
+
+        if (travelDirection.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.LookRotation(travelDirection);
+        }
     }
 }
 }

@@ -19,9 +19,10 @@ public partial class Player
     [field: SerializeField]
     [Tooltip("Used to display where the player will be during the turn.")]
     public HexCoord Coord { get; private set; }
+    
+    public HexCoord Momentum {get; private set;} = new(0, 0);
 
-    //? [CB] Should this be public so the wall get interact with it?
-    [SerializeField] private HexCoord momentum = new(0, 0);
+    public HexDirection? StepDirection { get; private set; }
 
     // momentum from the end of the previous planned tick from the planning model
     // lastMomentum only updated once per turn and didn't work for calculating momentum
@@ -91,13 +92,18 @@ public partial class Player
         HexCoord start = GetPlannedCoord(_plannedActions.Count - 1);
         List<HexDirection> steps = GetStepListFromMomentum(start, plannedMomentum);
 
-        // a portal on the way turns the rest of the move and the momentum. it's baked into the
-        // plan here so the preview, the next tick's planning and resolution all agree
-        _mapManager.Map.RedirectThroughPortals(start, steps, out int portalRotation);
+        PlanningAction.PlannedLaunchMomentum = plannedMomentum;
 
-        PlanningAction.PlannedMomentum =
-            plannedMomentum.RotateAround(HexCoord.Zero, portalRotation);
+        // portals, boosts and walls on the way change the rest of the move and the momentum.
+        // it's baked into the plan here so the preview, the next tick's planning and
+        // resolution all agree
+        _mapManager.Map.WalkPlannedMove(start, steps, ref plannedMomentum,
+            out HexCoord? wallHit, out int impactSpeed);
+
+        PlanningAction.PlannedMomentum = plannedMomentum;
         PlanningAction.PlannedMove = steps;
+        PlanningAction.PlannedWallHit = wallHit;
+        PlanningAction.PlannedImpactSpeed = impactSpeed;
     }
 
     private HexCoord UpdatePlannedMomentum(HexDirection direction)
@@ -138,7 +144,7 @@ public partial class Player
     {
         return tickCount > 0
             ? _plannedActions[tickCount - 1].PlannedMomentum
-            : momentum;
+            : Momentum;
     }
 
     // takes its start and momentum as inputs so each tick can be planned from the
@@ -166,6 +172,17 @@ public partial class Player
         return directions;
     }
 
+    // the move reached its planned end without a collision, so its end momentum is real now
+    public void FinishMove(UnholyAction action)
+    {
+        Momentum = action.PlannedMomentum;
+    }
+
+    public void ClearMomentum()
+    {
+        Momentum = HexCoord.Zero;
+    }
+
     #endregion
 
     #region Resolution
@@ -176,24 +193,23 @@ public partial class Player
     // aiming_weapons
     private IEnumerator<(int, HexCoord)> ResolveMove(UnholyAction action)
     {
-        var moveSteps = action.PlannedMove;
         HexCoord current = Coord;
         // the planned momentum from the planning model becomes the real momentum now
         // that resolution is happening
-        momentum = action.PlannedMomentum;
+        Momentum = action.PlannedLaunchMomentum;
         //First, tell the system how many steps we plan to take, and where we start
         // This lets the system know our intent.
-        yield return (moveSteps.Count, current);
+        yield return (action.PlannedMove.Count, current);
 
         //Then iterate through the steps
-        for (int i = 0; i < moveSteps.Count; i++)
+        for (int i = 0; i < action.PlannedMove.Count; i++)
         {
             if (IsDead)
             {
                 yield break;
             }
 
-            var direction = moveSteps[i];
+            var direction = action.PlannedMove[i];
             //If, for some reason, we can't move any more,
             //break out and exit the coroutine.
             if (!TryStep(direction, out current))
@@ -202,11 +218,12 @@ public partial class Player
             }
 
             Coord = current;
+            StepDirection = direction;
             _tickMovePath.Add(Coord);
             LerpToCoord(Coord);
             //Otherwise, tell the system how many more steps there are,
             //and where we currently expect to be.
-            yield return (moveSteps.Count - i - 1, current);
+            yield return (action.PlannedMove.Count - i - 1, current);
         }
     }
 
@@ -214,13 +231,52 @@ public partial class Player
     {
         next = GetStepDestination(Coord, direction);
 
-        if (next == Coord)
+        return next != Coord;
+    }
+
+    // pushes the player one hex outside their planned move, used by melee bounces.
+    // returns false and stays put if that hex isn't walkable
+    public bool TryBounce(HexDirection direction)
+    {
+        if (IsDead)
         {
-            Debug.Log($"{name} is blocked from moving {direction}");
+            return false;
+        }
+        if (!TryStep(direction, out HexCoord next))
+        {
             return false;
         }
 
+        Coord = next;
+        _tickMovePath.Add(Coord);
+        LerpToCoord(Coord);
         return true;
+    }
+
+    // reverses one hex on a tick
+    public bool TryStepBack()
+    {
+        if (IsDead || _tickMovePath.Count == 0)
+        {
+            return false;
+        }
+        
+        // -2 and -1 for the previous hex in the path
+        for (int i = _tickMovePath.Count - 2; i >= -1; i--)
+        {
+            HexCoord previous = i >= 0 ? _tickMovePath[i] : MoveStartCoord;
+            bool isPortalEntrance = _mapManager.Map.ThroughPortal(previous) != previous;
+            if (previous == Coord || isPortalEntrance)
+            {
+                continue;
+            }
+            Coord = previous;
+            _tickMovePath.RemoveRange(i + 1, _tickMovePath.Count - (i + 1));
+            LerpToCoord(Coord);
+            return true;
+        }
+    
+        return false;
     }
 
     private HexCoord GetStepDestination(HexCoord from,
