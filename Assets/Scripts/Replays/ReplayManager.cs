@@ -54,7 +54,7 @@ namespace UnholyTrinity.Replays
             _record = pending;
             _path = path;
             _replayTurn = 0;
-            IsReplaying = true;            
+            IsReplaying = true;
         }
 
         private void OnEnable()
@@ -84,11 +84,9 @@ namespace UnholyTrinity.Replays
 
         private void Start()
         {
-            string mapId = MapManager.Instance.Definition.name;
-
             if (IsReplaying)
             {
-                StartReplay(mapId);
+                StartReplay();
                 return;
             }
 
@@ -98,6 +96,8 @@ namespace UnholyTrinity.Replays
             {
                 return;
             }
+
+            string mapId = MapManager.Instance.Definition.name;
 
             _record = new MatchRecord
             {
@@ -111,16 +111,8 @@ namespace UnholyTrinity.Replays
 
         #region Playback
 
-        private void StartReplay(string loadedMapId)
+        private void StartReplay()
         {
-            if (_record.MapId != loadedMapId)
-            {
-                Debug.LogError($"Replay is for map {_record.MapId} but {loadedMapId} is loaded, playing live instead");
-                _record = null;
-                FinishReplay();
-                return;
-            }
-
             Debug.Log($"Replaying {_record.Turns.Count} turns from {_path}, seed {_record.Seed}");
             Time.timeScale = replaySpeed;
             ReplayModeChanged?.Invoke(true);
@@ -289,7 +281,6 @@ namespace UnholyTrinity.Replays
                 return;
             }
 
-            TurnRecord turn = _record.Turns[^1];
             CheckStateHash(_record.Turns[^1]);
         }
 

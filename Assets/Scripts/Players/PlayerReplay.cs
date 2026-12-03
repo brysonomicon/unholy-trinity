@@ -70,8 +70,8 @@ namespace UnholyTrinity.Players
                     Debug.LogWarning($"{name} can't advance planning step after tick {i} when applying plan record");
                     return false;
                 }
-                
-                AdvancePlanningStep();                
+
+                AdvancePlanningStep();
             }
 
             return matches;
