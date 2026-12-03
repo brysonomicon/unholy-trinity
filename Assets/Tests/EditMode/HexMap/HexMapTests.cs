@@ -162,6 +162,141 @@ namespace UnholyTrinity.Hex.Tests
             CollectionAssert.AreEqual(new[] { HexDirection.D0 }, overExit);
         }
 
+        static List<HexDirection> Steps(HexDirection direction, int count) =>
+            Enumerable.Repeat(direction, count).ToList();
+
+        [Test]
+        public void WalkPlannedMove_NormalWall_EndsTheMoveAndZeroesMomentum()
+        {
+            var map = FloorHexagon(4);
+            map.SetTile(HexTile.Wall(new HexCoord(2, 0)));
+
+            var steps = Steps(HexDirection.D0, 3);
+            var momentum = HexDirection.D0.ToOffset() * 3;
+            var end = map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out var wallHit, out int impactSpeed);
+
+            Assert.AreEqual(new HexCoord(1, 0), end);
+            CollectionAssert.AreEqual(new[] { HexDirection.D0 }, steps);
+            Assert.AreEqual(HexCoord.Zero, momentum);
+            Assert.IsNull(wallHit);
+            Assert.AreEqual(3, impactSpeed);
+        }
+
+        [Test]
+        public void WalkPlannedMove_SpikedWall_ReportsTheHitAndSpeed()
+        {
+            var map = FloorHexagon(4);
+            var spikes = new HexCoord(2, 0);
+            map.SetTile(HexTile.SpikedWall(spikes, 10));
+
+            var steps = Steps(HexDirection.D0, 2);
+            var momentum = HexDirection.D0.ToOffset() * 2;
+            map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out var wallHit, out int impactSpeed);
+
+            Assert.AreEqual(spikes, wallHit);
+            Assert.AreEqual(2, impactSpeed);
+            Assert.AreEqual(HexCoord.Zero, momentum);
+        }
+
+        [Test]
+        public void WalkPlannedMove_BouncyWall_ReversesTheRestOfTheMoveForFree()
+        {
+            var map = FloorHexagon(4);
+            map.SetTile(HexTile.BouncyWall(new HexCoord(2, 0)));
+
+            var steps = Steps(HexDirection.D0, 3);
+            var momentum = HexDirection.D0.ToOffset() * 3;
+            var end = map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out var wallHit, out _);
+
+            // one step to (1,0), bounce without spending a step, then two steps back
+            Assert.AreEqual(new HexCoord(-1, 0), end);
+            CollectionAssert.AreEqual(new[] { HexDirection.D0, HexDirection.D3, HexDirection.D3 }, steps);
+            Assert.AreEqual(HexDirection.D3.ToOffset() * 3, momentum);
+            Assert.IsNull(wallHit);
+        }
+
+        [Test]
+        public void WalkPlannedMove_WedgedBetweenBouncyWalls_Stops()
+        {
+            var map = FloorHexagon(4);
+            map.SetTile(HexTile.BouncyWall(new HexCoord(1, 0)));
+            map.SetTile(HexTile.BouncyWall(new HexCoord(-1, 0)));
+
+            var steps = Steps(HexDirection.D0, 2);
+            var momentum = HexDirection.D0.ToOffset() * 2;
+            var end = map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out _, out _);
+
+            Assert.AreEqual(HexCoord.Zero, end);
+            Assert.IsEmpty(steps);
+            Assert.AreEqual(HexCoord.Zero, momentum);
+        }
+
+        [Test]
+        public void WalkPlannedMove_BoostAlongMovement_AddsSteps()
+        {
+            var map = FloorHexagon(4);
+            map.SetTile(HexTile.BoostTile(new HexCoord(1, 0), BoostSettings.Along(1)));
+
+            var steps = Steps(HexDirection.D0, 2);
+            var momentum = HexDirection.D0.ToOffset() * 2;
+            var end = map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out _, out _);
+
+            Assert.AreEqual(new HexCoord(3, 0), end);
+            Assert.AreEqual(3, steps.Count);
+            Assert.AreEqual(HexDirection.D0.ToOffset() * 3, momentum);
+        }
+
+        [Test]
+        public void WalkPlannedMove_Friction_StopsOnTheTile()
+        {
+            var map = FloorHexagon(4);
+            map.SetTile(HexTile.BoostTile(new HexCoord(1, 0), BoostSettings.Along(-2)));
+
+            var steps = Steps(HexDirection.D0, 2);
+            var momentum = HexDirection.D0.ToOffset() * 2;
+            var end = map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out _, out _);
+
+            Assert.AreEqual(new HexCoord(1, 0), end);
+            Assert.AreEqual(1, steps.Count);
+            Assert.AreEqual(HexCoord.Zero, momentum);
+        }
+
+        [Test]
+        public void WalkPlannedMove_FixedBoost_TurnsTheRestOfTheMove()
+        {
+            var map = FloorHexagon(4);
+            var boost = new HexCoord(1, 0);
+            map.SetTile(HexTile.BoostTile(boost, BoostSettings.Fixed(0, HexDirection.D1)));
+
+            var steps = Steps(HexDirection.D0, 3);
+            var momentum = HexDirection.D0.ToOffset() * 3;
+            var end = map.WalkPlannedMove(HexCoord.Zero, steps, ref momentum, out _, out _);
+
+            CollectionAssert.AreEqual(new[] { HexDirection.D0, HexDirection.D1, HexDirection.D1 }, steps);
+            Assert.AreEqual(boost.Neighbor(HexDirection.D1).Neighbor(HexDirection.D1), end);
+            Assert.AreEqual(HexDirection.D1.ToOffset() * 3, momentum);
+        }
+
+        [Test]
+        public void WalkPlannedMove_Portal_MatchesRedirectThroughPortals()
+        {
+            var map = FloorHexagon(4);
+            var exit = new HexCoord(-2, 2);
+            map.SetTile(HexTile.PortalExit(exit));
+            map.SetTile(HexTile.PortalTile(new HexCoord(1, 0), exit, 2));
+
+            var redirected = Steps(HexDirection.D0, 3);
+            var expectedEnd = map.RedirectThroughPortals(HexCoord.Zero, redirected, out int rotation);
+
+            var walked = Steps(HexDirection.D0, 3);
+            var momentum = HexDirection.D0.ToOffset() * 3;
+            var end = map.WalkPlannedMove(HexCoord.Zero, walked, ref momentum, out _, out _);
+
+            Assert.AreEqual(expectedEnd, end);
+            CollectionAssert.AreEqual(redirected, walked);
+            Assert.AreEqual((HexDirection.D0.ToOffset() * 3).RotateAround(HexCoord.Zero, rotation), momentum);
+        }
+
         [Test]
         public void Definition_RoundTripsThroughHexMap()
         {

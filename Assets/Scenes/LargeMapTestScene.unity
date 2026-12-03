@@ -553,7 +553,7 @@ PrefabInstance:
     - target: {fileID: 7730307120146724165, guid: 1e4065b725db00e4ba08936e27064abf, type: 3}
       propertyPath: definition
       value: 
-      objectReference: {fileID: 11400000, guid: 8fe272a757001d74d9cd405d954074d8, type: 2}
+      objectReference: {fileID: 11400000, guid: e9b131cbb32a563469dab284b5518d4f, type: 2}
     - target: {fileID: 7894865683037652111, guid: 1e4065b725db00e4ba08936e27064abf, type: 3}
       propertyPath: m_Name
       value: MapManager
@@ -1456,7 +1456,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2305056859463739093, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5410176447735931484, guid: ca55dba338a5b3742a3390472db29bbc, type: 3}
       insertIndex: -1
