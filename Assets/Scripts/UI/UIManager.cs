@@ -4,6 +4,7 @@ using UnholyTrinity.Helpers;
 using UnholyTrinity.Players;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -28,6 +29,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         TurnManager.NewPhaseEvent += OnNewPhase;
+        ReplayManager.ReplayModeChanged += OnReplayModeChanged;
 
         backButton.onClick.AddListener(OnBackClicked);
         confirmButton.onClick.AddListener(OnConfirmClicked);
@@ -37,6 +39,7 @@ public class UIManager : MonoBehaviour
     private void OnDestroy()
     {
         TurnManager.NewPhaseEvent -= OnNewPhase;
+        ReplayManager.ReplayModeChanged -= OnReplayModeChanged;
     }
 
     private void OnNewPhase(TurnPhase newPhase)
@@ -52,13 +55,18 @@ public class UIManager : MonoBehaviour
             playerTwoSamGrid.Unseal();
         }
 
-        if (newPhase == TurnPhase.Resolution)
+        if (newPhase == TurnPhase.Resolution || ReplayManager.IsReplaying)
         {
             deckControls.SetActive(false);
             return;
         }
 
         GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private void OnReplayModeChanged(bool replaying)
+    {
+        OnNewPhase(TurnManager.CurrentPhase);
     }
 
     private SamGrid GetSamGrid(Player player)

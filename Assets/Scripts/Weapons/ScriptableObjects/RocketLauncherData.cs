@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnityEngine;
 
@@ -46,7 +47,7 @@ namespace UnholyTrinity.Weapons
         // target tile to a random neighbour that is also in the aim cone
         public HexCoord GetLandingTile(List<AimTile> aimTiles, AimTile target)
         {
-            if (Random.value <= target.Falloff)
+            if (UnholyRandomness.Value <= target.Falloff)
             {
                 return target.Coord;
             }
@@ -57,7 +58,7 @@ namespace UnholyTrinity.Weapons
                 .ToList();
 
             return scatterTiles.Count > 0
-                ? scatterTiles[Random.Range(0, scatterTiles.Count)]
+                ? scatterTiles[UnholyRandomness.Range(0, scatterTiles.Count)]
                 : target.Coord;
         }
     }

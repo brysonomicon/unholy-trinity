@@ -10,6 +10,7 @@ using UnholyTrinity.Weapons;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Tiles;
 using UnholyTrinity.Helpers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnityEngine;
 
@@ -109,6 +110,17 @@ public class GameManager : Singleton<GameManager>
         _rockets.Clear();
         _beams.Clear();
         TurnManager.Reset();
+
+        if (ReplayManager.IsReplaying)
+        {
+            UnholyRandomness.Init(ReplayManager.Instance.Record.Seed);
+        }
+        else
+        {
+            UnholyRandomness.Init();
+        }
+
+        Debug.Log($"Match seed {UnholyRandomness.Seed}");
     }
 
     private void RegisterPlayer(Player player)
@@ -153,7 +165,10 @@ public class GameManager : Singleton<GameManager>
             }
         }
 
-        yield return new WaitForSeconds(turnStartDelay);
+        if (!ReplayManager.IsReplaying)
+        {
+            yield return new WaitForSeconds(turnStartDelay);
+        }
 
         RespawnDeadPlayers();
         TurnManager.EndTurn();
@@ -251,7 +266,7 @@ public class GameManager : Singleton<GameManager>
             PickupManager.AdvanceTicks(1);
         }
 
-        HashSet<MoveData> movingObjects = new();
+        List<MoveData> movingObjects = new();
         bool collidedThisTick = false;
         _arrivals.Clear();
 
@@ -282,7 +297,7 @@ public class GameManager : Singleton<GameManager>
 
         if (movingObjects.Count > 0)
         {
-            IEnumerator movement = moveManager.HandleTick(movingObjects.ToList());
+            IEnumerator movement = moveManager.HandleTick(movingObjects);
             //Resolve sub-tick
             while (movement.MoveNext())
             {
