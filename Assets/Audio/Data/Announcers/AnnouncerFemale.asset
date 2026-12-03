@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 130ff8be27ba205448f55ce3030b7fcb, type: 3}
+  m_Name: AnnouncerFemale
+  m_EditorClassIdentifier: UnholyTrinity.Audio::UnholyTrinity.Audio.AnnouncerPack
+  <LevelStart>k__BackingField:
+    Guid:
+      Data1: 1372043464
+      Data2: 1194336553
+      Data3: 570919043
+      Data4: 837666398
+    Path: event:/AnnouncerFemale/LevelStart
+  <Achievement>k__BackingField:
+    Guid:
+      Data1: -1687653366
+      Data2: 1248110232
+      Data3: 106275746
+      Data4: 77518614
+    Path: event:/AnnouncerFemale/Achievement
+  <FragRemaining>k__BackingField:
+    Guid:
+      Data1: -569179086
+      Data2: 1156835015
+      Data3: -496531575
+      Data4: 804190301
+    Path: event:/AnnouncerFemale/FragRemaining

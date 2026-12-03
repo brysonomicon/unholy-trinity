@@ -36,10 +36,8 @@ public class GameManager : Singleton<GameManager>
     private float aimDuration;
 
     [SerializeField] [Min(0.1f)] private float turnStartDelay = 0.1f;
-    [SerializeField] [Min(1)] private int fragLimit = 5;
+    [field: SerializeField] [Min(1)] public int FragLimit { get; private set; } = 5;
     [SerializeField] [Min(0f)] private float matchEndDelay = 1f;
-
-    public int FragLimit => fragLimit;
 
     [CanBeNull] public Player Winner { get; private set; }
 
@@ -191,7 +189,7 @@ public class GameManager : Singleton<GameManager>
     {
         int topScore = _players.Max(player => player.Score);
 
-        if (topScore < fragLimit)
+        if (topScore < FragLimit)
         {
             return null;
         }

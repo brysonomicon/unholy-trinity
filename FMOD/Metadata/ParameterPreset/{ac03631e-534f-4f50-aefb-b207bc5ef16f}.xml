@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{ac03631e-534f-4f50-aefb-b207bc5ef16f}">
+		<property name="name">
+			<value>FragRemaining</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{e8f05cf6-eb8a-4add-b61b-6a180c5de94c}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{e8f05cf6-eb8a-4add-b61b-6a180c5de94c}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="minimum">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>4</value>
+		</property>
+		<property name="initialValue">
+			<value>3</value>
+		</property>
+	</object>
+</objects>
