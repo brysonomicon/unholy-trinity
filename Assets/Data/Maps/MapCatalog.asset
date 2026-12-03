@@ -16,3 +16,6 @@ MonoBehaviour:
   - displayName: DM1
     thumbnail: {fileID: -4493246728694425415, guid: e422431f5532b7044b4f3cf844e084e2, type: 3}
     definition: {fileID: 11400000, guid: 8fe272a757001d74d9cd405d954074d8, type: 2}
+  - displayName: TestMap
+    thumbnail: {fileID: -5148076047408803544, guid: 67155d112dfd2d64296d9d6983f6c5b5, type: 3}
+    definition: {fileID: 11400000, guid: e9b131cbb32a563469dab284b5518d4f, type: 2}
