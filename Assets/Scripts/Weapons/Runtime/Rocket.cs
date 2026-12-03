@@ -43,7 +43,7 @@ public class Rocket : MonoBehaviour
     {
         TurnManager.Tick -= StartMovingFX;
         TurnManager.Tock -= StopMovingFX;
-        if (emitter.isActiveAndEnabled)
+        if (emitter && emitter.isActiveAndEnabled)
         {
             emitter.Stop();
         }

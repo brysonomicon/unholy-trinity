@@ -167,6 +167,7 @@ public class GameManager : Singleton<GameManager>
         {
             player.GetPlannedAction(tickIndex)?.Shoot?.Invoke();
         }
+        UpdateMusicIntensity();
 
         yield return new WaitForSeconds(shootDuration);
         yield return TurnManager.CallTock(SAMType.Shoot);
@@ -221,6 +222,7 @@ public class GameManager : Singleton<GameManager>
         if (movingObjects.Count > 0)
         {
             yield return moveManager.HandleTick(movingObjects.ToList());
+            UpdateMusicIntensity();
         }
 
         // OnStop tile effects fire where each player ends up, including players who didn't move
@@ -236,6 +238,14 @@ public class GameManager : Singleton<GameManager>
         yield return TurnManager.CallTock(SAMType.Move);
 
         #endregion
+    }
+
+    private void UpdateMusicIntensity()
+    {
+        AudioManager.CalculateMusicIntensity(_players.Select(
+                player => ((float)player.CurrentHealth)/player.MaxHealth).ToArray(),
+            _players[0].Coord.DistanceTo(_players[1].Coord)
+        );
     }
 
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FMODUnity;
 using FMOD.Studio;
 using UnityEngine;
@@ -7,7 +8,6 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 namespace UnholyTrinity.Audio
 {
-
 public static class AudioManager
 {
     private static readonly List<EventInstance> EventInstances = new();
@@ -15,6 +15,42 @@ public static class AudioManager
     private static readonly List<StudioEventEmitter> EventEmitters = new();
 
     private static EventInstance _musicEventInstance;
+
+    public static void SetMasterAudioLevel(float level)
+    {
+        RuntimeManager.StudioSystem.setParameterByName(
+            FmodEventParameterNames.k_MasterVolumeName,
+            level);
+    }
+
+    public static void CalculateMusicIntensity(float[] playerHealthPercents, float playerSeparation)
+    {
+        //Originally set to lightning gun distance
+        const float maxSeparation = 15;
+        const float minSeparation = 3;
+        float intensityLength = Enum.GetNames(typeof(BGMIntensity)).Length;
+        float total = 0f;
+        //Invert the HP percents so lower HP contributes more
+        float healthIntensity = playerHealthPercents.Sum(value => 1 - value);
+        total += healthIntensity;
+
+        float adjustedDistance = Mathf.Max(playerSeparation - minSeparation, 0);
+        float distanceRatio = adjustedDistance / maxSeparation;
+        float invertedDistanceRatio = 1 - distanceRatio;
+        total += Mathf.Clamp(invertedDistanceRatio, 0f, 1f);
+        Debug.Log($"Calculated intensity: {total:F}{Environment.NewLine}Health: {healthIntensity}{Environment.NewLine}Distance:{invertedDistanceRatio}");
+        SetBGMIntensity(Mathf.Clamp(total, 0, intensityLength));
+    }
+
+    public static void SetBGMIntensity(BGMIntensity intensity)
+    {
+        RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensityName, intensity.ToString());
+    }
+
+    public static void SetBGMIntensity(float intensity)
+    {
+        RuntimeManager.StudioSystem.setParameterByName(FmodEventParameterNames.k_MusicIntensityName, intensity);
+    }
 
     public static void InitializeLevelAudio(LevelPack pack)
     {
@@ -27,12 +63,6 @@ public static class AudioManager
 
         _musicEventInstance = CreateInstance(pack.BGM);
         _musicEventInstance.start();
-    }
-
-    public static void SetMusicIntensity(MusicIntensityArgs intensity)
-    {
-        RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensityName,
-            intensity.ToString());
     }
 
     public static void PlayOneShot(EventReference sound, Vector3 worldPos)
@@ -73,6 +103,7 @@ public static class AudioManager
 
         return emitter;
     }
+
     public static StudioEventEmitter CreateEmitter(EventReference eventReference, GameObject emitterObject)
     {
         StudioEventEmitter emitter = emitterObject.GetComponent<StudioEventEmitter>();
