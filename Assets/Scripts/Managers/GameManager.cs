@@ -20,14 +20,11 @@ public class GameManager : Singleton<GameManager>
 {
     #region Fields
 
-    [SerializeField] private int maxPlayers = 2;
-
-    public int MaxPlayers => maxPlayers;
+    [field: SerializeField] public int MaxPlayers { get; private set; } = 2;
 
     [SerializeField] [GetComponent] private MovementManager moveManager;
     [SerializeField] [GetComponent] private PlayerSpawner playerSpawner;
 
-    // second between ticks so resolution can be watched
     public float TickDuration => TurnManager.TickDuration;
 
     [MinValue(0.1f)] [MaxValue(nameof(TickDuration))]
@@ -37,6 +34,17 @@ public class GameManager : Singleton<GameManager>
     private float aimDuration;
 
     [SerializeField] [Min(0.1f)] private float turnStartDelay = 0.1f;
+    [SerializeField] [Min(1)] private int fragLimit = 5;
+    [SerializeField] [Min(0f)] private float matchEndDelay = 1f;
+
+    public int FragLimit => fragLimit;
+
+    [CanBeNull] public Player Winner { get; private set; }
+
+    public bool IsSuddenDeath { get; private set; }
+
+    public static event Action<Player> MatchEndedEvent;
+    public static event Action SuddenDeathEvent;
 
     private readonly List<Player> _players = new();
 
@@ -107,15 +115,15 @@ public class GameManager : Singleton<GameManager>
                 $"{player.gameObject.name} is already registered.");
         }
 
-        if (_players.Count >= maxPlayers)
+        if (_players.Count >= MaxPlayers)
         {
             throw new ArgumentOutOfRangeException(
-                $"There are already {maxPlayers} registered players.");
+                $"There are already {MaxPlayers} registered players.");
         }
 
         _players.Add(player);
         //Start the game when we get enough players.
-        if (_players.Count == maxPlayers)
+        if (_players.Count == MaxPlayers)
         {
             TurnManager.StartGame();
         }
@@ -131,6 +139,14 @@ public class GameManager : Singleton<GameManager>
         {
             TurnManager.SetCurrentTick(TurnManager.CurrentTick + 1);
             yield return ResolveTick(i);
+
+            Player winner = FindMatchWinner();
+            if (winner !=null)
+            {
+                yield return new WaitForSeconds(matchEndDelay);
+                EndMatch(winner);
+                yield break;
+            }
         }
 
         yield return new WaitForSeconds(turnStartDelay);
@@ -141,13 +157,48 @@ public class GameManager : Singleton<GameManager>
 
     private void RespawnDeadPlayers()
     {
-        foreach(Player player in _players)
+        foreach (Player player in _players)
         {
             if (player.IsDead)
             {
                 playerSpawner.Respawn(player, _players);
             }
         }
+    }
+
+    [CanBeNull]
+    private Player FindMatchWinner()
+    {
+        int topScore = _players.Max(player => player.Score);
+
+        if (topScore < fragLimit)
+        {
+            return null;
+        }
+
+        List<Player> leaders = _players.Where(player => player.Score == topScore).ToList();
+
+        // more than one player in leaders would mean both players reached topScore on the same tick
+        if (leaders.Count == 1)
+        {
+            return leaders[0];
+        }
+
+        if (!IsSuddenDeath)
+        {
+            IsSuddenDeath = true;
+            Debug.Log($"Sudden death");
+            SuddenDeathEvent?.Invoke();
+        }
+
+        return null;
+    }
+
+    private void EndMatch(Player winner)
+    {
+        Winner = winner;
+        Debug.Log($"Player {winner.turnPhase + 1} wins with {winner.Score} frags");
+        MatchEndedEvent?.Invoke(winner);
     }
 
     // each player gets a shoot, aim, and move "lane" with one slot per tick
@@ -169,9 +220,11 @@ public class GameManager : Singleton<GameManager>
 
         yield return new WaitForSeconds(shootDuration);
         yield return TurnManager.CallTock(SAMType.Shoot);
+
         #endregion
 
         #region aim phase
+
         yield return TurnManager.CallTick(SAMType.Aim);
         foreach (Player player in _players)
         {
@@ -180,9 +233,11 @@ public class GameManager : Singleton<GameManager>
 
         yield return new WaitForSeconds(aimDuration);
         yield return TurnManager.CallTock(SAMType.Aim);
+
         #endregion
 
         #region move phase
+
         yield return TurnManager.CallTick(SAMType.Move);
         // respawns come before anyone moves, so a pickup that comes back this tick can be
         // collected this tick. RespawnTicks = 1 means a pickup collected on tick N is
@@ -193,6 +248,7 @@ public class GameManager : Singleton<GameManager>
         }
 
         HashSet<MoveData> movingObjects = new();
+        bool collidedThisTick = false;
 
         // [CB] TODO: Make a common interface for movement.
         foreach (Player player in _players)
@@ -200,7 +256,11 @@ public class GameManager : Singleton<GameManager>
             player.BeginMovePhase();
             IEnumerator<(int, HexCoord)> playerMove =
                 player.GetPlannedAction(tickIndex)?.Move.Invoke();
-            if (playerMove == null) continue;
+            if (playerMove == null)
+            {
+                continue;
+            }
+
             movingObjects.Add(new MoveData(
                 WithTileEffects(player, playerMove), player.gameObject));
         }
@@ -215,7 +275,34 @@ public class GameManager : Singleton<GameManager>
 
         if (movingObjects.Count > 0)
         {
-            yield return moveManager.HandleTick(movingObjects.ToList());
+            IEnumerator movement = moveManager.HandleTick(movingObjects.ToList());
+            //Resolve sub-tick
+            while (movement.MoveNext())
+            {
+                yield return movement.Current;
+
+                if (collidedThisTick || _players.Any(player => player.IsDead))
+                {
+                    continue;
+                }
+
+                //Get the players
+                Player player1 = _players[0];
+                Player player2 = _players[1];
+
+                var p1Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
+                var p2Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
+
+                //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
+                // Skip unless players share a hex or crossed edges this sub-tick
+                if (!(OnSameTile() || PlayersCrossedEdges(p1Mover, p2Mover)))
+                {
+                    continue;
+                }
+
+                collidedThisTick = true;
+                ResolveCollision(player1, player2, p1Mover, p2Mover);
+            }
         }
 
         // OnStop tile effects fire where each player ends up, including players who didn't move
@@ -231,6 +318,97 @@ public class GameManager : Singleton<GameManager>
         yield return TurnManager.CallTock(SAMType.Move);
 
         #endregion
+    }
+
+    private bool OnSameTile() => _players
+        .GroupBy(player => player.Coord)
+        .Any(group => group.Count() > 1);
+
+    private static bool PlayersCrossedEdges([CanBeNull] MoveData p1Mover, [CanBeNull] MoveData p2Mover)
+    {
+        if (p1Mover == null || p2Mover == null)
+        {
+            return false;
+        }
+        return p1Mover.PreviousPos == p2Mover.CurrentPos && p2Mover.PreviousPos == p1Mover.CurrentPos;
+    }
+
+    private static bool HasMomentumDifference(Player player1, Player player2, out Player highMomentum,
+        out Player lowMomentum, out int higherSpeed)
+    {
+        //Figure out which has higher momentum
+        //3 cases. P1 > P2, P2 > P1, P1 == P2
+        int p1Speed = HexCoord.Distance(HexCoord.Zero, player1.Momentum);
+        int p2Speed = HexCoord.Distance(HexCoord.Zero, player2.Momentum);
+        higherSpeed = p1Speed > p2Speed ? p1Speed : p2Speed;
+        lowMomentum = p1Speed < p2Speed ? player1 : player2;
+        highMomentum = p1Speed > p2Speed ? player1 : player2;
+
+        //Allows the caller to ignore the returned values if the speeds are the same.
+        return p1Speed != p2Speed;
+    }
+
+    private void ResolveCollision(Player p1, Player p2,
+        [CanBeNull] MoveData p1Mover, [CanBeNull] MoveData p2Mover)
+    {
+        HexDirection? p1Dir = p1.StepDirection;
+        HexDirection? p2Dir = p2.StepDirection;
+        if (!HasMomentumDifference(p1, p2, out Player faster, out Player slower, out int speed))
+        {
+            p1.TakeDamage(speed, p2);
+            p2.TakeDamage(speed, p1);
+
+            if (p2Dir.HasValue)
+            {
+                BouncePlayer(p1, p2Dir.Value, p1Mover);
+            }
+            if (p1Dir.HasValue)
+            {
+                BouncePlayer(p2, p1Dir.Value, p2Mover);
+            }
+
+            SeparatePlayers(p1, p1Mover, p2, p2Mover);
+        }
+        else
+        {
+            MoveData fasterMover = faster == p1 ? p1Mover : p2Mover;
+            MoveData slowerMover = slower == p1 ? p1Mover : p2Mover;
+            HexDirection? fasterDir = faster == p1 ? p1Dir : p2Dir;
+
+            slower.TakeDamage(speed, faster);
+
+            if (fasterDir.HasValue)
+            {
+                BouncePlayer(slower, fasterDir.Value, slowerMover);
+            }
+
+            // the attacker backs off first; the target only if the attacker couldn't
+            SeparatePlayers(faster, fasterMover, slower, slowerMover);
+        }
+
+        if (p1.Coord == p2.Coord)
+        {
+            Debug.LogWarning($"{p1.name} and {p2.name} are still both on {p1.Coord} after colliding");
+        }
+
+        p1Mover?.Stop();
+        p2Mover?.Stop();
+        p1.ClearMomentum();
+        p2.ClearMomentum();
+    }
+
+    // if two players are still on one hex, steps the first back, then the second if needed
+    private void SeparatePlayers(Player first, [CanBeNull] MoveData firstMover,
+        Player second, [CanBeNull] MoveData secondMover)
+    {
+        if (first.Coord == second.Coord)
+        {
+            StepBackPlayer(first, firstMover);
+        }
+        if (first.Coord == second.Coord)
+        {
+            StepBackPlayer(second, secondMover);
+        }
     }
 
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so
@@ -267,6 +445,40 @@ public class GameManager : Singleton<GameManager>
         yield return (0, player.Coord);
     }
 
+    private bool BouncePlayer(Player player, HexDirection direction, [CanBeNull] MoveData mover)
+    {
+        if (!player.TryBounce(direction))
+        {
+            return false;
+        }
+
+        EnterBouncedHex(player, mover);
+        return true;
+    }
+
+    // moves a player back the way they came. that hex was already entered this tick,
+    // so its enter effects don't fire again
+    private bool StepBackPlayer(Player player, [CanBeNull] MoveData mover)
+    {
+        if (!player.TryStepBack())
+        {
+            return false;
+        }
+
+        EnterBouncedHex(player, mover);
+        return true;
+    }
+
+    private void EnterBouncedHex(Player player, [CanBeNull] MoveData mover)
+    {
+        HexCoord endsOn = TileEffects.OnEnter(player.Map, LivePickups, player.Coord, player);
+        if (endsOn != player.Coord)
+        {
+            player.MoveThroughPortal(endsOn);
+        }
+        mover?.BounceTo(player.Coord);
+    }
+
     #endregion
 
     #region Combat
@@ -300,7 +512,7 @@ public class GameManager : Singleton<GameManager>
             }
         }
     }
-    
+
     public void LaunchRocket(Player shooter, RocketLauncherData rocketData,
         MapManager mapManager, HexCoord target)
     {
@@ -426,10 +638,10 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
-    private void OnPlayerDied(Player victim, [CanBeNull]Player killer)
+    private void OnPlayerDied(Player victim, [CanBeNull] Player killer)
     {
         bool killedByOpponent = killer != null && killer != victim;
-        string killerName = killer != null 
+        string killerName = killer != null
             ? killer.name
             : "the map";
         Debug.Log($"{victim.name} was killed by {killerName}");
