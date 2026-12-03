@@ -13,6 +13,7 @@ namespace UnholyTrinity.Camera
         [SerializeField] private float moveSpeed = 10f;
         [SerializeField] private float fastMultiplier = 3f;
         [SerializeField] private float lookSensitivity = 0.1f;
+        [SerializeField] private BoxCollider bounds = null;
 
         [Header("Input (bindings editable in Inspector)")]
         [SerializeField] private InputAction forwardAction =
@@ -92,7 +93,12 @@ namespace UnholyTrinity.Camera
                 Vector3.up * y;
 
             float speed = moveSpeed * (fastAction.IsPressed() ? fastMultiplier : 1f);
-            transform.position += direction * (speed * Time.unscaledDeltaTime);
+            Vector3 next = transform.position + direction * (speed * Time.unscaledDeltaTime);
+            if (bounds != null)
+            {
+                next = bounds.ClosestPoint(next);
+            }
+            transform.position = next; 
         }
 
         private static float Axis(InputAction positive, InputAction negative) =>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
 
 namespace FMODUnity
@@ -11,6 +12,11 @@ namespace FMODUnity
 
         [SerializeField]
         private GameObject attenuationObject = null;
+
+        public void SetAttenuationObject(GameObject newObject)
+        {
+            attenuationObject = newObject;
+        }
 
         private Vector3 lastFramePosition = Vector3.zero;
 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7593800750552407106}
   - component: {fileID: 5430603708596945705}
   - component: {fileID: 6957662111099023834}
-  - component: {fileID: 6071543980328076394}
+  - component: {fileID: 271709244886342714}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -162,7 +162,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!114 &6071543980328076394
+--- !u!114 &271709244886342714
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -171,8 +171,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 431473537061390835}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a53e5e964449ba4e824f64434a16c68, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
-  nonRigidbodyVelocity: 0
-  attenuationObject: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::CRTCamera
+  crtRendererIndex: 1
+  normalRendererIndex: -1

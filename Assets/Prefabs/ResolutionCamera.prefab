@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6804471755405808514}
   - component: {fileID: 5614288312284185465}
   - component: {fileID: 1003746313913868455}
-  - component: {fileID: 523592519105251754}
   m_Layer: 0
   m_Name: ResolutionCamera
   m_TagString: Untagged
@@ -116,35 +115,3 @@ MonoBehaviour:
   UpdateMethod: 2
   Targets: []
   m_LegacyTargets: []
---- !u!114 &523592519105251754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 908734610078136911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2056ed65a337a664eb0c53d9a39f1a2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
-  gm: {fileID: 0}
-  resolutionCamera: {fileID: 6804471755405808514}
-  toggleCloseViewAction:
-    m_Name: ToggleCloseView
-    m_Type: 1
-    m_ExpectedControlType: 
-    m_Id: 8ab9cd36-798c-42df-b5ea-f83dddfdc9cd
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 780f17e8-389c-4eeb-87d9-044cb34d2c79
-      m_Path: <Keyboard>/tab
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: ToggleCloseView
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0

@@ -3,10 +3,13 @@ using System.Collections;
 using System.Linq;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using NaughtyAttributes;
 using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -21,7 +24,6 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     [SerializeField] private GameManager gm;
 
-    [SerializeField] [GetComponent] private PlayerAnimationDriver driver;
     [SerializeField] private GameObject characterModel;
 
     // unserialized, passed to player by spawner instead
@@ -75,7 +77,12 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     [Header("Health")] [SerializeField, Min(1)]
     private int maxHealth = 100;
 
+    [SerializeField] [MaxValue("maxHealth")]
+    private int hurtBoundary = 50;
+
     [field: SerializeField] public int CurrentHealth { get; private set; }
+
+    [SerializeField] [Min(0)] private int gibLimit = -10;
 
     public bool IsDead => CurrentHealth <= 0;
 
@@ -206,7 +213,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     private void OnTurnEnd()
     {
         ClearPlan();
-        directionCompass.Show(_mapManager.Layout);
+        ShowCompass();
     }
 
     private IEnumerator OnTock(SAMType arg)
@@ -252,7 +259,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     {
         Coord = spawnCoord;
         CurrentAimDirection = spawnAim;
-        momentum = HexCoord.Zero;
+        Momentum = HexCoord.Zero;
         _mapManager = mm;
         SnapToCoord(Coord);
         ClearPlan();
@@ -384,7 +391,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     private void LerpToCoord() => LerpToCoord(Coord);
 
-    private void LerpToCoord(HexCoord coord)
+    public void LerpToCoord(HexCoord coord)
     {
         StopAllCoroutines();
         var desiredPose = GetPose(coord, CurrentAimDirection);
@@ -496,10 +503,17 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     // and the planned cooldown has expired by that tick
     public bool CanPlanShot(Weapon weapon)
     {
-        return PlanningStep == SAMType.Shoot &&
+        bool isOnCooldown = PlanningTick >= GetPlannedNextFireTick();
+        bool canPlan = PlanningStep == SAMType.Shoot &&
                GetUnplannedAmmo(weapon) > 0 &&
-               PlanningTick >= GetPlannedNextFireTick() &&
+               isOnCooldown &&
                (!weapon.Data.RequiresTarget || HasTargetInShotCone);
+        if (canPlan)
+        {
+            weaponEmitter.Stop();
+        }
+
+        return canPlan;
     }
 
     public void PlanShot(Weapon weapon)
@@ -570,10 +584,21 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     public bool CanPlanRotation(bool clockwise)
     {
+        if (PlanningStep != SAMType.Aim)
+        {
+            return false;
+        }
+
+        // half a circle of steps reaches every aim, so rotation is unlimited
+        // and the player can keep turning either way
+        if (aimStepsPerTick * 2 >= AimDirectionCount)
+        {
+            return true;
+        }
+
         int stepsAfterRotation = PlannedAimSteps + (clockwise ? -1 : 1);
 
-        return PlanningStep == SAMType.Aim &&
-               Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
+        return Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
     }
 
     public void PlanRotation(bool clockwise)
@@ -695,6 +720,16 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         }
     }
 
+    public void AdvancePlanningTo(int tickIndex, SAMType step)
+    {
+        while (CanAdvancePlanningStep &&
+                (tickIndex > _plannedActions.Count - 1 ||
+                (tickIndex == _plannedActions.Count - 1 && step > PlanningStep)))
+        {
+            AdvancePlanningStep();
+        }
+    }
+
     // whether a step of a tick has been confirmed so SAM grid knows which cells are filled
     public bool IsStepConfirmed(int tickIndex, SAMType step)
     {
@@ -707,6 +742,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     // clears the entire plan, used for turn start
     private void ClearPlan()
     {
+        planGhosts.RecallExcess();
         _plannedActions.Clear();
         _plannedActions.Add(CreateNewDefaultAction(CurrentAimDirection));
         PlanningStep = SAMType.Shoot;
@@ -790,6 +826,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         }
 
         weapon.Fire();
+        PlayWeaponAudio(weapon.Data, WeaponArgs.Fire);
         _nextFireTick = TurnManager.CurrentTick + 1 + weapon.Data.Cooldown;
         _lastFiredCooldown = weapon.Data.Cooldown;
 
@@ -823,6 +860,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         }
 
         weapon.Fire();
+        PlayWeaponAudio(weapon.Data, WeaponArgs.Fire);
         _nextFireTick = TurnManager.CurrentTick + 1 + weapon.Data.Cooldown;
         _lastFiredCooldown = weapon.Data.Cooldown;
 
@@ -848,19 +886,17 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         CurrentAimDirection = aim;
         SnapToCoord();
         ShowLiveAim();
+        AudioManager.PlayOneShot(FmodEvents.Instance.WeaponSwitch, transform.position);
         Debug.Log($"{name} is now aiming {CurrentAimDirection}");
     }
 
     public void BeginMovePhase()
     {
-        driver.TargetSpeed = 1;
         MoveStartCoord = Coord;
         _tickMovePath.Clear();
-    }
-
-    public void EndMovePhase()
-    {
-        driver.TargetSpeed = 0;
+        StepDirection = null;
+        // a player with no plan this tick isn't moving. ResolveMove sets this again for anyone who is
+        Momentum = HexCoord.Zero;
     }
 
     // the fired aim's cone from where the player stands now, so a beam follows its shooter
@@ -872,101 +908,6 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     #endregion
 
-    #region Health
-
-    // armour absorbs its share of the hit first, then the rest comes off health. every damage
-    // source (weapons, beams, harm tiles) comes through here, so they all go through armour
-    public void TakeDamage(int damageAmount, [CanBeNull]Player attacker)
-    {
-        if (IsDead || damageAmount <= 0)
-        {
-            return;
-        }
-
-        int absorbed = GetArmourAbsorbed(damageAmount, CurrentArmour, armourAbsorbPercent, roundAbsorbUp);
-        CurrentArmour -= absorbed;
-        damageAmount -= absorbed;
-
-        CurrentHealth = Mathf.Max(CurrentHealth - damageAmount, 0);
-        Debug.Log(
-            $"{name} took {damageAmount} damage (ouch), {absorbed} absorbed by armour, " +
-            $"{CurrentHealth} health and {CurrentArmour} armour remaining");
-
-        HealthChangedEvent?.Invoke(this);
-
-        if (IsDead)
-        {
-            HandleDeath(attacker);
-        }
-    }
-
-    public bool TryHeal(int amount)
-    {
-        if (IsDead || amount <= 0 || CurrentHealth >= maxHealth)
-        {
-            Debug.Log(
-                $"{name} cannot be healed (dead: {IsDead}, amount: {amount}, current: {CurrentHealth}/{maxHealth})");
-            return false;
-        }
-
-        CurrentHealth = Mathf.Min(CurrentHealth + amount, maxHealth);
-        Debug.Log($"{name} healed {amount} health, now at {CurrentHealth}/{maxHealth}");
-        HealthChangedEvent?.Invoke(this);
-        return true;
-    }
-
-    public bool TryAddArmour(int amount)
-    {
-        if (IsDead || amount <= 0 || CurrentArmour >= maxArmour)
-        {
-            Debug.Log(
-                $"{name} cannot gain armour (dead: {IsDead}, amount: {amount}, current: {CurrentArmour}/{maxArmour})");
-            return false;
-        }
-
-        CurrentArmour = Mathf.Min(CurrentArmour + amount, maxArmour);
-        Debug.Log($"{name} gained {amount} armour, now at {CurrentArmour}/{maxArmour}");
-        HealthChangedEvent?.Invoke(this);
-        return true;
-    }
-
-    // whole-number math so results don't drift. never absorbs more armour than there is.
-    // static so the plan forecast absorbs damage exactly the same way
-    private static int GetArmourAbsorbed(int damageAmount, int armour, int absorbPercent, bool roundUp)
-    {
-        if (armour <= 0)
-        {
-            return 0;
-        }
-
-        int rounding = roundUp ? 99 : 0;
-        int share = (damageAmount * absorbPercent + rounding) / 100;
-        return Mathf.Min(share, armour);
-    }
-
-    // kills outright, e.g. lava or a fall into the void
-    public void Kill()
-    {
-        if (IsDead)
-        {
-            return;
-        }
-
-        CurrentHealth = 0;
-        Debug.Log($"{name} died. RIP");
-        HealthChangedEvent?.Invoke(this);
-        HandleDeath(null);
-    }
-
-    private void HandleDeath([CanBeNull] Player killer)
-    {
-        Debug.Log($"{name} died. RIP");
-        characterModel.SetActive(false);
-        StopProjecting();
-        DiedEvent?.Invoke(this, killer);
-    }
-
-    #endregion
 
     #region Weapon Pickups
 
@@ -990,6 +931,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         // the idea is that a weapon can be "denied" for a time by triggering its respawn
         heldWeapon.AddAmmo(data.PickupAmmo);
         Debug.Log($"{name} picked up {data.DisplayName} ammo, now at {heldWeapon.Ammo}/{data.MaxAmmo}");
+        PlayPickupAudio(PickupArgs.Weapon);
         return true;
     }
 
@@ -1018,6 +960,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
         heldWeapon.AddAmmo(amount);
         Debug.Log($"{name} picked up {amount} {data.DisplayName} ammo, now at {heldWeapon.Ammo}/{data.MaxAmmo}");
+        PlayPickupAudio(PickupArgs.Weapon);
         return AmmoGiven.Added;
     }
 
@@ -1037,8 +980,18 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (newPhase == turnPhase)
         {
             ProjectPlan();
-            directionCompass.Show(_mapManager.Layout);
+            ShowCompass();
         }
+    }
+
+    private void ShowCompass()
+    {
+        if (ReplayManager.IsReplaying)
+        {
+            return;
+        }
+
+        directionCompass.Show(_mapManager.Layout);
     }
 
     #endregion

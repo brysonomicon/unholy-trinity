@@ -1,8 +1,10 @@
+using UnholyTrinity.Helpers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnholyTrinity.Helpers;
+using FMODUnity;
 using Nrjwolf.Tools.AttachAttributes;
+using UnholyTrinity.Audio;
 using Unity.Cinemachine;
 using UnholyTrinity.Players;
 using UnholyTrinity.Turns;
@@ -20,10 +22,13 @@ public enum CameraView
 }
 
 /// Switches Cinemachine camera priorities based on whose turn it is.
+[RequireComponent(typeof(StudioListener))]
 public class CameraManager : Singleton<CameraManager>
 {
+    [SerializeField] [GetComponent] private StudioListener studioListener;
     [SerializeField] [GetComponent] private CinemachineCamera resolutionCamera;
     [SerializeField] private CinemachineBrain brain;
+
     [SerializeField] private InputAction toggleCloseViewAction =
         new("ToggleCloseView", InputActionType.Button, "<Keyboard>/tab");
 
@@ -76,7 +81,7 @@ public class CameraManager : Singleton<CameraManager>
         Player.PlayerSpawned += RegisterPlayerTracked;
     }
 
-    public void RegisterPlayerTracked(Player player)
+    private void RegisterPlayerTracked(Player player)
     {
         var targetGroup =
             resolutionCamera.GetComponent<CinemachineTargetGroup>();
@@ -99,13 +104,20 @@ public class CameraManager : Singleton<CameraManager>
         {
             yield break;
         }
+
         Activate(resolutionCamera);
         NotifyView();
         //wait 1 frame for camera to update
         yield return null;
         while (brain.ActiveBlend != null)
         {
+            studioListener.SetAttenuationObject(null);
             yield return null;
+        }
+
+        if (TurnManager.CurrentTick % TurnManager.TicksPerTurn == 1)
+        {
+            PlayResolutionAudio();
         }
     }
 
@@ -120,6 +132,12 @@ public class CameraManager : Singleton<CameraManager>
         }
 
         ResetAndRefresh(playerPhaseMap[phase]);
+        AudioManager.PlayOneShot(FmodEvents.Instance.NewTurn, gameObject, FmodEventParameterNames.k_TurnChangedName, phase.ToString());
+    }
+
+    private void PlayResolutionAudio()
+    {
+        AudioManager.PlayOneShot(FmodEvents.Instance.Resolution, gameObject.transform.position);
     }
 
     private void OnToggleInput(InputAction.CallbackContext _) => CycleView();
@@ -182,6 +200,7 @@ public class CameraManager : Singleton<CameraManager>
     {
         _closeView = false; // every turn starts from the top-down view
         _currentPlayerRig = player.CameraRig;
+        studioListener.SetAttenuationObject(player.gameObject);
         Refresh();
     }
 

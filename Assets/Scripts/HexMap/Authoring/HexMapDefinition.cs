@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnholyTrinity.Audio;
 
 namespace UnholyTrinity.Hex
 {
@@ -12,6 +13,8 @@ namespace UnholyTrinity.Hex
     [CreateAssetMenu(menuName = "Unholy Trinity/Hex Map", fileName = "HexMap")]
     public class HexMapDefinition : ScriptableObject
     {
+        [field: SerializeField]
+        public LevelPack LevelAudio { get; private set; }
         [Serializable]
         public struct TileEntry
         {

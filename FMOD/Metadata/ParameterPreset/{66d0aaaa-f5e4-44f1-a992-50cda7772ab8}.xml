@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{66d0aaaa-f5e4-44f1-a992-50cda7772ab8}">
+		<property name="name">
+			<value>Pickup</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{872f000c-ba2d-4da8-bc72-cddd5da907c8}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{872f000c-ba2d-4da8-bc72-cddd5da907c8}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Armor</value>
+			<value>Health</value>
+			<value>Weapon</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

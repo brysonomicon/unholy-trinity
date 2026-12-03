@@ -1,14 +1,7 @@
 using System;
 using System.Linq;
+using UnholyTrinity.Audio;
 using UnityEngine;
-
-public enum VolumeChannel
-{
-    Master,
-    Music,
-    SFX,
-    Announcer
-}
 
 /// Stores player settings in PlayerPrefs.
 /// Display settings are applied here; audio code reads volumes itself
@@ -19,7 +12,14 @@ public static class GameSettings
 
     const float DefaultVolume = 1f;
 
-    public static event Action<VolumeChannel, float> OnVolumeChanged;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    public static void LoadVolume()
+    {
+        foreach (VolumeChannel channel in Enum.GetValues(typeof(VolumeChannel)))
+        {
+            SetVolume(channel, GetVolume(channel));
+        }
+    }
 
     public static float GetVolume(VolumeChannel ch) =>
         PlayerPrefs.GetFloat(ch + "Volume", DefaultVolume);
@@ -28,7 +28,7 @@ public static class GameSettings
     {
         value = Mathf.Clamp01(value);
         PlayerPrefs.SetFloat(ch + "Volume", value);
-        OnVolumeChanged?.Invoke(ch, value);
+        AudioManager.SetVolume(ch, value);
     }
 
     #endregion
@@ -54,7 +54,11 @@ public static class GameSettings
     public static FullScreenMode DisplayMode
     {
         get => (FullScreenMode)PlayerPrefs.GetInt("DisplayMode", (int)FullScreenMode.FullScreenWindow);
-        set { PlayerPrefs.SetInt("DisplayMode", (int)value); ApplyDisplay(); }
+        set
+        {
+            PlayerPrefs.SetInt("DisplayMode", (int)value);
+            ApplyDisplay();
+        }
     }
 
     public static Vector2Int Resolution

@@ -20,6 +20,7 @@ namespace UnholyTrinity.Players
 
             Coord = exit;
             _tickMovePath.Add(Coord);
+            StopAllCoroutines();
             SnapToCoord(Coord);
         }
 

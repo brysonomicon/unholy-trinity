@@ -1,9 +1,11 @@
 using System;
 using TMPro;
+using UnholyTrinity.Audio;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Players;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -13,14 +15,14 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject cardSection;
     [SerializeField] private LaneCard laneCardPrefab;
-    [SerializeField] private SamGrid samGrid;
+    [SerializeField] private SamGrid playerOneSamGrid;
+    [SerializeField] private SamGrid playerTwoSamGrid;
 
     [SerializeField] private Vector2 deckOffset = new Vector2(25f, 25f);
 
     [SerializeField] private GameObject deckControls;
     [SerializeField] private Button backButton;
     [SerializeField] private Button confirmButton;
-    [SerializeField] TextMeshProUGUI confirmLabel;
     [SerializeField] private Button endTurnButton;
 
     private static readonly SAMType[] SamSteps = (SAMType[])Enum.GetValues(typeof(SAMType));
@@ -28,6 +30,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         TurnManager.NewPhaseEvent += OnNewPhase;
+        ReplayManager.ReplayModeChanged += OnReplayModeChanged;
 
         backButton.onClick.AddListener(OnBackClicked);
         confirmButton.onClick.AddListener(OnConfirmClicked);
@@ -37,19 +40,41 @@ public class UIManager : MonoBehaviour
     private void OnDestroy()
     {
         TurnManager.NewPhaseEvent -= OnNewPhase;
+        ReplayManager.ReplayModeChanged -= OnReplayModeChanged;
     }
 
     private void OnNewPhase(TurnPhase newPhase)
     {
         ClearCardSection();
-        if (newPhase == TurnPhase.Resolution)
+
+        playerOneSamGrid.Seal();
+        playerTwoSamGrid.Seal();
+
+        if (newPhase == TurnPhase.PlayerOne)
         {
-            samGrid.Hide();
+            playerOneSamGrid.Unseal();
+            playerTwoSamGrid.Unseal();
+        }
+
+        if (newPhase == TurnPhase.Resolution || ReplayManager.IsReplaying)
+        {
             deckControls.SetActive(false);
             return;
         }
 
         GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private void OnReplayModeChanged(bool replaying)
+    {
+        OnNewPhase(TurnManager.CurrentPhase);
+    }
+
+    private SamGrid GetSamGrid(Player player)
+    {
+        return player.turnPhase == TurnPhase.PlayerOne
+            ? playerOneSamGrid
+            : playerTwoSamGrid;
     }
 
     private void OnBackClicked()
@@ -69,12 +94,11 @@ public class UIManager : MonoBehaviour
         var current = GameManager.Instance.CurrentPlayer;
         if (current == null)
         {
-            throw new ArgumentException("Back button was clicked when it wasn't a players turn!");
+            throw new ArgumentException("Next button was clicked when it wasn't a players turn!");
         }
 
         if (!current.CanAdvancePlanningStep)
         {
-            TurnManager.EndTurn();
             return;
         }
 
@@ -98,15 +122,22 @@ public class UIManager : MonoBehaviour
             ((RectTransform)card.transform).anchoredPosition = deckOffset * depthInDeck;
         }
 
-        samGrid.Show(current, (tickIndex, step) =>
-            PlanAndRefresh(() => current.RewindPlanningTo(tickIndex, step)));
+        GetSamGrid(current).Show(current, (tickIndex, step) => PlanAndRefresh(() =>
+        {
+            if (current.IsStepConfirmed(tickIndex, step))
+            {
+                current.RewindPlanningTo(tickIndex, step);
+            }
+            else
+            {
+                current.AdvancePlanningTo(tickIndex, step);
+            }
+        }));
 
         deckControls.SetActive(true);
         backButton.interactable =
             current.PlanningTickOfTurn > 1 || current.PlanningStep != SAMType.Shoot;
-        confirmLabel.text = current.CanAdvancePlanningStep
-            ? "Next"
-            : "End Turn";
+        confirmButton.interactable = current.CanAdvancePlanningStep;
 
         return;
 
@@ -120,7 +151,15 @@ public class UIManager : MonoBehaviour
             foreach (Weapon heldWeapon in current.Weapons)
             {
                 shootCard.AddOption("",
-                    () => PlanAndRefresh(() => current.SelectWeapon(heldWeapon)),
+                    () => PlanAndRefresh(() =>
+                    {
+                        if (current.CurrentWeapon != heldWeapon)
+                        {
+                            AudioManager.PlayOneShot(FmodEvents.Instance.WeaponSwitch, transform.position);
+                        }
+
+                        current.SelectWeapon(heldWeapon);
+                    }),
                     icon: heldWeapon.Data.Icon,
                     selected: heldWeapon == current.CurrentWeapon);
             }

@@ -1,4 +1,5 @@
 using TMPro;
+using UnholyTrinity.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,7 +15,7 @@ public class VolumeSlider : MonoBehaviour
         float v = GameSettings.GetVolume(channel);
         slider.SetValueWithoutNotify(v);
         UpdateLabel(v);
-
+        GameSettings.SetVolume(channel, v);
         slider.onValueChanged.AddListener(OnChanged);
     }
 
@@ -28,7 +29,7 @@ public class VolumeSlider : MonoBehaviour
 
     void UpdateLabel(float v)
     {
-        if (valueLabel) 
+        if (valueLabel)
         {
             valueLabel.SetText("{0:0}", v * 100);
         }

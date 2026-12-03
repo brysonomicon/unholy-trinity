@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{9d6540f4-5884-459e-81a1-7f09e8b95e4c}">
+		<property name="name">
+			<value>Rocket</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{50d127d1-dcef-47db-977d-f39eb4cf6b1c}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{50d127d1-dcef-47db-977d-f39eb4cf6b1c}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Move</value>
+			<value>Explode</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

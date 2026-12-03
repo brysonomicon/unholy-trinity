@@ -1,5 +1,21 @@
 {
   "dependencies": {
+    "com.audune.utils.dictionary": {
+      "version": "https://github.com/audunegames/serializabledictionary.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.audune.utils.unityeditor": "2.0.10"
+      },
+      "hash": "9841471ba3fd24aa6f757aae6c5d6742a42e243d"
+    },
+    "com.audune.utils.unityeditor": {
+      "version": "https://github.com/audunegames/unityeditor-utils.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "596b2552e9c0f604a6b137bfcfbac0f6272b33cc"
+    },
     "com.dbrizov.naughtyattributes": {
       "version": "https://github.com/dbrizov/NaughtyAttributes.git#upm",
       "depth": 0,

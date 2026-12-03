@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 2598202006518828418}
   - component: {fileID: 9119330596303374386}
   - component: {fileID: 2653721175279849230}
+  - component: {fileID: 202565679589937991}
+  - component: {fileID: 8044639247111715611}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -139,6 +141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnholyTrinity.Players.PlayerAnimationDriver
   animator: {fileID: 6672691573980162749}
   dampTime: 0.1
+  <TargetSpeed>k__BackingField: 0
 --- !u!114 &9068410019634648079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,7 +165,7 @@ MonoBehaviour:
   planGhosts: {fileID: 460754082198462321}
   selectionPreview: {fileID: 8124171226447212234}
   plannedBlastPreview: {fileID: 2598202006518828418}
-  aimStepsPerTick: 2
+  aimStepsPerTick: 6
   weapons:
   - <Data>k__BackingField: {fileID: 11400000, guid: f97c8bffbf965d3448f34065ed101336, type: 2}
     <Ammo>k__BackingField: 5
@@ -170,13 +173,17 @@ MonoBehaviour:
     <Ammo>k__BackingField: 5
   <CurrentAimDirection>k__BackingField: 0
   maxHealth: 100
+  hurtBoundary: 50
   <CurrentHealth>k__BackingField: 0
+  gibLimit: -10
   maxArmour: 100
   armourAbsorbPercent: 50
   roundAbsorbUp: 1
   <CurrentArmour>k__BackingField: 0
   turnPhase: 0
-  baseMomentumMax: 2
+  footstepEmitter: {fileID: 202565679589937991}
+  weaponEmitter: {fileID: 8044639247111715611}
+  baseMomentumMax: 1
   aimMomentumMax: 5
   momentumGainPerTick: 1
   <Coord>k__BackingField:
@@ -291,6 +298,68 @@ MonoBehaviour:
   labelPrefab: {fileID: 8439387826412448204}
   radiusInHexes: 1
   labelHeight: 0
+--- !u!114 &202565679589937991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1522190664592441805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: -1
+  OverrideMaxDistance: -1
+--- !u!114 &8044639247111715611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1522190664592441805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: -1
+  OverrideMaxDistance: -1
 --- !u!1 &4769055325868924758
 GameObject:
   m_ObjectHideFlags: 0
@@ -607,7 +676,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
       propertyPath: m_Name
-      value: Vanguard By T. Choonyung
+      value: Vanguard
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
       propertyPath: m_Controller
@@ -620,13 +689,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5059851450678046301}
   m_SourcePrefab: {fileID: 100100000, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
 --- !u!1 &86085000396139133 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
   m_PrefabInstance: {fileID: 1004509476244739884}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5059851450678046301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86085000396139133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dcf1bf737e47b44c81c7671d305ce6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!4 &754921894446739655 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}

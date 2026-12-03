@@ -2,7 +2,7 @@ using FMODUnity;
 using NaughtyAttributes;
 using UnityEngine;
 
-namespace Pulsar.Audio
+namespace UnholyTrinity.Audio
 {
     [CreateAssetMenu(fileName = "AnnouncerPack",
         menuName = "Unholy Trinity/Audio/AnnouncerPack")]
@@ -31,13 +31,5 @@ namespace Pulsar.Audio
         [field: BoxGroup("Achievement")]
         [field: SerializeField]
         public EventReference DoubleRail { get; private set; }
-
-        [field: BoxGroup("Phase")]
-        [field: SerializeField]
-        public EventReference NewPhase { get; private set; }
-
-        [field: BoxGroup("Phase")]
-        [field: SerializeField]
-        public EventReference NewTurn { get; private set; }
     }
 }
