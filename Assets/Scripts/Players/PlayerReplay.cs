@@ -147,21 +147,21 @@ namespace UnholyTrinity.Players
         {
             unchecked
             {
-                int hash = 17;
-                hash = hash * 31 + Coord.Q;
-                hash = hash * 31 + Coord.R;
-                hash = hash * 31 + Momentum.Q;
-                hash = hash * 31 + Momentum.R;
-                hash = hash * 31 + (int)CurrentAimDirection;
-                hash = hash * 31 + CurrentHealth;
-                hash = hash * 31 + CurrentArmour;
-                hash = hash * 31 + Score;
-                hash = hash * 31 + _nextFireTick;
+                int hash = StateHash.Seed;
+                hash = hash * StateHash.Multiplier + Coord.Q;
+                hash = hash * StateHash.Multiplier + Coord.R;
+                hash = hash * StateHash.Multiplier + Momentum.Q;
+                hash = hash * StateHash.Multiplier + Momentum.R;
+                hash = hash * StateHash.Multiplier + (int)CurrentAimDirection;
+                hash = hash * StateHash.Multiplier + CurrentHealth;
+                hash = hash * StateHash.Multiplier + CurrentArmour;
+                hash = hash * StateHash.Multiplier + Score;
+                hash = hash * StateHash.Multiplier + _nextFireTick;
 
                 foreach (Weapon weapon in weapons)
                 {
-                    hash = hash * 31 + StableHash(weapon.Data.name);
-                    hash = hash * 31 + weapon.Ammo;
+                    hash = hash * StateHash.Multiplier + StableHash(weapon.Data.name);
+                    hash = hash * StateHash.Multiplier + weapon.Ammo;
                 }
 
                 return hash;
@@ -172,11 +172,11 @@ namespace UnholyTrinity.Players
         {
             unchecked
             {
-                int hash = 23;
+                int hash = StateHash.StringSeed;
 
                 foreach (char c in text)
                 {
-                    hash = hash * 31 + c;
+                    hash = hash * StateHash.Multiplier + c;
                 }
 
                 return hash;

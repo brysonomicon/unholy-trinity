@@ -19,6 +19,21 @@ namespace UnholyTrinity.Replays
         public List<TurnRecord> Turns = new();
     }
 
+    // constants for the desync check hashes.
+    // changes will cause desyncs in old replays.
+    // bump MatchRecord.CurrentVersion if you change them
+    public static class StateHash
+    {
+        // non-zero start so leading zero fields still affect the hash
+        public const int Seed = 17;
+
+        // odd prime: keeps field order significant and mixes bits as the int overflows
+        public const int Multiplier = 31;
+
+        // start for StableHash. string.GetHashCode isn't stable across runs or runtimes,
+        public const int StringSeed = 23;
+    }
+
     [Serializable]
     public class TurnRecord
     {

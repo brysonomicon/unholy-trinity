@@ -313,7 +313,7 @@ namespace UnholyTrinity.Replays
 
                 foreach (Player player in GameManager.Instance.Players)
                 {
-                    hash = hash * 31 + player.GetStateHash();
+                    hash = hash * StateHash.Multiplier + player.GetStateHash();
                 }
 
                 return hash;
