@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{e98567a2-5848-4deb-8279-db51148eff25}">
+		<property name="name">
+			<value>AnnouncerVolume</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{6cb57356-d55c-4fc8-90c1-e1e4ad8b7888}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{6cb57356-d55c-4fc8-90c1-e1e4ad8b7888}">
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>1</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

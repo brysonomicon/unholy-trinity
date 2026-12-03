@@ -562,6 +562,8 @@ MonoBehaviour:
   - Master
   Banks:
   - Announcer
+  - AnnouncerEvil
+  - AnnouncerFemale
   - Level
   - MainMenu
   - Player

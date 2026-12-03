@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
-	<object class="EventFolder" id="{3c064db8-6c55-4754-8afa-b7917d7d8a15}">
+	<object class="Bank" id="{332624c3-d170-4076-a24b-6a71a5d89ddb}">
 		<property name="name">
-			<value>PlayerDeath</value>
+			<value>AnnouncerFemale</value>
 		</property>
 		<relationship name="folder">
-			<destination>{fa717059-4157-488e-a215-0e77cb89998c}</destination>
+			<destination>{2e18c4c1-b57e-4a0a-9b54-93fe4b3f9ed6}</destination>
 		</relationship>
 	</object>
 </objects>
