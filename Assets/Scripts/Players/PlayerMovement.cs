@@ -92,6 +92,8 @@ public partial class Player
         HexCoord start = GetPlannedCoord(_plannedActions.Count - 1);
         List<HexDirection> steps = GetStepListFromMomentum(start, plannedMomentum);
 
+        PlanningAction.PlannedLaunchMomentum = plannedMomentum;
+
         // portals, boosts and walls on the way change the rest of the move and the momentum.
         // it's baked into the plan here so the preview, the next tick's planning and
         // resolution all agree
@@ -170,6 +172,12 @@ public partial class Player
         return directions;
     }
 
+    // the move reached its planned end without a collision, so its end momentum is real now
+    public void FinishMove(UnholyAction action)
+    {
+        Momentum = action.PlannedMomentum;
+    }
+
     public void ClearMomentum()
     {
         Momentum = HexCoord.Zero;
@@ -188,7 +196,7 @@ public partial class Player
         HexCoord current = Coord;
         // the planned momentum from the planning model becomes the real momentum now
         // that resolution is happening
-        Momentum = action.PlannedMomentum;
+        Momentum = action.PlannedLaunchMomentum;
         //First, tell the system how many steps we plan to take, and where we start
         // This lets the system know our intent.
         yield return (action.PlannedMove.Count, current);

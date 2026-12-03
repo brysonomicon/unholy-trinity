@@ -65,6 +65,10 @@ public class GameManager : Singleton<GameManager>
         AimDirection firedAim,
         List<AimTile> firedTiles)> _beams = new();
 
+    // movers that reached the end of their plan this subtick. their wall hit and final momentum
+    // wait until after the collision check, since a collision on that hex stops the move instead
+    private readonly List<(Player player, UnholyAction action)> _arrivals = new();
+
     [CanBeNull]
     public Player CurrentPlayer =>
         TurnManager.CurrentPhase switch
@@ -249,6 +253,7 @@ public class GameManager : Singleton<GameManager>
 
         HashSet<MoveData> movingObjects = new();
         bool collidedThisTick = false;
+        _arrivals.Clear();
 
         // [CB] TODO: Make a common interface for movement.
         foreach (Player player in _players)
@@ -273,6 +278,8 @@ public class GameManager : Singleton<GameManager>
             movingObjects.Add(rocketMover);
         });
 
+        ResolveArrivals();
+
         if (movingObjects.Count > 0)
         {
             IEnumerator movement = moveManager.HandleTick(movingObjects.ToList());
@@ -281,28 +288,25 @@ public class GameManager : Singleton<GameManager>
             {
                 yield return movement.Current;
 
-                if (collidedThisTick || _players.Any(player => player.IsDead))
+                if (!collidedThisTick || !_players.Any(player => player.IsDead))
                 {
-                    continue;
-                }
+                    //Get the players
+                    Player player1 = _players[0];
+                    Player player2 = _players[1];
 
-                //Get the players
-                Player player1 = _players[0];
-                Player player2 = _players[1];
+                    var p1Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
+                    var p2Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
 
-                var p1Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player1.gameObject);
-                var p2Mover = movingObjects.FirstOrDefault(mover => mover.BaseObject == player2.gameObject);
-
-                //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
-                // Skip unless players share a hex or crossed edges this sub-tick
-                if (!(OnSameTile() || PlayersCrossedEdges(p1Mover, p2Mover)))
-                {
-                    continue;
-                }
-
-                collidedThisTick = true;
-                ResolveCollision(player1, player2, p1Mover, p2Mover);
+                    //! This doesn't work if we ever increase player count; be warned if we want to work on this in the future.
+                    if (OnSameTile() || PlayersCrossedEdges(p1Mover, p2Mover))
+                    {
+                        collidedThisTick = true;
+                        ResolveCollision(player1, player2, p1Mover, p2Mover);
+                        _arrivals.Clear();
+                    }
             }
+
+            ResolveArrivals();
         }
 
         // OnStop tile effects fire where each player ends up, including players who didn't move
@@ -316,9 +320,10 @@ public class GameManager : Singleton<GameManager>
         // LG needs both players end position, so it resolves after everyone moves
         ResolveBeams();
         yield return TurnManager.CallTock(SAMType.Move);
-
-        #endregion
+        }
     }
+
+    #endregion
 
     private bool OnSameTile() => _players
         .GroupBy(player => player.Coord)
@@ -360,11 +365,11 @@ public class GameManager : Singleton<GameManager>
 
             if (p2Dir.HasValue)
             {
-                BouncePlayer(p1, p2Dir.Value, p1Mover);
+                BouncePlayer(p1, p2Dir.Value, speed, p1Mover);
             }
             if (p1Dir.HasValue)
             {
-                BouncePlayer(p2, p1Dir.Value, p2Mover);
+                BouncePlayer(p2, p1Dir.Value, speed, p2Mover);
             }
 
             SeparatePlayers(p1, p1Mover, p2, p2Mover);
@@ -379,7 +384,7 @@ public class GameManager : Singleton<GameManager>
 
             if (fasterDir.HasValue)
             {
-                BouncePlayer(slower, fasterDir.Value, slowerMover);
+                BouncePlayer(slower, fasterDir.Value, speed, slowerMover);
             }
 
             // the attacker backs off first; the target only if the attacker couldn't
@@ -411,6 +416,17 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
+    private void ResolveArrivals()
+    {
+        foreach ((Player player, UnholyAction action) in _arrivals)
+        {
+            player.FinishMove(action);
+            TryHitPlannedWall(player, action);
+        }
+
+        _arrivals.Clear();
+    }
+
     // runs OnEnter tile effects on each hex the player enters, on the subtick they enter it, so
     // pickups vanish as the player reaches them. the first yield is where the player starts. ends
     // with 0 moves left when the move finishes, is blocked, or the player dies, so the movement
@@ -422,6 +438,11 @@ public class GameManager : Singleton<GameManager>
         if (!move.MoveNext())
         {
             yield break;
+        }
+
+        if (move.Current.Item1 == 0)
+        {
+            _arrivals.Add((player, action));       
         }
 
         yield return move.Current;
@@ -439,28 +460,49 @@ public class GameManager : Singleton<GameManager>
                 entered = endsOn;
             }
 
-            yield return (remainingMoves, entered);
-        }
+            if (remainingMoves == 0)
+            {
+                _arrivals.Add((player, action));
+            }
 
-        if (action.PlannedWallHit.HasValue)
-        {
-            TileEffects.OnWallHit(player.Map, action.PlannedWallHit.Value,
-                action.PlannedImpactSpeed, player);
+            yield return (remainingMoves, entered);
         }
 
         // a blocked move stops without saying it has no moves left
         yield return (0, player.Coord);
     }
 
-    private bool BouncePlayer(Player player, HexDirection direction, [CanBeNull] MoveData mover)
+    private static void TryHitPlannedWall(Player player, UnholyAction action)
     {
-        if (!player.TryBounce(direction))
+        if (!action.PlannedWallHit.HasValue)
         {
-            return false;
+            return;
         }
 
-        EnterBouncedHex(player, mover);
-        return true;
+        HexCoord wall = action.PlannedWallHit.Value;
+        if (HexCoord.Distance(player.Coord, wall) != 1)
+        {
+            return;
+        }
+
+        TileEffects.OnWallHit(player.Map, wall, action.PlannedImpactSpeed, player);            
+    }
+
+    private bool BouncePlayer(Player player, HexDirection direction, int impactSpeed, [CanBeNull] MoveData mover)
+    {
+        if (player.TryBounce(direction))
+        {
+            EnterBouncedHex(player, mover);
+            return true;
+        }
+
+        HexCoord blocker = player.Coord.Neighbor(direction);
+        if (player.Map.TryGetWall(blocker, out _))
+        {
+            TileEffects.OnWallHit(player.Map, blocker, impactSpeed, player);
+        }
+
+        return false;
     }
 
     // moves a player back the way they came. that hex was already entered this tick,
