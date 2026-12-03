@@ -50,12 +50,14 @@ namespace UnholyTrinity.Replays
         {
             TurnManager.NewPhaseEvent += OnNewPhase;
             TurnManager.TurnEndEvent += OnTurnEnd;
+            GameManager.MatchEndedEvent += OnMatchEnded;
         }
 
         private void OnDisable()
         {
             TurnManager.NewPhaseEvent -= OnNewPhase;
             TurnManager.TurnEndEvent -= OnTurnEnd;
+            GameManager.MatchEndedEvent -= OnMatchEnded;
         }
 
         private void OnDestroy()
@@ -89,7 +91,6 @@ namespace UnholyTrinity.Replays
             _record = new MatchRecord
             {
                 MapId = mapId,
-                Seed = UnholyRandomness.Seed,
             };
             _path = ReplayStorage.NewFilePath(mapId);
 
@@ -237,6 +238,12 @@ namespace UnholyTrinity.Replays
                     turn.Players.Add(player.ToPlanRecord());
                 }
 
+                if (_record.Turns.Count == 0)
+                {
+                    // record the seed on the first turn, so replays can be deterministic and avoid race conditions
+                    _record.Seed = UnholyRandomness.Seed;
+                }
+
                 _record.Turns.Add(turn);
                 Save();
             }
@@ -267,9 +274,26 @@ namespace UnholyTrinity.Replays
             }
 
             TurnRecord turn = _record.Turns[^1];
-            turn.Resolved = true;
-            turn.StateHash = GetStateHash();
-            Save();
+            CheckStateHash(_record.Turns[^1]);
+        }
+
+        private void OnMatchEnded(Player winner)
+        {
+            if (_record == null || _record.Turns.Count == 0)
+            {
+                return;
+            }
+
+            _record.Complete = true;
+
+            if (IsReplaying)
+            {
+                CheckStateHash(_record.Turns[_replayTurn]);
+                FinishReplay();
+                return;
+            }
+
+            CheckStateHash(_record.Turns[^1]);
         }
 
         #endregion
