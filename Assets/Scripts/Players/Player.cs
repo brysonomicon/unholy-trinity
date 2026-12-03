@@ -6,6 +6,7 @@ using JetBrains.Annotations;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -204,7 +205,7 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
     private void OnTurnEnd()
     {
         ClearPlan();
-        directionCompass.Show(_mapManager.Layout);
+        ShowCompass();
     }
 
     private IEnumerator OnTock(SAMType arg)
@@ -568,10 +569,21 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     public bool CanPlanRotation(bool clockwise)
     {
+        if (PlanningStep != SAMType.Aim)
+        {
+            return false;
+        }
+
+        // half a circle of steps reaches every aim, so rotation is unlimited
+        // and the player can keep turning either way
+        if (aimStepsPerTick * 2 >= AimDirectionCount)
+        {
+            return true;
+        }
+
         int stepsAfterRotation = PlannedAimSteps + (clockwise ? -1 : 1);
 
-        return PlanningStep == SAMType.Aim &&
-               Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
+        return Mathf.Abs(stepsAfterRotation) <= aimStepsPerTick;
     }
 
     public void PlanRotation(bool clockwise)
@@ -690,6 +702,16 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (_plannedActions.Count > 1)
         {
             RewindPlanningTo(_plannedActions.Count - 2, SAMType.Move);
+        }
+    }
+
+    public void AdvancePlanningTo(int tickIndex, SAMType step)
+    {
+        while (CanAdvancePlanningStep &&
+                (tickIndex > _plannedActions.Count - 1 ||
+                (tickIndex == _plannedActions.Count - 1 && step > PlanningStep)))
+        {
+            AdvancePlanningStep();
         }
     }
 
@@ -1032,8 +1054,18 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
         else if (newPhase == turnPhase)
         {
             ProjectPlan();
-            directionCompass.Show(_mapManager.Layout);
+            ShowCompass();
         }
+    }
+
+    private void ShowCompass()
+    {
+        if (ReplayManager.IsReplaying)
+        {
+            return;
+        }
+
+        directionCompass.Show(_mapManager.Layout);
     }
 
     #endregion

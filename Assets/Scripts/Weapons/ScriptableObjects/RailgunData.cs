@@ -1,3 +1,4 @@
+using UnholyTrinity.Helpers;
 using UnityEngine;
 
 namespace UnholyTrinity.Weapons
@@ -9,7 +10,7 @@ namespace UnholyTrinity.Weapons
 
         public override int GetDamage(AimTile aimTile)
         {
-            bool shotHit = Random.value <= aimTile.Falloff;
+            bool shotHit = UnholyRandomness.Value <=aimTile.Falloff;
 
             if (shotHit)
             {

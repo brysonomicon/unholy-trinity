@@ -1951,7 +1951,7 @@ MonoBehaviour:
       Pickup: {fileID: 0}
     Wall:
       Kind: 2
-      Damage: 0
+      Damage: 10
       DamageMode: 0
     Health:
       Amount: 0
@@ -1975,7 +1975,7 @@ MonoBehaviour:
       Pickup: {fileID: 0}
     Wall:
       Kind: 2
-      Damage: 0
+      Damage: 10
       DamageMode: 0
     Health:
       Amount: 0
@@ -1999,7 +1999,7 @@ MonoBehaviour:
       Pickup: {fileID: 0}
     Wall:
       Kind: 2
-      Damage: 0
+      Damage: 10
       DamageMode: 0
     Health:
       Amount: 0
