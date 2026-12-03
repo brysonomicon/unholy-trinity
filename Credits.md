@@ -18,9 +18,6 @@
 - [Healthpack](https://sketchfab.com/3d-models/healthpack-169cf2bee37145e7897b32577d79781c) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - kris vidotto
 - [Health Pack](https://sketchfab.com/3d-models/health-pack-e2e7f87b8a39456b9ed8ed074d9ae216) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - SkullDusk
 
-### Characters
-- [Vanguard] - [Mixamo](https://www.mixamo.com) (Adobe) - T. Choonyung
-
 ## Textures & Materials
 - [Scuffed Gold PBR Metal Material](https://freepbr.com/product/scuffed-gold-pbr-metal-material/) — FreePBR
 
