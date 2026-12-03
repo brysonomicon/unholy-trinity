@@ -4,6 +4,7 @@ using UnholyTrinity.Helpers;
 using UnholyTrinity.Players;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
+using UnholyTrinity.Replays;
 using UnholyTrinity.Turns;
 using UnholyTrinity.Weapons;
 using UnityEngine;
@@ -28,6 +29,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         TurnManager.NewPhaseEvent += OnNewPhase;
+        ReplayManager.ReplayModeChanged += OnReplayModeChanged;
 
         backButton.onClick.AddListener(OnBackClicked);
         confirmButton.onClick.AddListener(OnConfirmClicked);
@@ -37,6 +39,7 @@ public class UIManager : MonoBehaviour
     private void OnDestroy()
     {
         TurnManager.NewPhaseEvent -= OnNewPhase;
+        ReplayManager.ReplayModeChanged -= OnReplayModeChanged;
     }
 
     private void OnNewPhase(TurnPhase newPhase)
@@ -46,13 +49,24 @@ public class UIManager : MonoBehaviour
         playerOneSamGrid.Seal();
         playerTwoSamGrid.Seal();
 
-        if (newPhase == TurnPhase.Resolution)
+        if (newPhase == TurnPhase.PlayerOne)
+        {
+            playerOneSamGrid.Unseal();
+            playerTwoSamGrid.Unseal();
+        }
+
+        if (newPhase == TurnPhase.Resolution || ReplayManager.IsReplaying)
         {
             deckControls.SetActive(false);
             return;
         }
 
         GenerateActionCards(GameManager.Instance.CurrentPlayer);
+    }
+
+    private void OnReplayModeChanged(bool replaying)
+    {
+        OnNewPhase(TurnManager.CurrentPhase);
     }
 
     private SamGrid GetSamGrid(Player player)
@@ -107,8 +121,17 @@ public class UIManager : MonoBehaviour
             ((RectTransform)card.transform).anchoredPosition = deckOffset * depthInDeck;
         }
 
-        GetSamGrid(current).Show(current, (tickIndex, step) =>
-            PlanAndRefresh(() => current.RewindPlanningTo(tickIndex, step)));
+        GetSamGrid(current).Show(current, (tickIndex, step) => PlanAndRefresh(() =>
+        {
+            if (current.IsStepConfirmed(tickIndex, step))
+            {
+                current.RewindPlanningTo(tickIndex, step);
+            }
+            else
+            {
+                current.AdvancePlanningTo(tickIndex, step);
+            }
+        }));
 
         deckControls.SetActive(true);
         backButton.interactable =

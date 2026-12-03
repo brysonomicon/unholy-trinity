@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Players;
@@ -14,15 +15,33 @@ public class SamGrid : MonoBehaviour
     [SerializeField] private Transform cells;
     [SerializeField] private Image seal;
 
-    [SerializeField] [Range(0f, 1f)] private float openSealAlpha = 0.2f;
+    [SerializeField] [Min(0.01f)] private float burnDuration = 1.2f;
 
     private static readonly SAMType[] SamSteps = (SAMType[])Enum.GetValues(typeof(SAMType));
+    private static readonly int BurnId = Shader.PropertyToID("_Burn");
+
+    private Material _sealMaterial;
+    private Coroutine _burnRoutine;
+
+    private bool _isOpen;
+
+    private void Awake()
+    {
+        _sealMaterial = new Material(seal.material);
+        seal.material = _sealMaterial;
+    }
+
+    private void OnDestroy()
+    {
+        Destroy(_sealMaterial);
+    }
 
     public void Show(Player current, Action<int, SAMType> onCellClicked)
     {
         Clear();
         cells.gameObject.SetActive(true);
-        SetSealAlpha(openSealAlpha);
+        _isOpen = true;
+        SetBurn(0f);
 
         for (int tickIndex = 0; tickIndex < TurnManager.TicksPerTurn; tickIndex++)
         {
@@ -52,14 +71,40 @@ public class SamGrid : MonoBehaviour
     {
         Clear();
         cells.gameObject.SetActive(false);
-        SetSealAlpha(1f);
+
+        if (_isOpen)
+        {
+            _isOpen = false;
+            _burnRoutine = StartCoroutine(BurnIn());
+        }
     }
 
-    private void SetSealAlpha(float alpha)
+    public void Unseal()
     {
-        Color color = seal.color;
-        color.a = alpha;
-        seal.color = color;
+        SetBurn(0f);
+    }
+
+    private void SetBurn(float burn)
+    {
+        if (_burnRoutine != null)
+        {
+            StopCoroutine(_burnRoutine);
+            _burnRoutine = null;
+        }
+
+        _sealMaterial.SetFloat(BurnId, burn);
+    }
+
+    private IEnumerator BurnIn()
+    {
+        for (float elapsed = 0f; elapsed < burnDuration; elapsed += Time.deltaTime)
+        {
+            _sealMaterial.SetFloat(BurnId, elapsed / burnDuration);
+            yield return null;
+        }
+
+        _sealMaterial.SetFloat(BurnId, 1f);
+        _burnRoutine = null;
     }
 
     private void ShowPlannedStep(SamGridCell cell, UnholyAction action, SAMType step)

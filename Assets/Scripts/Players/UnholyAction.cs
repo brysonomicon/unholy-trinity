@@ -24,6 +24,11 @@ namespace UnholyTrinity.Players
         // build off of it during the plan without touching real state
         public HexCoord PlannedMomentum { get; set; }
 
+        public HexCoord PlannedLaunchMomentum { get; set; }
+
+        public HexCoord? PlannedWallHit { get; set; }
+        public int PlannedImpactSpeed { get; set; }
+
         public Action Shoot { get; set; }
         public Action Aim { get; set; }
         public Func<IEnumerator<(int, HexCoord)>> Move { get; set ;}
