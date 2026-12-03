@@ -93,6 +93,12 @@ namespace UnholyTrinity.Players
                     coord = TileEffects.OnEnter(map, pickups, next, vitals);
                 }
 
+                if (action.PlannedWallHit.HasValue)
+                {
+                    TileEffects.OnWallHit(map, action.PlannedWallHit.Value,
+                        action.PlannedImpactSpeed, vitals);
+                }
+
                 // then OnStop where the move ends
                 TileEffects.OnStop(map, pickups, coord, vitals);
             }
