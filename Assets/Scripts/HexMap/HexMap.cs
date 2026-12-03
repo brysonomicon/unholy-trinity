@@ -125,6 +125,8 @@ namespace UnholyTrinity.Hex
             impactSpeed = 0;
             var current = start;
             bool bouncedSinceLastMove = false;
+            // prevents infinite boosting if a boost tile causes a loop (portals, bouncy walls)
+            var boostsUsed = new HashSet<HexCoord>();
 
             for (int i = 0; i < steps.Count; i++)
             {
@@ -169,7 +171,8 @@ namespace UnholyTrinity.Hex
                         steps[j] = steps[j].Rotate(rotation);
                     }
                 }
-                else if (tiles.TryGetValue(current, out var tile) && tile.Type == TileType.Boost)
+                else if (tiles.TryGetValue(current, out var tile) && tile.Type == TileType.Boost
+                    && boostsUsed.Add(current))
                 {
                     ApplyBoost(tile.Boost, steps, i, ref momentum);
                 }
