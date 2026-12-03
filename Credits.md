@@ -21,6 +21,7 @@
 
 ## Textures & Materials
 - [Scuffed Gold PBR Metal Material](https://freepbr.com/product/scuffed-gold-pbr-metal-material/) — FreePBR
+- [Many other materials and HDRI](https://polyhaven.com/) — Poly Haven
 
 ## Images
 - [72 Goetia Sigils](https://commons.wikimedia.org/wiki/File:72_Goeta_sigils.png) — Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) - S.L. MacGregor Mathers and Aleister Crowley
