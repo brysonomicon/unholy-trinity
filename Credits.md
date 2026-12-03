@@ -3,7 +3,8 @@
 ## 3D Models
 
 ### Characters
-- Vanguard & Animations — [Mixamo](https://www.mixamo.com/) (Adobe) - T. Choonyung
+- Vanguard — [Mixamo](https://www.mixamo.com/) (Adobe) - T. Choonyung
+- Animations — [Mixamo](https://www.mixamo.com/) (Adobe)
 
 ### Weapons
 - [Rockets Gun](https://sketchfab.com/3d-models/rockets-gun-fc788bd6da37478ba84a1209bb15cf0a) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - Likeness3d
