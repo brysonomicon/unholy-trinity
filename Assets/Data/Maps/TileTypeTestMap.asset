@@ -6521,9 +6521,9 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -3
       <R>k__BackingField: 1
-    Type: 0
+    Type: 3
     Boost:
-      Strength: 0
+      Strength: 100
       Mode: 0
       Direction: 0
     Portal:
@@ -7193,9 +7193,9 @@ MonoBehaviour:
   - Coord:
       <Q>k__BackingField: -2
       <R>k__BackingField: 0
-    Type: 3
+    Type: 0
     Boost:
-      Strength: 100
+      Strength: 0
       Mode: 0
       Direction: 0
     Portal:
@@ -18079,9 +18079,9 @@ MonoBehaviour:
     Pickup:
       Pickup: {fileID: 0}
     Wall:
-      Kind: 0
-      Damage: 0
-      DamageMode: 0
+      Kind: 2
+      Damage: 1
+      DamageMode: 1
     Health:
       Amount: 0
       Trigger: 0
@@ -23104,10 +23104,10 @@ MonoBehaviour:
       Lethal: 0
   spawnPoints:
   - Coord:
-      <Q>k__BackingField: -3
-      <R>k__BackingField: 0
+      <Q>k__BackingField: -5
+      <R>k__BackingField: 1
     Facing: 0
   - Coord:
-      <Q>k__BackingField: 10
-      <R>k__BackingField: 0
+      <Q>k__BackingField: 14
+      <R>k__BackingField: 1
     Facing: 3
