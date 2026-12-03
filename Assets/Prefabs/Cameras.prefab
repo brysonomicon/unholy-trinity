@@ -95,7 +95,7 @@ Transform:
   m_GameObject: {fileID: 3789067091809208311}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.54924, y: 27.6, z: -23.74244}
+  m_LocalPosition: {x: -4.5, y: 27.9, z: -124.4}
   m_LocalScale: {x: 121.7, y: 55, z: 126.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -390,15 +390,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.02767
+      value: -4.29655
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0071406383
+      value: 0.0072006383
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.34244
+      value: -111.88316
       objectReference: {fileID: 0}
     - target: {fileID: 5991668947236916702, guid: 1c107253ce0da5547abfa7e89e5369ad, type: 3}
       propertyPath: m_LocalRotation.w
@@ -471,15 +471,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.02767
+      value: -4.29655
       objectReference: {fileID: 0}
     - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.00006
       objectReference: {fileID: 0}
     - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.34244
+      value: -111.88316
       objectReference: {fileID: 0}
     - target: {fileID: 8161962671115599505, guid: 2b255c5984268d74cbcdafbe76faf6bb, type: 3}
       propertyPath: m_LocalRotation.w
