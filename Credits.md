@@ -2,6 +2,9 @@
 
 ## 3D Models
 
+### Characters
+- Vanguard — [Mixamo](https://www.mixamo.com/) (Adobe) - T. Choonyung
+
 ### Weapons
 - [Rockets Gun](https://sketchfab.com/3d-models/rockets-gun-fc788bd6da37478ba84a1209bb15cf0a) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - Likeness3d
 - [Gun Incinerator / Thermoelectricity Rifle](https://sketchfab.com/3d-models/gun-incineratorthermoelectricity-rifle-7f376ee6799d4f48a92689b801a06c49) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - AshSkag
@@ -15,6 +18,9 @@
 - [Healthpack](https://sketchfab.com/3d-models/healthpack-169cf2bee37145e7897b32577d79781c) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - kris vidotto
 - [Health Pack](https://sketchfab.com/3d-models/health-pack-e2e7f87b8a39456b9ed8ed074d9ae216) — Sketchfab, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  - SkullDusk
 
+### Characters
+- [Vanguard] - [Mixamo](https://www.mixamo.com) (Adobe) - T. Choonyung
+
 ## Textures & Materials
 - [Scuffed Gold PBR Metal Material](https://freepbr.com/product/scuffed-gold-pbr-metal-material/) — FreePBR
 
@@ -22,5 +28,5 @@
 - [72 Goetia Sigils](https://commons.wikimedia.org/wiki/File:72_Goeta_sigils.png) — Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) - S.L. MacGregor Mathers and Aleister Crowley
 
 ## Fonts
-- [Tintagel Font](https://fontesk.com/tintagel-font/) — Fontesk - SkullDusk
+- [Tintagel Font](https://fontesk.com/tintagel-font/) — Fontesk - Rob Hindley
 - [Mephistophjimenez Font](https://fontesk.com/mephistophjimenez-font/) — Fontesk, licensed under [Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode.en) - Misha Vlasov
