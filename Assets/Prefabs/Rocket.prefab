@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2387965722981703909}
   - component: {fileID: 5528225168912305416}
   - component: {fileID: 3346145860758091903}
+  - component: {fileID: 3979104265642559173}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Untagged
@@ -48,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnholyTrinity.Weapons.Rocket
   heightOffset: 0.5
   blastPreview: {fileID: 3346145860758091903}
+  emitter: {fileID: 3979104265642559173}
 --- !u!114 &3346145860758091903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,6 +68,37 @@ MonoBehaviour:
   tintAlpha: 0.45
   weakFalloffColor: {r: 0.015686274, g: 0.91397995, b: 1, a: 1}
   strongFalloffColor: {r: 0.26301894, g: 0.003921577, b: 0.49019608, a: 1}
+--- !u!114 &3979104265642559173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2774534108684104327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: -1
+  OverrideMaxDistance: -1
 --- !u!1001 &2296966187003754333
 PrefabInstance:
   m_ObjectHideFlags: 0
