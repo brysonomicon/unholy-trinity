@@ -16,11 +16,17 @@ public static class AudioManager
 
     private static EventInstance _musicEventInstance;
 
-    public static void SetMasterAudioLevel(float level)
+    public static void SetVolume(VolumeChannel channel, float volume)
     {
-        RuntimeManager.StudioSystem.setParameterByName(
-            FmodEventParameterNames.k_MasterVolumeName,
-            level);
+        string channelName = channel switch
+        {
+            VolumeChannel.Master    => FmodEventParameterNames.k_MasterVolumeName,
+            VolumeChannel.Music     => FmodEventParameterNames.k_MusicVolumeName,
+            VolumeChannel.SFX       => FmodEventParameterNames.k_SfxVolumeName,
+            VolumeChannel.Announcer => FmodEventParameterNames.k_AnnouncerVolumeName,
+            _                       => throw new ArgumentOutOfRangeException(nameof(channel), channel, null)
+        };
+        RuntimeManager.StudioSystem.setParameterByName(channelName, volume);
     }
 
     public static void CalculateMusicIntensity(float[] playerHealthPercents, float playerSeparation)
@@ -38,13 +44,7 @@ public static class AudioManager
         float distanceRatio = adjustedDistance / maxSeparation;
         float invertedDistanceRatio = 1 - distanceRatio;
         total += Mathf.Clamp(invertedDistanceRatio, 0f, 1f);
-        Debug.Log($"Calculated intensity: {total:F}{Environment.NewLine}Health: {healthIntensity}{Environment.NewLine}Distance:{invertedDistanceRatio}");
         SetBGMIntensity(Mathf.Clamp(total, 0, intensityLength));
-    }
-
-    public static void SetBGMIntensity(BGMIntensity intensity)
-    {
-        RuntimeManager.StudioSystem.setParameterByNameWithLabel(FmodEventParameterNames.k_MusicIntensityName, intensity.ToString());
     }
 
     public static void SetBGMIntensity(float intensity)

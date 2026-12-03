@@ -141,6 +141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnholyTrinity.Players.PlayerAnimationDriver
   animator: {fileID: 6672691573980162749}
   dampTime: 0.1
+  <TargetSpeed>k__BackingField: 0
 --- !u!114 &9068410019634648079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -675,7 +676,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
       propertyPath: m_Name
-      value: Vanguard By T. Choonyung
+      value: Vanguard
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
       propertyPath: m_Controller
@@ -688,13 +689,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5059851450678046301}
   m_SourcePrefab: {fileID: 100100000, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
 --- !u!1 &86085000396139133 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
   m_PrefabInstance: {fileID: 1004509476244739884}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5059851450678046301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86085000396139133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dcf1bf737e47b44c81c7671d305ce6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!4 &754921894446739655 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 955de8a91f562ae4798b6964f83b48bb, type: 3}
