@@ -3,7 +3,6 @@ using System.Collections;
 using System.Linq;
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using Nrjwolf.Tools.AttachAttributes;
 using UnholyTrinity.Helpers;
 using UnholyTrinity.Hex;
 using UnholyTrinity.Managers;
@@ -21,7 +20,6 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     [SerializeField] private GameManager gm;
 
-    [SerializeField] [GetComponent] private PlayerAnimationDriver driver;
     [SerializeField] private GameObject characterModel;
 
     // unserialized, passed to player by spawner instead
@@ -853,17 +851,11 @@ public partial class Player : MonoBehaviour, IVitals, IWeaponCollector
 
     public void BeginMovePhase()
     {
-        driver.TargetSpeed = 1;
         MoveStartCoord = Coord;
         _tickMovePath.Clear();
         StepDirection = null;
         // a player with no plan this tick isn't moving. ResolveMove sets this again for anyone who is
         Momentum = HexCoord.Zero;
-    }
-
-    public void EndMovePhase()
-    {
-        driver.TargetSpeed = 0;
     }
 
     // the fired aim's cone from where the player stands now, so a beam follows its shooter
