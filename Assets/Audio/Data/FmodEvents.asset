@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fdedfd7b4d1f844bdbf10b899aa49f, type: 3}
+  m_Name: FmodEvents
+  m_EditorClassIdentifier: Pulsar.Audio::UnholyTrinity.Audio.FmodEvents
+  <Announcer>k__BackingField: {fileID: 11400000, guid: 5fd68258d842a3849b75fe20ba3a0505, type: 2}
+  <LevelPack>k__BackingField: {fileID: 11400000, guid: 235007ad7bcdf7e4e83c4a27ed3dde6c, type: 2}
+  <PlayerHurt>k__BackingField:
+    Guid:
+      Data1: -1500776701
+      Data2: 1302804383
+      Data3: -2132842849
+      Data4: -1604948087
+    Path: event:/Player/Hurt
+  <Step>k__BackingField:
+    Guid:
+      Data1: -1779388135
+      Data2: 1118873707
+      Data3: -1083181381
+      Data4: 904764653
+    Path: event:/Player/Step
+  <Resolution>k__BackingField:
+    Guid:
+      Data1: -1215129909
+      Data2: 1110493070
+      Data3: 716486036
+      Data4: -183795239
+    Path: event:/LevelTemplate/Resolution
+  <NewTurn>k__BackingField:
+    Guid:
+      Data1: -2043702771
+      Data2: 1311600529
+      Data3: -1377040476
+      Data4: -411455864
+    Path: event:/LevelTemplate/NewTurn
+  <Pickup>k__BackingField:
+    Guid:
+      Data1: -422259257
+      Data2: 1171976010
+      Data3: -1251647346
+      Data4: 1443184406
+    Path: event:/SFX/Pickup
+  <Gib>k__BackingField:
+    Guid:
+      Data1: -691966624
+      Data2: 1124616937
+      Data3: -1796991580
+      Data4: 677889207
+    Path: event:/SFX/Gib
+  <RocketSfx>k__BackingField:
+    Guid:
+      Data1: 1340607803
+      Data2: 1114807211
+      Data3: 1777961394
+      Data4: 613119728
+    Path: event:/SFX/Rocket
+  <Button>k__BackingField:
+    Guid:
+      Data1: 981959664
+      Data2: 1209600716
+      Data3: 1385853096
+      Data4: 1068846646
+    Path: event:/UI/Button
+  <Ghost>k__BackingField:
+    Guid:
+      Data1: 1957917459
+      Data2: 1211607742
+      Data3: 989386139
+      Data4: -535758633
+    Path: event:/UI/Ghost
+  <Gauntlet>k__BackingField:
+    Guid:
+      Data1: -666001606
+      Data2: 1094064455
+      Data3: -1377538626
+      Data4: 234846213
+    Path: event:/Weapons/Gauntlet
+  <Lightning>k__BackingField:
+    Guid:
+      Data1: -172058232
+      Data2: 1107349857
+      Data3: 1874899642
+      Data4: 1426245521
+    Path: event:/Weapons/Lightning
+  <Rail>k__BackingField:
+    Guid:
+      Data1: 1118911049
+      Data2: 1158934081
+      Data3: -1175505522
+      Data4: -451074300
+    Path: event:/Weapons/Rail
+  <RocketLauncher>k__BackingField:
+    Guid:
+      Data1: 504072228
+      Data2: 1187686665
+      Data3: -1673529685
+      Data4: 2144497263
+    Path: event:/Weapons/Rocket
+  <WeaponSwitch>k__BackingField:
+    Guid:
+      Data1: -1785300982
+      Data2: 1264557791
+      Data3: -1706280548
+      Data4: -189658982
+    Path: event:/Weapons/Switch

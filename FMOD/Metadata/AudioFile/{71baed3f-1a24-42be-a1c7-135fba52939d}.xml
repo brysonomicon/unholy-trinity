@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{71baed3f-1a24-42be-a1c7-135fba52939d}">
+		<property name="assetPath">
+			<value>ApageSatana/lead_vocals.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>230.40000000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{069235df-4535-4775-900f-3c6720b538c0}</destination>
+		</relationship>
+	</object>
+</objects>

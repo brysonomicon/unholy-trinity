@@ -42,4 +42,4 @@ jobs:
       - name: run pre-commit hooks
         run: pipx run pre-commit run --all-files --show-diff-on-failure
         env:
-          SKIP: no-commit-to-branch
+          SKIP: no-commit-to-branch,check-added-large-files

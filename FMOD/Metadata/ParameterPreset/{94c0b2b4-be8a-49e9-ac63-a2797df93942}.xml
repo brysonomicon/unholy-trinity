@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{94c0b2b4-be8a-49e9-ac63-a2797df93942}">
+		<property name="name">
+			<value>Phase</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0e69bb-bcd3-42fc-8c1e-808b6149cb60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{289372e9-9e46-4d1f-ad68-c1fa282c6ef6}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{289372e9-9e46-4d1f-ad68-c1fa282c6ef6}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Shoot</value>
+			<value>Aim</value>
+			<value>Move</value>
+		</property>
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="isHeld">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

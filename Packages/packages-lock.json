@@ -1,5 +1,28 @@
 {
   "dependencies": {
+    "com.audune.utils.dictionary": {
+      "version": "https://github.com/audunegames/serializabledictionary.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.audune.utils.unityeditor": "2.0.10"
+      },
+      "hash": "9841471ba3fd24aa6f757aae6c5d6742a42e243d"
+    },
+    "com.audune.utils.unityeditor": {
+      "version": "https://github.com/audunegames/unityeditor-utils.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "596b2552e9c0f604a6b137bfcfbac0f6272b33cc"
+    },
+    "com.dbrizov.naughtyattributes": {
+      "version": "https://github.com/dbrizov/NaughtyAttributes.git#upm",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "b11d62b28c5fcbe242988f9f8d451deb925cf23b"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.14",
       "depth": 0,
@@ -16,6 +39,16 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.1",
         "com.unity.modules.jsonserialize": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.cinemachine": {
+      "version": "3.1.7",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.splines": "2.0.0",
+        "com.unity.modules.imgui": "1.0.0"
       },
       "url": "https://packages.unity.com"
     },
@@ -133,6 +166,13 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.unity.settings-manager": {
+      "version": "2.1.1",
+      "depth": 2,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.shadergraph": {
       "version": "17.3.0",
       "depth": 1,
@@ -141,6 +181,17 @@
         "com.unity.render-pipelines.core": "17.3.0",
         "com.unity.searcher": "4.9.3"
       }
+    },
+    "com.unity.splines": {
+      "version": "2.9.0",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.mathematics": "1.2.1",
+        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.settings-manager": "1.0.3"
+      },
+      "url": "https://packages.unity.com"
     },
     "com.unity.test-framework": {
       "version": "1.6.0",
@@ -192,6 +243,13 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       },
       "url": "https://packages.unity.com"
+    },
+    "nrjwolf.games.attachattributes": {
+      "version": "https://github.com/Nrjwolf/unity-auto-attach-component-attributes.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "719b0afa8a1abd8765d71d6ce1cce7b97718bc59"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",

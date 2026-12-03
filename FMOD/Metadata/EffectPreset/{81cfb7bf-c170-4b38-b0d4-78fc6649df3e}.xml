@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="EffectPreset" id="{81cfb7bf-c170-4b38-b0d4-78fc6649df3e}">
+		<property name="name">
+			<value>Gain</value>
+		</property>
+		<relationship name="folder">
+			<destination>{fbcdf816-3452-4130-ab53-e6f194ebbba4}</destination>
+		</relationship>
+		<relationship name="effect">
+			<destination>{493c67c9-4c6b-4692-9e1e-f34b1a5550ea}</destination>
+		</relationship>
+	</object>
+	<object class="GainEffect" id="{493c67c9-4c6b-4692-9e1e-f34b1a5550ea}">
+		<relationship name="automators">
+			<destination>{bd003689-4bfb-4d52-aa97-7719aaf6d436}</destination>
+		</relationship>
+	</object>
+	<object class="Automator" id="{bd003689-4bfb-4d52-aa97-7719aaf6d436}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>gain</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{733bd3aa-f03b-438b-b88e-f10ed7c3f07e}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{733bd3aa-f03b-438b-b88e-f10ed7c3f07e}">
+		<relationship name="parameter">
+			<destination>{880ac0f2-23ed-48a2-8456-5120aa9a41cf}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{4008a481-3845-43e6-9b63-43a8d9c0424a}</destination>
+			<destination>{2db655dd-7648-46da-97f7-3a46c5b435d9}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationPoint" id="{4008a481-3845-43e6-9b63-43a8d9c0424a}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-79.1666412</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{2db655dd-7648-46da-97f7-3a46c5b435d9}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

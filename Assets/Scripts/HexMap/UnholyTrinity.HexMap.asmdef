@@ -1,0 +1,20 @@
+{
+    "name": "UnholyTrinity.HexMap",
+    "rootNamespace": "UnholyTrinity.Hex",
+    "references": [
+        "Unity.InputSystem",
+        "UnholyTrinity.Pickups",
+        "UnholyTrinity.Helpers",
+        "Unity.TextMeshPro",
+        "UnholyTrinity.Audio"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
