@@ -36,14 +36,25 @@ namespace UnholyTrinity.Replays
         {
             base.Awake();
 
-            if (ReplaySession.IsActive)
+            if (!ReplaySession.IsActive)
             {
-                _record = ReplaySession.Pending;
-                _path = ReplaySession.FilePath;
-                _replayTurn = 0;
-                IsReplaying = true;
-                ReplaySession.Clear();
+                return;
             }
+
+            MatchRecord pending = ReplaySession.Pending;
+            string path = ReplaySession.FilePath;
+            ReplaySession.Clear();
+
+            if (SelectedMap.Definition == null || SelectedMap.Definition.name != pending.MapId)
+            {
+                Debug.LogError($"Replay is for map {pending.MapId} but {SelectedMap.Definition?.name ?? "none"} is selected, playing live instead");
+                return;
+            }
+
+            _record = pending;
+            _path = path;
+            _replayTurn = 0;
+            IsReplaying = true;            
         }
 
         private void OnEnable()
@@ -124,6 +135,11 @@ namespace UnholyTrinity.Replays
         private IEnumerator PlayRecordedPlan(TurnPhase phase)
         {
             yield return null;
+
+            if (!IsReplaying || _record == null || _replayTurn >= _record.Turns.Count)
+            {
+                yield break;
+            }
 
             int playerIndex = phase == TurnPhase.PlayerOne ? 0 : 1;
             TurnRecord turn = _record.Turns[_replayTurn];
